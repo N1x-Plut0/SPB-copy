@@ -291,7 +291,7 @@ function decorateSalon(T,id,kit,owned){
          oval(281,295,14,27,-.31,'#d7b584');oval(311,278,33,12,-.51,'#df9e79');
          for(let j=0;j<4;j++)oval(340,252+j*5,22-j*2,2.8,-.43+j*.13,'#eeb78d');
        }
-       c.fillStyle='#eed09b';c.font='italic 600 31px Lora,serif';c.fillText(loc('Анна'),387,474);
+       c.fillStyle='#eed09b';c.font='italic 600 31px Cormorant,serif';c.fillText(loc('Анна'),387,474);
        for(let j=0;j<25000;j++){
          c.fillStyle=j%2?'#100a0f17':'#f1c69415';c.fillRect(random()*512,random()*512,2,random()*8);
        }
@@ -454,14 +454,14 @@ function decorateSalon(T,id,kit,owned){
    const menu=cloth(384,512,c=>{
      c.fillStyle='#203331';c.fillRect(0,0,384,512);
      c.strokeStyle='#e3b37b';c.lineWidth=3;c.strokeRect(12,12,360,488);
-     c.textAlign='center';c.fillStyle='#fae1b5';c.font='italic 600 61px Lora,serif';
+     c.textAlign='center';c.fillStyle='#fae1b5';c.font='italic 600 61px Cormorant,serif';
      c.fillText(loc('Сегодня'),192,96);
-     c.font='500 37px Lora,serif';
+     c.font='500 37px Literata,serif';
      const items={bulka:[loc('Ватрушки'),loc('Калачи'),loc('Хлеб с тмином')],pysh:[loc('Пышки'),loc('Сахарная пудра'),loc('Кофе с молоком')],
        chai:[loc('Чай с чабрецом'),loc('Баранки'),loc('Мёд')],cafe:[loc('Капучино'),loc('Круассаны'),loc('Какао')]}[id];
      items.forEach((label,k)=>c.fillText(label,192,193+81*k,328));
      for(const h of [131,413])c.fillRect(86,h,212,2);
-     c.font='italic 500 33px Lora,serif';c.fillText(loc('Добро пожаловать'),192,467);
+     c.font='italic 500 33px Cormorant,serif';c.fillText(loc('Добро пожаловать'),192,467);
    });
    for(const a of [-1,1]){
      B(walnut,a*3.436,2.1,1.61,.075,1.242,.964);

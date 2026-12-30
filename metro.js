@@ -35,8 +35,8 @@ function signLine(ctx,text,mid,size,width,face,weight,colour,centre=512){
   ctx.fillStyle=colour||'#fff1cb';ctx.textAlign='center';ctx.textBaseline='alphabetic';
   if('fontKerning' in ctx)ctx.fontKerning='normal';
   const useSize=px=>{
-    ctx.font=weight+' '+px+'px '+face+(face==='Onest'?',Arial,sans-serif':',Georgia,serif');
-    if('letterSpacing' in ctx)ctx.letterSpacing=(px*(face==='Onest'?.013:.02))+'px';
+    ctx.font=weight+' '+px+'px '+face+(face==='Golos'?',Arial,sans-serif':',Georgia,serif');
+    if('letterSpacing' in ctx)ctx.letterSpacing=(px*(face==='Golos'?.013:.02))+'px';
   };
   useSize(size);
   const px=size*Math.min(1,width/Math.max(1,ctx.measureText(text).width));useSize(px);
@@ -95,9 +95,9 @@ function metroKit(T,root,daylight=null,indoor=false){
       ctx.strokeStyle=fg;ctx.lineWidth=2;ctx.globalAlpha=.72;
       ctx.strokeRect(bar?44:8,6,bar?972:1008,H-12);ctx.globalAlpha=1;
     }
-    const face=classic&&text!==loc('ВЫХОД')&&!text.includes('↑')?'Lora':'Onest';
-    signLine(ctx,text,H*(sub?.338:.5),H*(sub?.45:.615),bar?906:947,face,600,fg,bar?530:512);
-    if(sub)signLine(ctx,sub,H*.759,H*.245,902,'Onest',540,fg,bar?530:512);
+    const face=classic&&text!==loc('ВЫХОД')&&!text.includes('↑')?'Cormorant':'Golos';
+    signLine(ctx,text,H*(sub?.338:.5),H*(sub?.45:face==='Cormorant'?.78:.615),bar?906:947,face,face==='Cormorant'?700:600,fg,bar?530:512);
+    if(sub)signLine(ctx,sub,H*.759,H*.245,902,'Golos',540,fg,bar?530:512);
     const tex=new T.CanvasTexture(c);tex.anisotropy=8;
     const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));
     m.position.set(x,y,z);m.rotation.y=angle;root.add(m);return m;
@@ -111,23 +111,42 @@ function metroEntrance(T,scene,station,map){
   const origin=[Math.floor(station.x/TILE),Math.floor(station.y/TILE)];
   let best=null;
   for(let x=origin[0]-3;x<=origin[0]+3;x++)for(let z=origin[1]-3;z<=origin[1]+3;z++){
-    if(x<2||z<2||z>H-3||x>W-3||!REACH[z*W+x]||shopCells.has(z*W+x))continue;
+    if(x<2||z<2||z>H-3||x>W-3||!REACH[z*W+x]||shopCells.has(z*W+x)||map.occupied.has(z*W+x))continue;
     for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){
       const front=k=>(z-dz+dx*k)*W+x-dx-dz*k;
       if(g[front(0)]!==BUILD||shopCells.has(front(0)))continue;
       const wide=[-1,1].every(k=>g[front(k)]===BUILD&&REACH[front(k)+dz*W+dx]&&!shopCells.has(front(k)));
-      const score=Math.hypot(x-origin[0],z-origin[1])+(wide?0:1.6);
+      const rx=x+.5-station.target[0],rz=z+.5-station.target[1];
+      const score=.55*Math.hypot(rx,rz)+.45*Math.hypot(rx-dx*.55,rz-dz*.55)+(wide?0:.14);
       if(!best||score<best.score)best={score,x,z,dx,dz,wide};
     }
   }
+  // For a station in a broad square, use a freestanding pavilion rather than
+  // shifting the entrance by several blocks to find a wall.
+  if(!best||best.score>1.35){
+    for(let x=origin[0]-2;x<=origin[0]+2;x++)for(let z=origin[1]-2;z<=origin[1]+2;z++){
+      if(!REACH[z*W+x]||map.occupied.has(z*W+x)||shopCells.has(z*W+x))continue;
+      for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){
+        const px=x+.5-dx*.32+dz*.16,pz=z+.5-dz*.32-dx*.16;
+        const score=Math.hypot(px-station.target[0],pz-station.target[1]);
+        if((best&&score>=best.score)||map.nearLane(px*U,pz*U,6)||!map.solids.fits(px*U,pz*U,4))continue;
+        best={score,x,z,dx,dz,wide:false,free:true};
+      }
+    }
+  }
   const {dx,dz,wide,x,z}=best||{dx:0,dz:1,x:origin[0],z:origin[1],wide:false};
-  // Keep map coordinates and discovery IDs stable. Interaction is also possible at the doors.
+  // Reserve the whole entrance so transfers on the same square never share a door.
+  if(!best?.free)for(let k=wide?-1:0;k<=(wide?1:0);k++)shopCells.add((z-dz+dx*k)*W+x-dx-dz*k);
+  map.occupied.add(z*W+x);
   const root=new T.Group();scene.add(root);
-  root.position.set((x+.5-dx*.44)*U,0,(z+.5-dz*.44)*U);
+  const offset=best?.free?U*.32:best?map.wallOffset-.57:U*.43;
+  root.position.set((x+.5)*U-dx*offset,0,(z+.5)*U-dz*offset);
+  if(best?.free){root.position.x+=dz*.16*U;root.position.z-=dx*.16*U}
   root.rotation.y=Math.atan2(dx,dz);
-  station.door=[(x+.5)*TILE,(z+.5)*TILE];
+  station.door=[(root.position.x+3.4*dx)/K,(root.position.z+3.4*dz)/K];
+  [station.x,station.y]=station.door;
   const {box,cyl,glow,board,finish}=metroKit(T,root);
-  const w=wide?5.45:2.14,cream='#d9c6a4',bronze='#725132',black='#202833';
+  const w=wide?5.45:4.12,cream='#d9c6a4',bronze='#725132',black='#202833';
   map.solids?.facade(root.position.x,root.position.z,dx,dz,w+.2,-.64,.407,3.35);
   map.solids?.facade(root.position.x,root.position.z,dx,dz,w+.34,-.89,.89,4.38,3.15);
   const round=type==='rotunda'||type==='disc',stone=type==='wall'||type==='rotunda';

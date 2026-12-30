@@ -1,21 +1,13 @@
 /* Петербург в сумерках */
-@font-face{font-family:Prata;src:url('vendor/prata-latin-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Prata;src:url('vendor/prata-cyrillic-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
-@font-face{font-family:Lora;src:url('vendor/lora-latin-normal.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:Lora;src:url('vendor/lora-cyrillic-normal.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
-@font-face{font-family:Lora;src:url('vendor/lora-latin-italic.woff2') format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
-@font-face{font-family:Lora;src:url('vendor/lora-cyrillic-italic.woff2') format('woff2');font-weight:400 700;font-style:italic;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
-@font-face{font-family:Onest;src:url('vendor/onest-latin-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:Onest;src:url('vendor/onest-cyrillic-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
-body,#tbtn button {font-family:Onest,system-ui,sans-serif}
+body,#tbtn button {font-family:Golos,system-ui,sans-serif}
 :root {
   --gold:#edc07a;
   --ink:#fff2d8;
   --mute:#d3c9b9;
   --panel:#171e2b;
   --line:#9b805955;
-  --display:Prata,Georgia,serif;
-  --book:Lora,Georgia,serif;
+  --display:Cormorant,Georgia,serif;
+  --book:Literata,Georgia,serif;
   --glass:linear-gradient(115deg,#101522ed,#171e2cd6);
 }
 #stage {flex:1}
@@ -23,7 +15,7 @@ body,#tbtn button {font-family:Onest,system-ui,sans-serif}
 #film {position:absolute;inset:0;z-index:30;background:linear-gradient(#070d17 6%,transparent 6.1% 60%,#070d1799 88%,#070d17 94%)}
 #curtain {position:absolute;inset:0;background:#070d17}
 #caption {position:absolute;bottom:10%;width:90%;left:5%;text-align:center;text-wrap:balance;font:italic 500 clamp(19px,2.35vw,38px)/1.4 var(--book);color:#fff4d7;text-shadow:0 2px 9px #000}
-#skipFilm {position:absolute;right:2vw;top:1.2vh;color:#fff5db;border:0;background:#070d17b0;font:500 14px Onest,sans-serif;cursor:pointer;padding:7px 12px}
+#skipFilm {position:absolute;right:2vw;top:1.2vh;color:#fff5db;border:0;background:#070d17b0;font:500 14px Golos,sans-serif;cursor:pointer;padding:7px 12px}
 header {
   position:absolute; top:16px; right:18px; z-index:4;
   background:var(--glass); padding:0 4px; border:1px solid var(--line);
@@ -69,10 +61,7 @@ header button+button {border-left:1px solid var(--line); border-radius:0}
   letter-spacing:.015em; color:#ffedc6; margin:8px 0;
 }
 #language {position:absolute;right:clamp(14px,3vw,48px);top:16px;padding:8px 15px;border:1px solid #efcf9077;
- border-radius:3px;background:#0e1624c9;color:#ffe6b3;font:500 16px/1.4 var(--book);cursor:pointer}
-#language:hover,#language:focus-visible {color:white;border-color:#ffe6b3}
-#language {position:absolute;right:clamp(14px,3vw,48px);top:16px;padding:8px 15px;border:1px solid #efcf9077;
- border-radius:3px;background:#0e1624c9;color:#ffe6b3;font:500 16px/1.4 var(--book);cursor:pointer}
+ border-radius:3px;background:#0e1624c9;color:#ffe6b3;font:500 15px/1.4 Golos,sans-serif;cursor:pointer}
 #language:hover,#language:focus-visible {color:white;border-color:#ffe6b3}
 #title .subtitle {font:italic 400 clamp(17px,1.54vw,24px)/1.44 var(--book);text-wrap:balance; color:#fff1d4}
 #title .row {margin:clamp(24px,6vh,64px) auto 0; flex-direction:column; width:min(238px,90%); gap:12px}
@@ -128,9 +117,9 @@ header button+button {border-left:1px solid var(--line); border-radius:0}
 .card h2 {font-size:clamp(27px,3vw,38px)}
 .card h3 {font-size:23px}
 body {font-kerning:normal;font-optical-sizing:auto;font-synthesis:none}
-button,select,input {font-family:Onest,system-ui,sans-serif}
+button,select,input {font-family:Golos,system-ui,sans-serif}
 #dtext em {font-weight:450;color:#e1d9cb}
-.btn,#dch button {font-family:Onest,system-ui,sans-serif}
+.btn,#dch button {font-family:Golos,system-ui,sans-serif}
 #dch button {text-align:left;padding-block:9px}
 #dtext {text-wrap:pretty}
 #dtext {font:450 18px/1.57 var(--book);margin:12px 0 16px}
@@ -194,7 +183,7 @@ button,select,input {font-family:Onest,system-ui,sans-serif}
   #heroNote {font-size:12px;margin:5px auto 0}
   .heroActions .btn {min-height:34px;padding:5px 14px}
 }
-#dlg .keys {display:block;font:14px/1.5 Onest,sans-serif;margin-top:12px}
+#dlg .keys {display:block;font:14px/1.5 Golos,sans-serif;margin-top:12px}
 @media(max-width:710px),(max-height:510px){
   #dlg {padding:14px 16px;bottom:10px;max-height:72dvh}
   #dtext {font-size:16px;line-height:1.48;margin:8px 0 13px}
@@ -216,13 +205,13 @@ button,select,input {font-family:Onest,system-ui,sans-serif}
 #mapov .atlas {display:grid;grid-template-columns:minmax(0,1fr) 187px;gap:16px;align-items:center}
 #mapov #mapc {width:auto;max-height:calc(100dvh - 231px);aspect-ratio:5/4}
 #places {display:grid;gap:5px;max-height:min(57vh,520px);overflow-y:auto;padding-right:5px;scrollbar-color:#986339 #d9bf90}
-#places button {background:#faf1da55;border:1px solid #996b4259;padding:8px 12px;cursor:pointer;color:#462c24;text-align:left;font:13px/1.42 Onest,sans-serif}
+#places button {background:#faf1da55;border:1px solid #996b4259;padding:8px 12px;cursor:pointer;color:#462c24;text-align:left;font:13px/1.42 Golos,sans-serif}
 #places button:hover,#places button:focus-visible {background:#fff1d6;border-color:#865736}
 #places strong {display:block;font:600 18px/1.35 var(--book)}
 #places span {color:#6a4735}
 .serviceStops:not([hidden]) {display:grid;gap:2px;padding-left:9px}
 #places .serviceStops button {font-size:12px;padding:6px 9px}
-#bAuto,header button,#help,#bUI {font-family:Onest,system-ui,sans-serif}
+#bAuto,header button,#help,#bUI {font-family:Golos,system-ui,sans-serif}
 @media(max-width:760px){
   #mapov .atlas {grid-template-columns:1fr}
   #places {grid-template-columns:repeat(2,1fr);max-height:29vh}
@@ -285,12 +274,12 @@ button,select,input {font-family:Onest,system-ui,sans-serif}
   width:max-content;max-width:96vw;flex-wrap:wrap;color:var(--ink);
   background:#101724e8;border:1px solid #ddba8066;box-shadow:0 4px 16px #07091640;
 }
-#views button,#views select {background:transparent;border:0;color:inherit;padding:5px;font:500 16px/1.35 Onest,system-ui,sans-serif;cursor:pointer;min-height:36px}
-#views option {background:#141b27;color:#fff3dc;font:500 16px Onest,sans-serif}
+#views button,#views select {background:transparent;border:0;color:inherit;padding:5px;font:500 16px/1.35 Golos,system-ui,sans-serif;cursor:pointer;min-height:36px}
+#views option {background:#141b27;color:#fff3dc;font:500 16px Golos,sans-serif}
 #views button:hover,#views select:hover {color:#fff}
 #views #vPlace {max-width:65vw;text-align:center;font:550 clamp(16px,1.5vw,20px)/1.4 var(--book)}
 #views .exposure {display:flex;align-items:center;color:#ffda9e}
-#views .exposure button {font:400 27px Onest,sans-serif;min-width:35px}
+#views .exposure button {font:400 27px Golos,sans-serif;min-width:35px}
 #views #vBack {color:var(--gold);padding-inline:12px;border-left:1px solid var(--line)}
 @media(max-height:400px){#title .row{gap:5px}}
 
@@ -305,8 +294,87 @@ button,select,input {font-family:Onest,system-ui,sans-serif}
 #dlg.paper .paperMark {
   display:block;margin:0 0 .9rem;padding:0 0 .55rem;
   border-bottom:1px solid #936d45a3;color:#703f2a;
-  font:600 13px/1.48 Onest,sans-serif;letter-spacing:.085em;text-transform:uppercase;
+  font:600 13px/1.48 Golos,sans-serif;letter-spacing:.085em;text-transform:uppercase;
 }
 #dlg.paper em {color:#6a4836}
 #dlg.paper button {color:#274037;border:1px solid #776b4c66;background:#fff7df66;font-weight:550}
 #dlg.paper button:hover,#dlg.paper button:focus-visible {background:#2b4941;color:#ffedce}
+
+#arts {pointer-events:auto;cursor:pointer}
+#arts div:not(.on){color:#c4bba9}
+#collection summary{padding:9px 0}
+#collection .waiting svg{color:#a09988}
+#collection .found b,.quest .prize{color:var(--gold)}
+.quest .prize{display:block;font-size:.85em}
+
+#mapov .card{width:min(1120px,97vw);max-width:none;padding:17px 22px}
+#mapov h2{margin:0 0 10px}
+#closeMap{float:right;margin:0}
+#mapov .atlas{height:clamp(225px,67dvh,760px);grid-template-columns:minmax(0,1fr) 225px;align-items:stretch;clear:both}
+#chart{position:relative;min-height:0;overflow:hidden;border:1px solid #996b4287}
+#mapov #mapc{position:absolute;inset:0;touch-action:none;width:100%;height:100%;max-height:none;filter:none;cursor:crosshair;border:none;border-radius:0}
+#mapov #mapc:active{cursor:grabbing}
+#mapov #places{max-height:none;min-height:0;align-content:start}
+.chartTools{position:absolute;left:7px;bottom:7px;display:flex;gap:3px}
+.chartTools button{cursor:pointer;background:#fff7e5;color:#54301e;border:1px solid #9a7956;font:600 13px Golos;padding:5px 8px;min-height:32px}
+.chartTools button:hover{background:#f8ddb0}
+#mapov small{font:11px Golos;color:#664a3a}
+#mapov .keys{margin-bottom:2px}
+@media(max-width:720px) and (orientation:portrait){
+ #mapov .card{padding:13px}
+ #mapov .atlas{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 19dvh;gap:8px;height:69dvh}
+ #mapov #places{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:540px){#mapov .atlas{height:66dvh;grid-template-columns:minmax(0,1fr) 169px}#mapov #places{grid-template-columns:1fr}#mapov .keys{display:none}}
+
+/* Book typography for prose, tabular numbers and short labels for controls. */
+body,button,select,input{font-kerning:normal;text-rendering:optimizeLegibility}
+#title .card{width:min(39vw,550px);overflow:visible}
+#title h2{font:600 clamp(42px,min(6.8vw,11vh),98px)/1.04 var(--display);letter-spacing:-.026em;margin:14px 0 22px;color:#fff2d6}
+#title h2 span,#title h2 em{display:block;white-space:nowrap}
+#title h2 em{font-weight:500;font-style:italic;color:#f1cc91;letter-spacing:0;line-height:1.08}
+html[lang=en] #title h2{font-size:clamp(36px,min(5.35vw,10vh),78px)}
+#title .subtitle{font:400 clamp(16px,1.3vw,19px)/1.5 var(--book);color:#f2e4cd}
+#title .row{margin-top:clamp(18px,4.5vh,48px)}
+#title .btn{font:550 17px/1.4 Golos,sans-serif;letter-spacing:.015em}
+.card h2,.card h3,#heroHeading,#dwho{font-weight:650;letter-spacing:-.008em;line-height:1.14;text-wrap:balance}
+.card h3{font-size:27px}
+#dwho{font-size:clamp(27px,3.3vw,37px)}
+#dtext,#jour .lore,#heroStory{font:410 clamp(16px,1.3vw,18px)/1.62 var(--book);text-wrap:pretty;overflow-wrap:anywhere}
+#dtext em,#jour em{font:italic 600 1.19em/1.28 var(--display);color:inherit}
+#dtext small,#dtext .keys{display:block;font:450 14px/1.5 Golos,sans-serif;color:var(--mute);margin-top:10px}
+#dch button,.btn,#places button{font-weight:500;letter-spacing:.003em}
+#dch button{font-size:16px}
+#jour .keys,#mapov .keys{font:400 14px/1.5 Golos,sans-serif;color:#5e493a}
+#jour .quest b,#collection b{font:600 16px/1.44 Golos,sans-serif}
+#jour .quest .prize{font-size:14px;font-weight:500}
+#places strong{font:600 16px/1.3 Golos,sans-serif;overflow-wrap:anywhere}
+#places span,#places .serviceStops button{font-size:13px;line-height:1.42}
+#trk b{font:550 16px/1.32 Golos,sans-serif}
+#clock,#coins,#vitals{font-variant-numeric:tabular-nums;font-family:Golos,sans-serif}
+#caption{font:italic 600 clamp(23px,2.7vw,42px)/1.27 var(--display)}
+@media(max-width:620px){
+  #title .card{width:92vw}
+  #title h2{font-size:min(15vw,9dvh)}
+  html[lang=en] #title h2{font-size:min(12vw,8dvh)}
+  #dch button,#places strong{font-size:15px}
+  #dtext{line-height:1.49}
+  #places span{font-size:12px}
+}
+@media(max-height:540px){
+  #title h2,html[lang=en] #title h2{font-size:min(6vw,11dvh);margin:6px 0}
+  #title .card{overflow:auto}
+  #title .row{margin-top:12px}
+  #title .ornament,#title .subtitle{display:none}
+}
+
+#mapov .directory{min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px}
+#placeSearch{box-sizing:border-box;width:100%;background:#fff9ec;border:1px solid #a48161;padding:9px 10px;color:#352821;font:450 15px/1.35 Golos,sans-serif}
+#placeSearch::placeholder{color:#715a4a}
+#places h4{grid-column:1/-1;font:650 22px/1.1 Cormorant,serif;color:#603723;margin:9px 0 4px}
+#places{grid-template-columns:minmax(0,1fr);overflow-x:hidden}
+#places button{padding:8px 10px;min-width:0;overflow-wrap:anywhere}
+#placeSearch{min-width:0}
+#places strong{margin:0 0 2px}
+#places span:empty{display:none}
+@media(max-width:720px) and (orientation:portrait){#mapov .atlas{grid-template-rows:minmax(0,1fr) 26dvh}#placeSearch{font-size:16px}}

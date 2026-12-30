@@ -36,6 +36,14 @@ function facadeRelief(T,scene,hash,daylight){
    box(edge,0,h-.021,.122,w,.064,.294);
    if(!shop)box('#847465',0,.095,.031,w,.183,.076);
    if(!close)return;
+   if(type===6&&!store){
+     // A zinc canopy, dentilled fascia and timber corners on street kiosks.
+     box(copper,0,3.12,.27,w+.14,.12,.64,0,.19);
+     box(stone,0,2.997,.558,w+.14,.111,.066);
+     for(const a of side)box(metal,a*(w/2-.085),1.52,.051,.162,3.04,.126);
+     for(let i=0;i<16;i++)box(i%2?copper:ivory,w*((i+.5)/16-.5),2.89,.552,w/16,.127,.076);
+     return;
+   }
    const tall=h>4.36;
    if(v>.751&&tall&&w>1.5){
      const u=-w*.24,brick='#915645';
@@ -55,6 +63,28 @@ function facadeRelief(T,scene,hash,daylight){
      box(ivory,0,y,-.046,.029,.368,.029);
      for(const a of side)box(copper,a*.198,y+.293,-.43,.464,.071,.848,-a*.472);
      box(zincColor,0,y-.244,-.041,.78,.064,.185);
+   }
+   if(!shop&&type===3){
+     const door=w*.25;
+     box(stone,door,h*.218,.082,w*.35,.096,.188);
+     box(shadow,door,h*.21,.059,w*.31,.042,.124);
+     box(ivory,-w*.274,h*.043,.075,w*.295,.102,.18);
+     for(const a of side){
+       box(stone,door+a*w*.139,h*.104,.046,.098,h*.208,.11);
+       box('#bc9053',door+a*.061,h*.071,.048,.029,.23,.074);
+     }
+   }
+   if(h>13){
+     const cols=type===2?[-.3125,0,.3125]:[-.203,.203];
+     for(const y of [132,240,348,456]){
+       for(const offset of cols){
+         const u=offset*w,yy=h*(1-y/640),span=w*(type===2?.25:.31);
+         box(stone,u,yy,.073,span,.107,.162);
+         box(shadow,u,yy-.077,.032,span,.045,.078);
+       }
+     }
+     box(stone,0,h*.263,.063,w,.101,.15);
+     box(shadow,0,h*.263-.092,.032,w,.055,.086);
    }
    if(shop)return;
    if(type===3||v>.847){
@@ -76,25 +106,25 @@ function facadeRelief(T,scene,hash,daylight){
    if(type===2){
      for(let j=0;j<6;j++)box(j%2?copper:stone,w*((j+.5)/6-.5),h*.79,.044,.073,.073,.053,.785);
    }
-   if(type===3||w<1.32||v<.33)return;
-   const y=h*(type===2?.463:.603),span=w*.826;
+   if(type===3||type===7||w<1.32||v<.33)return;
+   const y=h*(type===2?.46:.612),span=w*.72;
    box(shadow,0,y-.093,.234,span,.073,.48);
    box(stone,0,y-.048,.245,span+.043,.049,.526);
    for(const a of side){
      box(stone,a*span*.361,y-.189,.148,.107,.315,.117,0,.71);
-     box(metal,a*span*.482,y+.186,.458,.028,.422,.035);
-     box(metal,a*span*.482,y+.384,.241,.029,.047,.463);
+     box(metal,a*span*.482,y+.46,.458,.028,.96,.035);
+     box(metal,a*span*.482,y+.938,.241,.029,.047,.463);
    }
-   for(const q of [.022,.345,.386])box(metal,0,y+q,.464,span,.028,.032);
+   for(const q of [.039,.841,.937])box(metal,0,y+q,.464,span,.028,.032);
    for(const a of side){
-     part(flowers,'#bd9053',a*span*.482,y+.419,.458,.041,.049,.041);
-     part(rails,metal,a*span*.482,y+.179,.254,.152,.137,.049,0,0,Math.PI/2);
+     part(flowers,'#bd9053',a*span*.482,y+.982,.458,.041,.049,.041);
+     part(rails,metal,a*span*.482,y+.445,.254,.157,.326,.049,0,0,Math.PI/2);
    }
    for(let j=-2;j<=2;j++){
      const u=j*span*.191;
-     part(rails,metal,u,y+.187,.465,span*.069,.146,.082);
-     box(metal,u,y+.186,.459,.014,.338,.016);
-     if(j%2===0)box(copper,u,y+.186,.481,.055,.055,.026,.785);
+     part(rails,metal,u,y+.434,.465,span*.069,.34,.082);
+     box(metal,u,y+.446,.459,.021,.875,.016);
+     if(j%2===0)box(copper,u,y+.446,.481,.055,.055,.026,.785);
    }
    if(v>.614){
      const u=span*.19;

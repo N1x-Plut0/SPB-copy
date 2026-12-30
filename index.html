@@ -9,10 +9,10 @@
 :root{color-scheme:dark;--bg:#0d141c;--ink:#ece4cf;--mute:#a7a596;--gold:#d9a93c;--panel:#16212c;--line:#2c3a47;--damp:#6f9fc0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Onest",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos",system-ui,sans-serif;overflow:hidden}
 #app{display:flex;flex-direction:column;height:100dvh}
 header{display:flex;align-items:center;gap:14px;padding:8px 16px;border-bottom:1px solid var(--line);background:#0a1017;flex-wrap:wrap}
-header h1{font:400 30px/1.05 Lora,Georgia,serif;margin:0;color:var(--gold)}
+header h1{font:400 30px/1.05 Literata,Georgia,serif;margin:0;color:var(--gold)}
 header p{margin:0;color:var(--mute);font-size:14px;flex:1}
 header button,.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}
 header button:hover,.btn:hover{border-color:var(--gold)}
@@ -22,7 +22,7 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
 .hud{position:absolute;pointer-events:none;font-size:14px;z-index:2}
 #stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(5,8,14,.42) 100%)}
 #tl{left:12px;top:12px;background:rgba(10,16,23,.78);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:220px}
-#clock{font:400 24px/1.1 Lora,Georgia,serif;color:var(--ink)}
+#clock{font:400 24px/1.1 Literata,Georgia,serif;color:var(--ink)}
 #wx{color:var(--mute)}
 .meter{display:flex;align-items:center;gap:8px;margin-top:5px}
 .meter span{width:72px;color:var(--mute)}
@@ -46,14 +46,14 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
 .ov{position:absolute;inset:0;background:rgba(6,10,15,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
 .ov[hidden],#dlg[hidden]{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;max-width:640px;width:100%;max-height:100%;overflow:auto}
-.card h2{font:400 40px/1.05 Lora,Georgia,serif;margin:0 0 12px;color:var(--gold)}
-.card h3{font:400 22px/1.2 Lora,Georgia,serif;margin:18px 0 6px;color:var(--gold)}
+.card h2{font:400 40px/1.05 Literata,Georgia,serif;margin:0 0 12px;color:var(--gold)}
+.card h3{font:400 22px/1.2 Literata,Georgia,serif;margin:18px 0 6px;color:var(--gold)}
 .card p{margin:0 0 10px}
 .keys{color:var(--mute);font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .btn.gold{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
 #dlg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:rgba(17,26,35,.96);border:1px solid var(--gold);border-radius:10px;padding:14px 18px;z-index:4}
-#dwho{font:400 22px/1.1 Lora,Georgia,serif;color:var(--gold);margin-bottom:6px}
+#dwho{font:400 22px/1.1 Literata,Georgia,serif;color:var(--gold);margin-bottom:6px}
 #dtext{margin-bottom:10px}
 #dtext em{color:var(--mute)}
 #dch{display:flex;flex-direction:column;gap:6px}
@@ -73,10 +73,10 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
 #stick{position:absolute;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(236,228,207,.3);background:rgba(10,16,23,.4);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(217,169,60,.6)}
 #tbtn{position:absolute;right:16px;bottom:24px;display:grid;grid-template-columns:repeat(3,58px);gap:10px;pointer-events:auto}
-#tbtn button{width:58px;height:58px;border-radius:50%;font:700 13px "Onest";color:var(--ink);background:rgba(10,16,23,.6);border:1px solid var(--gold);touch-action:none}
+#tbtn button{width:58px;height:58px;border-radius:50%;font:700 13px "Golos";color:var(--ink);background:rgba(10,16,23,.6);border:1px solid var(--gold);touch-action:none}
 @media (pointer:coarse){#touch{display:block}#prompt{bottom:200px}}
 @media(max-width:600px){#mini{width:112px;height:112px;top:auto;bottom:200px;left:12px;right:auto}#trk{max-width:200px}header p{display:none}#tl{min-width:0;padding:6px 8px}#arts div{width:28px;height:28px}#arts svg{width:18px;height:18px}#arts{top:auto;bottom:200px;right:8px;flex-direction:column}}
-#bAuto{grid-column:1/-1;margin-top:6px;width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(217,169,60,.6);background:rgba(30,26,18,.75);color:#ffcf4a;font:600 13px 'Onest',sans-serif;cursor:pointer;pointer-events:auto}#bAuto.on{background:#d9a93c;color:#1a1405}
+#bAuto{grid-column:1/-1;margin-top:6px;width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(217,169,60,.6);background:rgba(30,26,18,.75);color:#ffcf4a;font:600 13px 'Golos',sans-serif;cursor:pointer;pointer-events:auto}#bAuto.on{background:#d9a93c;color:#1a1405}
 #cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.5);display:none;pointer-events:none;z-index:2}
 #help{left:12px;bottom:12px;width:330px;padding:9px 12px;border-radius:10px;background:rgba(10,16,23,.72);border:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--mute)}#help div{display:grid;grid-template-columns:86px 1fr;gap:8px}#help b{color:var(--ink);font-weight:700}
 @media(pointer:coarse){#help{display:none!important}}
@@ -84,25 +84,26 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
 #bUI:hover{opacity:1;color:var(--ink,#ece4cf)}
 #app.noui header{display:none}#app.noui #tl,#app.noui #arts,#app.noui #mini,#app.noui #compass,#app.noui #help{display:none!important}#app.noui #bUI{opacity:.4}#app.noui #bUI:hover{opacity:1}
 @media (pointer:coarse){#bUI{bottom:auto;top:12px;right:auto;left:50%;transform:translateX(-50%)}}
-.opening .meter:not(.attention),.opening #arts,.opening #mini{display:none}
+.opening .meter:not(.attention),.opening #mini{display:none}
 .quest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
 .quest p{margin:0;grid-column:1/-1}
 .quest b{display:block}
 .quest .btn{white-space:nowrap}
 #app.underground :is(.hud,#cross,#bUI,#tbtn){display:none!important}
-#platform{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fffbe9;font:500 15px Onest,Arial,sans-serif}
+#platform{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fffbe9;font:500 15px Golos,Arial,sans-serif}
 .railName,.railButtons{position:absolute;display:flex;align-items:center;gap:12px}
 .railName{top:16px;left:16px;background:#101e2cef;padding:12px 24px 12px 12px;border-radius:5px;box-shadow:0 3px 11px #0003}
 .railName b{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:24px}
 .railName strong{font-size:20px;display:block}.railName small{opacity:.78}
 .railButtons{bottom:22px;right:22px;pointer-events:auto}
-.railButtons button{border:1px solid #e9d59d99;border-radius:6px;background:#101e2cee;color:#fff8dc;font:600 15px Onest,Arial,sans-serif;padding:13px 18px;cursor:pointer}
+.railButtons button{border:1px solid #e9d59d99;border-radius:6px;background:#101e2cee;color:#fff8dc;font:600 15px Golos,Arial,sans-serif;padding:13px 18px;cursor:pointer}
 .railButtons button:first-child{background:#f6d781;color:#161d2b}
 .railButtons button:disabled{opacity:.5}
 #app.underground:has(#dlg:not([hidden])) .railButtons{display:none}
 @media(max-width:650px){.railName{top:8px;left:8px;right:8px;padding:8px}.railName strong{font-size:16px}.railName small{font-size:11px}.railButtons{right:10px;flex-direction:column;gap:6px}.railButtons button{width:100%;padding:12px}}
 </style>
-<link rel="stylesheet" href="city.css">
+<link rel="stylesheet" href="type.css?v=neva63">
+<link rel="stylesheet" href="city.css?v=neva63">
 </head>
 <body>
 <div id="app" class="front">
@@ -156,13 +157,14 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
     <button id="language" type="button" lang="en">English</button>
     <div class="card">
       <div class="ornament" aria-hidden="true">✦</div>
-      <h2>Нева течёт по кругу</h2>
+      <h2><span>Нева течёт</span> <em>по кругу</em></h2>
       <p class="subtitle">Город, из которого нельзя уйти</p>
       <div class="row"><button class="btn gold" id="bNew" type="button">Новая игра</button><button class="btn" id="bCont" type="button" hidden>Продолжить</button></div>
       <p class="credit">Карта © участники OpenStreetMap, ODbL</p>
     </div>
   </div>
-  <div class="ov" id="mapov" hidden><div class="card"><h2 style="font-size:30px">Карта города</h2><div class="atlas"><canvas id="mapc"></canvas><div id="places"></div></div><p class="keys" style="margin-top:8px">Выбери место, и герой пойдёт к нему. Красная линия — трамвай, голубая — троллейбус. Выбери остановку в списке, чтобы дойти до неё. Закрыть — M или Esc.</p></div></div>
+  <div class="ov" id="mapov" hidden><div class="card"><button type="button" id="closeMap" class="btn">Закрыть · M</button><h2 style="font-size:27px">Карта города</h2><div class="atlas"><div id="chart"><canvas id="mapc"></canvas>
+<div class="chartTools"><button id="closer" type="button">+</button><button id="farther" type="button">−</button><button type="button" id="nearby">Где я</button><button type="button" id="whole">Весь город</button></div></div><div class="directory"><input id="placeSearch" type="search" autocomplete="off"><div id="places"></div></div></div><p class="keys" style="margin-top:8px">Выбери место в списке, чтобы пойти туда. Нажми на карту, чтобы поставить отметку.</p><small>© OpenStreetMap contributors · Overture Maps · GTFS 2021</small></div></div>
   <div class="ov" id="jourov" hidden><div class="card" id="jour"></div></div>
   <div class="ov" id="pauseov" hidden><div class="card" id="pausec"></div></div>
   <div class="ov" id="endov" hidden><div class="card" id="endc"></div></div>
@@ -182,42 +184,48 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
 </div>
 </div>
 
-<script src="vendor/three.min.js"></script>
-<script src="language.js"></script>
-<script src="finale.js"></script>
-<script src="city.js"></script>
-<script src="people.js"></script>
-<script src="varya.js"></script>
-<script src="cast.js"></script>
-<script src="varya-rig.js"></script>
-<script src="shops.js"></script>
-<script src="quays.js"></script>
-<script src="clearance.js"></script>
-<script src="metro-stone.js"></script>
-<script src="metro.js"></script>
-<script src="chronicles.js"></script>
-<script src="abandoned.js"></script>
-<script src="marel.js"></script>
-<script src="neighbours.js"></script>
-<script src="readers.js"></script>
-<script src="salon.js"></script>
-<script src="rooms.js"></script>
-<script src="daylight.js"></script>
-<script src="architecture.js"></script>
-<script src="facade-relief.js"></script>
-<script src="nevsky.js"></script>
-<script src="transit.js"></script>
-<script src="rolling-stock.js"></script>
-<script src="interiors.js"></script>
-<script src="sculptures.js"></script>
+<script src="vendor/three.min.js?v=neva63"></script>
+<script id="city-plan" type="application/json"></script>
+<script src="atlas.js?v=neva63"></script>
+<script src="language.js?v=neva63"></script>
+<script src="finale.js?v=neva63"></script>
+<script src="city.js?v=neva63"></script>
+<script src="people.js?v=neva63"></script>
+<script src="varya.js?v=neva63"></script>
+<script src="cast.js?v=neva63"></script>
+<script src="varya-rig.js?v=neva63"></script>
+<script src="shops.js?v=neva63"></script>
+<script src="quays.js?v=neva63"></script>
+<script src="clearance.js?v=neva63"></script>
+<script src="metro-stone.js?v=neva63"></script>
+<script src="metro.js?v=neva63"></script>
+<script src="chronicles.js?v=neva63"></script>
+<script src="relics.js?v=neva63"></script>
+<script src="abandoned.js?v=neva63"></script>
+<script src="marel.js?v=neva63"></script>
+<script src="geography.js?v=neva63"></script>
+<script src="neighbours.js?v=neva63"></script>
+<script src="readers.js?v=neva63"></script>
+<script src="salon.js?v=neva63"></script>
+<script src="rooms.js?v=neva63"></script>
+<script src="daylight.js?v=neva63"></script>
+<script src="architecture.js?v=neva63"></script>
+<script src="facade-relief.js?v=neva63"></script>
+<script src="nevsky.js?v=neva63"></script>
+<script src="lines.js?v=neva63"></script>
+<script src="transit.js?v=neva63"></script>
+<script src="rolling-stock.js?v=neva63"></script>
+<script src="interiors.js?v=neva63"></script>
+<script src="sculptures.js?v=neva63"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 /* Карта собрана из данных OpenStreetMap (© участники OpenStreetMap, лицензия ODbL): вода, улицы, мосты, сады и застройка центра Петербурга. Клетка ≈ 37 м. */
 const MAP={"W":220,"H":176,"bbox":[59.91,30.25,59.968,30.395],"g":"fda2d3c2d7bkbc2k2bk6c4b2c4b2c3a3e3dk2b4cbk2b5cbkbkbkbc5b3ckbc6dc3e3a8gkbk4bkd2a4c4e5c6b2c2bkd5fdc8bk16c2b6k3b7k8bc3d4kb2k8cd2a2d2c3d4c3b2c2k8b2c6b3k2bc2ea2ec2kbkb4cbk3b4cbk3b4c3bkb2c10dbc5g8k8bg3da2e5a4c2bkb3c2bkd3k2c7k3bk16c3b6kbk2b5k2bk4b2c5d3b3k7c4daec3d6ck2bc2k9c4kb2kb3g2e3a2ck6b2cbk3b4ck2b5kc13bc3kbc5bkb9k8bg2dce3a5c2b2kbkc3bkc6bc2bkbk3bk16c2b7k3bk5b4kbkc3bc3dbkb3k6c6a2ed8k3c2b5k5c3bk2b3gda2e3c2bk3b4cbkb6cbk2b3dc10dc2b2c4bc5kb2kb8kb2k3bkbkbc3ea5c2k2bkbc7kb2k2c2k2bk2b3k4bkbk8c2b7kb7kb4kbfc2b3c4b4k2bk3a5c3e2d4bd3k2bc2b4k3b2kc3b3g2da4ec35kbc4b3c9b2k5bk12bc6a5c10b2kbdbkbc3k4b2kbk3bkbkbk2bk4c2b2kbk3b12k2c4kb2k2c4b2kb4ka7e2a2d6b4c2k7bkb2c2bg3a6c41b4c9db7kbk4bk2dbc5dc2a5c4k4c2bkbc9kb4k6bkbkbk2bk3c3kbk2b9c11k3b4c3k2db4a7e2a5gd3g4cgb2g3dg4c2g2a7c6b2kbkbcb4c2b3c3bkbc4dc10b4c7d6bkb3k3b3d2c6dbc2a4c2b6c8kb2c3k3cb4k4b6kbk2bc2d2k3bc14bc2k6b3c4dbk2ba5gae2a14g4a7e3a7c8kbkbc2k4c2bkbc4kc13bc3b2kc15k2b3kbd2c4bc3kdc2a5cb6c3bk2bkb2c4bkbck8b7kb2c3fc11bkb5dc3bk8b2c4b2ka5gdc2aka24e2a5c3k3c5k2c3b2kc3b3cbc8kc7kbc3bc19db2dc4kd2c3bc3a5ckb6c2bdbc8k3c2b4k5b7c9kd2c2k2b7dc2kbk3b2kbk3b2c4ka6e2a2ka24e2a2c5k2b2kc7bc2bc2bc3bckbc16kbc8b3k3bk3bc9bkd2bc7a5c2b6c7bk2bc2k3c2b4k6b5c2kc3k5b2kc2b5k3c3bk4b2kb3k4bc3a6e2a27e2c7k6c6b2c4k2bc3b2c7bc9b2c4dc3b2dk6b3dc5b2d2b2c2b4ca5c2b6c2kb7kc3k2c2b4k3b2k2bkbc2k3c2k8bc2b2k3bkc2kb2kbkb8k4c2ga5e2a18g10c4kb2c2bkbk2c2bc4kbc3bk2bc2bc3bc15bc8bd2k6bc9kdkbc3kbkbca5c2b6c2b3dbk2bk2c6bk2b2ck2b3c4kbk2c2k2b4k3bc2k2bk2c3kbk2bkb6k8g3a2e3a15g4b10c3bkb2c2k3c2b2kc6bc2kbkbc6bc17bc6d3k2b2c4b3kbc4kc3b5c2a4c2b6c3bkdk3bk2c2dc2b3c4k6b2k2bk2c2kbk4bk3bc2kb2kc2b2k2bk3b2kb4kbk5bg3c2ga13d2gb2kb2kb7c4kbc4bc2bkbkb2c3k2bc2db2c4bc2b2c14bc7db3c4b8dbc6bdb3c2a4c2b6c3k2d2b3k2c2bc2k2bckb2k5b3kb2k2c3k2bkb3k3bc2bkc3b3kbk3bk3b7k2b5c2g2d5g5a3g3kb3kb5c9kbc3k3b4c4kb2c2b2c5bc2b2c13bc3dfc7b4kb3k2c7bc2db3c2a4c2b6c3d4b3dbc2b2ck2c2k6bk3b2k4bc2b8k4c2bc2bkbk5b12k2b5c2bd6k2b2g3a3g3bkb4k3c9k2c2kbk3c7b2kc4b3c2bc19b3c5bkb7c6kdc5b3kc2a4c11d4b2d2bc8b4k3bk4bkb3kc2b4kb4kbk2c4k3bk2b5kb8k2c2dc3b2k2d3b2k4bg3a3g3k4bkbc10kbcbkc6k2c3bkbc2b5c2bc3bc9bc3b4kc3bkb4kc6kb4c5b4c2a4c3b6c2d4b2c7b3cb3k3b2k5b3k2c2b8k2bkbkc2b3kbk2b2kb2kb8k3c6b2kd2kb2k2b3k2g2a4c2bk3bc4b3c5bc7kb4c3kc4b5c6dbc11b5c3dbkb2c5kbkbk2c7b4c2a4c2b7c10bdc2b3c2bk5b2k3b2kb4c2b8k3bkc4b4k2b2kb10k2b4c7dbdk6bk2bg3a3c3kc7b3c11bkbkb3c5dc2bkb3c3bc2b2c4bc5b2kb3c3bc5bc2kb3c4b2c3b3kc2a4c2b7c5bdb2d2bc3b2c2b3k3b5kbkbk2bc2b5k7bc2kc2b3kb3kb2kb7k2b4c10k4bkbk5g4a2c5b2c3bkbc6bkbc2b2kbkb2c3kd2c2b3c5bc11dc2bkb3c7kb2c2bc5kb3c4b4ca5cb8c2kbkbd4bdc2kbcdk2bk3b8k4c2k8bk3c3k2c2b2kb3kb10k3b5k4c7kb3k4b4g2a2ec3k2bc3bc5b2k2b2c2b2k3dc3k2c5bc2b2c2b2c8d2c2kbkb2c4b2k3b2c5kb5kc3kb3ca5cb4c6kbkbk2bkbdc5dbkbk3b3k2b4k3c3b2kb3k2b2c3k3bc2bkb14k2b3k2bk2bk4c7bk2b2kb3kg2ce2ac2kbk2c3bkbc2k2b4c3b3c2bc5dbc6bc6bc4bkc3b2c6b2k2bc7kb4kbc8a5cbkb2c6k4bkbk3c5b4k3b10k2bc2kb2k2b5c2k6c2kb17kb2kb2kb2k3bkbc7k2b3kbkc4a2c3b3c2b4c2k2b2k3c2bc3dkc2bc2b2c2b2c2kc4bc6bckc4b2c4bc11k3b3c8a5c2kb3c2bc3kb4kbk2bc3dbkb2k4b8kbkbc2b4k3b2c3k6bckb4k2bkb6kb2g4k3dbk2b2kbdkdc7b2kbc5ga2c3b3c3b3c2k2bk4c6b2c2kc7bc15bc2b5c12b2ck2b2c5kb3ca5c2b2cbc2bc3kbk2bk2bk2c3kb3k5b12c2k4b5c2k6bkc2b3c6bk2b5a3gdgbdbkbk2b4dbdbc12kg3a2c2b2k2c2b3c3k3b3c2b2c2b2c2bc2dc4bc3bc6bc6b4c9bkc2bkc2bc3b3c2b3ca5c2kc5bc3k2b2ck6c2b5k3b14c2b2k2b2kc3k8bc17ba5gd2g2k2bk2b6k3c8bk3g2a2c2k2dc3b4c2b3c5bkc2b2c17bc9b2c9b2kb2cb3c3b5c2bkbca5c2bc2bc2b2c3bk2cbk4c3b2k2bk3b4k4b6c2k2b4kc2k8bc19a9d4g2k2b3k4bc8bk3g2ac6bc3bkbc2dbc3bc3bc2bc4bc7bc8b2c8b2c4b5kc2bc3b6c2bk2ca5c2kc5bc8b3k2c3b3k6b7kb6c2b5c3k7c5a13c3a14dg3b6c3kc8kbga2c4bkbdc2bkbc7bc3bc13bc6b2c9b5c3kb2k3bc3kc2b5kc2kbca6c2bc4bc10bk2c2bk3bk2bk3b10kb2c2b2kbc3bk5bkc3a35g3b4c3k2ck2bc4dgdac4kbk2dc2b2kc4bc3bc2bc11bc17b5kc4kb4c3k2bc2b3c4k2ca6c2bc4bc3b2c10kb3c2kb2kb3kb10c3b3c2b2k4b2c3a38g3kc3bkbck2b4c2dce2c4b3kbc3kc9kc12bc6bc11b7c3b3c3b4kc2bc4bc2bce6c10bd2bd2c7dkbcfck2bk2b5kbkb3k2bc2kbc3kb2k3fc3a23e4a14g2c3k2c2k3b3c4dacgc3bd2bc6bc4bc14bc16kcb4kb2c8bkdbkbkc3b2kbc4e7c9d3fdad2c11k3b2kb3kb4k2b3c3bc2kb2k3bc3a21c8ea13c3b2kc4db3kc2d2a2cbc3dbc2b2c2bkb2c3bc28k3c2b2k3b2c3bc3b2db3c3bk2bc6ea5c2b3kc3d3fd4bc9k2bkbkb7k2b6c5b6c3a22c11a11e2cg2kbc5bk3c2da2cgbc5bk3c3b2c28b3c2bkc6b3c3b2c9b3k2c4bc2a6c2b4c2d3f2d3bdc2kbkc3k3b2kbc2b7k2b4c4b6c3a23k2bk2b2c6a8e4ag2k4bc2dbkc3da2ck2c3bk4bc5bc12bc4dbdb2cbc3b3c16bcb3c4bk2b2c4bkbca6c3b3c2b2d6bc5bc3kbkb4c2b7k2bk2b2c3kb4c3a24k4bkb3c4ea3gdgae3a3g3k3gadg2kc3dac2bkc3k4b2c6bc4bkc3bc7kb2c5b2c6dc2dfc8bkbcbc2bk2bc4b4ca7c2kbc3b3d4bkc9k2c2b3cbk3b7k3bc3k2b2c3a25c3k5b2kc3e2agdg2ce2a5g3kga3d3c3a2cgk2c3kbk3bc3kc2kc3bc8bc4b3cb2c6dc7d2bc5bkc2dbc2b2c4bk2b2c2a6c2kbc2b2k3b2kb2c2b3kc2k2c7bkb6kb3kb2c3d3bc2a13c4a9c6k4bkc4e2kdkc2ea7g3a7c3a2c7bkbkb3c12bc3b2k2c4kc11bg3c4bdc4bc2d2kc2bc4bkb2c4a7c2kc2k3b2k2bdc4b3c2bkcbk4ckb5k2bk2b2c6d2c2a12c9a6c7k3b4c4ec2dc2ea7g3a7c2da2c2fc4b4kc7bc4bc7bkbc4bc7b2g2ad4cd3c6bkb2c5b2kbc2bkc2a6c4bkb2kdb2c11b2cd4c2bkb3kb3kbc5bc2dc2a11c3k5dc3a5b4c5b7c5dc2ea8g3a6c3de2c6kb3c3dc3b2c7bk2c4b3c8bg4a5dcd3c5bkb3c3b4c3dk2c2a7c3bk2bkd2b3c2bc9d4c2kb2kb3c7bkbc4a11c3k6d3c2a4b3kb2c5b6c4ac3ea8g3a5c5ea2c5bk2c11bc4b5c4b3c4dg3a3d3a2dc2d3c5b3c5b2c2k2bkd2c2a7c4b2kd2b2c3b4c12b3c9bkbkbc3a11c3k7d4c3a2b3kbk2c5kb6c4e3a9g3da2c2a2c2ga3c5bc2b2c2bkc3bc4bkb3kc2bc6d3a4d6agbcd2ec5bc4b2c2bcbk3bkdc2a8c8b2c3b4c2fc18kb3kc5a11c2k10d4c3ab3kb2k3c5b3k2bkc3e3a9g4c2a3e2ak2a3c5bkc3bc24d3ad9ag2c3e2c8d2b2c4b2k2bdc2a10c11b4c2ac2bk2c8k2bk4bc5a12c2k2bk8d4k2c2bkb3k3bkbc5kb5c3e2a10g2c2ga2gc2ga2dga3c3kc3bc24d3a2dbd2b4ga2g2c3ec7bd2kbkc2b5c4a14c12f2cb3kb2ckb7k2bc5a13c2k12d3k4ck2b2kbk4b3c4b6c4a11g4ag2b2g2a2dg2aec5kbc3b3c3bk3bkc5kbc2d2gad3b2d4ga3gbc2dc8bd2b2c3bc5a18c13b2kb2c2kb2kb5c5a14c2k19b2k2b5kb2kb3c5b3c6a15gb2k2g2a2d2ceac4bc11b3kbkbc6d2bg2ad2bd5c3e2c9f2cbd2c8a2e2a18e4c15k2b2c8a14c3k13c2k3bk2b2k9b5c6kc6ga14g3k3ga4cga3c5bkb3c9bkb3c3db2kga2dgd2c6e2c9f2c2bkc6a24e3a6c19a16c3bk13c2k2bkbkbc29ga15g2k2g2a3g4ac8b2c3b2kc5bkbc3bkbkgca2dc4a3e2a6ec3f3cb2c4aea24e2a40c3k15bc2bk5bc17fkc8bc2ga15g3kg2ag2k2ga2c14bcdkc8bkb2c2ac3a6f7e2ac3f2c5a3ea24e2a39c3bk12b2k2c2b4k2b4k2bkbcb2kb2k2b3kc5b3c2g3a15g2ceg2k2g2a2c8kdc7bkb2c4dbk2c2ae2ceaf12ca2c8a30e2a38c2k14b4kc2kbkb2k2b2k5bc17b3cbk2g2a17eck2g2a2c2kc6b2c3b3c3b2kc4bk2dgc2e2af13ca3c5ea31e2a36c3k4bk10b4kc2k6dk8c4d2b5k3c3b2c2bk3g2a16gck2ga2c3kdc12b3c3bcbc2bk3c3eaf13c2fa2c2a3e2a30e2a34c3b2k16bkbkc2k2bk3dbk8cb2d2k3bk2bk2c6k3bkg2a16g4a2c2k4dc18bc2bk2bc2a2f14cfa4e2a34e2a31c6b2k19bc2k5c2k9c2bdb2kbk3bk2c3b2k5bkga18ga2c2dk3bk2dc6b2k2b2c7bk2c2e2f17a4e2a33e3a30c4b2cb2k6b2k2c2k4b2c5k2bc6k6c2b5k2bk2b2kc3b3kg5a20c3db5k2dbc5bk2b3cb3c2dbc2a2c2f16a4e3a32e3a27c5bk2bcb2k4c5kc10b2ckbc3dbc5k4cb6k4bk2bc2kbg3a23c3dkb5k2bc8b4cb4c4e2f18a6e2a32c12a14c7kb5cbk2bdc6bcbkb2cdc2kb2c5dk6ck4c2b6kb3kbkc3g2a6c6a12e2c2gk2b3k2bc2b3c17aef14af2a7e2a30c33k3b5cb4dc2b4kcbkbc2bc2k2c4bdb2k3b2c2k3c2bkb8kbkbc2ga2c7bc5a9e3a2cg2kb3kbcbkb3c15e2f14a12e2a26c15b3c13b3c2k2b6cb2d2bcb4kbcbkbc2dcb3c3db2k5bk2ck4cb6kb6kc2eac3b4c2b2c5a7e3a4g2k2bkc2kb2kb4c11eaef11cf2a12e2a21c60bfcd3c2dcd3c4k7bk2ck4c2gc5g2kbk2c2e2cgbkcb4c2b3c4a5e3a6g3kb5kb6c4dc4ae2f12c2fa12e3a18c5bc9bk2bc60b2k2ck2bk2c2k3c3a6cgkc3aec2k3c2b4cb2c8ae3a9g2kb11kc7a4f13ca14e2a13ea2c11b2c3kb2kb2k3b3kbc2b3k5bk2c2kb2kbd2b2fd2fbc21db3kc5k2ck2gc2a2d2c2a2c3a2c5b3c2bk2c7bc5ea11g4b7kbk2c6a5f11ae2a13e3a10e2c4b2c5b5c19b3k5b2kc2k4dc2kb6c2b3kbcbk2c2k3b2c4bkb2a4c7a2gc6a5cgb2c3b2c2b2c5b2cb2kc4a14g12c5e2a32e2a6ea2e3cdb5c2b7c32bk3d2e2c2b2d2c2b2k2bcbk2c2bk2b2c2bc2d3ag3ac5eac5bkgc6b2kc3b3c7b3c2dbkc5a25e2a2e2a32e2a5e2c4acgb5c2b3db3c3b4kb8kc2b11c2bk2gdaececgb2c3bkb3cb3c2kb4c2d2c4g2kg2a2gae2c3dc2b3c2kb2c2kbkc3dbc5kcb4c2kbc6a24e2a37e2a2e2c4dfa2gbkbkbc2b2kdb3c3b14c2bkbkb7c2k2c2a3da2d3c21d6k4g2a3c3b2dbc2bk2ck2b2c2k2c8b2kc2kbkbcb3c7a22e2a37e2aecec2dad2a2c36b8c3bg2ead3a5gc21d4fk4bc4gc3kdbc2bkbc2k2bc2bkbc5dcb4c2db2c2b2c10a19e2a37ec4a2d6ac47bgaecd4a4dckbkc2bcbkb2kbcb2c9kbk2c2bk3bc3b3c2kb2c2b3c8d2c2b2k2cb4cbkbc11a17e2a37c6adfd4acgb2c5bc2b3c3b3cb9kc2kb2k2bc7bdad7a2d2cb3c2bcb6cbc5d3c2k4b2kb4c3b2kc2kb2c2bk2bc7dbkc2kb2c2b3c2bkc7b2c5a14e2a35c8acd5a2c5bc2bc2bkbc3b3cb2kb2kb4c2b10c2b2gd8aec3b3c2bcb6cbc4d5fk4bkb4kbc3b3c2k2bc2bc5b2c3b2c2kb3cb4c2b2c5b4c13a5e2a29e2a2c3bc7ad5a2c2bc2bc2b2cb3c28bc2dbd3fd3c3eac2b3c2kc13bd5k5b4kb2c3b3c2b4c7b2c3d2bc2b3c2b3c10bc21ea30ec3kc6dc2ad4ga2c8b2cb2kc31d10ec2a2ckbdc2bcb5c4kc2kd3kbk5b4kbkbc3kb2c2b2c5bc2b2kc3bk2cbk3cb3c12b2kb4c2b4dc9a24ea2ec8d5ca2d4a2c8b2cbkbc3b9kb2dkc2bc2b2kb3c3d9a2cd2acb2dc2bck3bc4bkc8k5b5kb2kc3bkbc6bkb2c2kbc3bkbc2b2dc2bc12b8c2b4c3b3c5d2a21e2c2k2c3bc2d5c2ad5acb3cdc2b2cb3c3b7kb5kc2bc2b2kb4c2d9ae2d2ackc6kb2c15k6b4kbkbc3bkc5bc2bkb2cbk2c3db2ckb2dc7bc7bkb6c2bc5b3kbc4da21c3dkc3k2c2d5c2ad5acb3cdc2b2cb3c38d2e2a4ckck3bcb2c8bc3b2kbk7b2kbkb2kc8b3c2b3c2b2kc3b2c2bc5bkbcbc7bk2b2kb2c6kcbcbc6da19c3kbc3kc2bkcd6ca2d4acb2kcbc2b2ckbkc49k2b2cbc4kbc4kc2b2kbk7b8c8kbkbcb3kcd2bc3bkbc7b3c2bcbc5b8c4kbc5b2c4a15ea2c2bcbc3kb2c2kc2d5c2ad4ac2b2cbc2b2cb3c3b3c7k3b3c2b3c24bk2b2c5bkc9k2bk8b3k3c7bc2kbkc2b2kc2k2bc3bc5b2cb4c9k2bk3b2c7kb2c2bc4a15ec3b2c4b5c2bcd5c2acd3a2cb2c4b2ck2bc7bc13b3cb3d4b3c2kb3kb2c6kbc5kb2kc11k9b2dc7bc5bkbcbkb2c2kdc8kb2c2b3c2bc5b2k4bkb4c3b5c5a14e2c2kb3c3bg4c3bc2d5ca2d3a2cb2c23bk2bk2c2bkbcb2k2b2k2bkc2kb3kb3c11kb2k2bc2bc7k9bc5b2c3dcdc2dbdc2kb2c2b2c9kb2c2b2kc2bc5kbk2bk4bkbc2bkb3cbc3ea9ea2ece2gbkbc6a4c2gc2d5c2a3de2c12bc3kc21b3kb2kb3cb2kb5kc2bc7kb2k5bkbc6k9c6kbkc5dc2b2dc2kb2c7b3c2b3c2bkb2cbc5k2bkb2k3b3c3kb2c2bc3ea9e2c4ag2c5e2a2g2a3c5d3c2a2ece2c4b3kbckb2c3bcb6c2bkbc9b6kbk2cb7k2c2kb2c4bkbk7bkc2k2cbk7c5bdc2k3c2bcdc2b3c2k3c8b3c2b3c2b3c2dc5b5kb2kbkbc2d2c2bc3e3a6ea2c3bgcac2gca2ec2g5e3c8aece3c2b7cb3c3bc9b2c10b4k2bk2c2b3kbkbk2c2b2c5b2k6b2kc2k2bck6c5bk2bc2b3c5bc2kbkc7kb2c3b2c2b4cb3kcbc5dbk2b2k4bkbc8a2e3a5e2c3db2de2c2a2cgc3b2k2ce4a2c5e3ceacfb5dcb2kc5b6c2kb3c8b4k4bc2b3kbkbk2c2bc7kbkbk3bkc3k2bcbk3c5kb2kbk2c2b3c2bc4b2kc7b3c3b3c2b2kc2b3c8k4bkbkb2kbc3bc3a4e3a4c3b5c2e3cdgbkc7ec3da4e3agdca2cb2kb3cb3c3bcbkb4c14b3kbk4c2b4k4bc6b2c3b2k2bkbkc2kb2kcbk2c5bkb2k3bdcbkbc3bc4kc5b2c2bkbc3b2c3b3cb2c10k6b2kbkbc5a6e2a3c3k2b3c2bceagb4c7ec3d4gac2dgbca2c2b5ckb2c3bcb4k2c14bk7bc2b4kbk3c5k4c3kbkb3c3b2k2ckc5b2k3b2kb3c2bk2c12bkb2c2b2c3b2kc2b3c13fk3b2kbd2b2c3a8e3c3bk3bkc2b2cecdb3c3bkc2e2c2d7c3k2gceacgb4cb3c3bcb3kb2cb4c5b2c2kbkbkb3kc2b6k2bc4b2k2bkc3kbk3c2b5cbc3b3k3bk2b3kdc2b3c9bc2b4ckb2c3b3c2b2c8dc5fk3bkbd2c4ea9ec3db2k2b2c2bc2ecb4c3bk2gagc2d7c7ea2cb4cb3c5kb2kb2cb4c20bkb4k3c3bkbkc3dc3bdkc3b5cbc4k4bk2b4k2c2b3c8b3c2bk2c2kb2c3bdc2bc6b2cbc5k4b3kc3a2e2a8c4d2bkb2c6ecb4c3k3cac2d8c4ec3eac2b2kcb2kc12b7c2b2c2b4ck2b2c2b5kbdc5b2c13b4kbcb4ck5bk3b3kdc2bdc5bc2b2kbcbkb2cb3c3bdc8b3c2bcbc3kb4c4a12c6db2c3kc4ecb4c2bk2bcacd8adac4fdca2cgb2cb3c27b2ckb2kc2b4k2bc3b2c4kb3c12b2cb2k2c2k2bk5b4kdc7k2dc2b3c2bk2c2b2dc10bcb2d2c8bkc4a13c8kc5kcga2gb3c4k2gcagbd4fd2acec2fd2bga3cb2cb3c15b4c2kbc7bkbc2bkb2c2kc3b4c2kb2kb4c4bc2kc4b4kc2k4b2kb4kc9bdbcb3kcbkb2c2b2c8kcbc2d3c12a13c6bc6kc2kcgcagb3c6ga2gb4cbdfae2c2d2b2gca2c2bcb3c30bk2c3b3c6b2kc2bkb3k2b2kc3kcb5cb2kb3cbk4bk2b2kc5b3c2b3c2b3c2kb2c2bc9bc2kcd4c2f2c6a13c6b2c4fc3kc2bcacbc5bc2gacgbkc4kgdc4d3bc3a2c9b4c2bdcbc31k2bc2kb8k2c2b2cb5cbk2bk2c2bkbkb2dkc7b3c3bkbcb3kc2bkbc7kc4kc4db2kcfc5a14c5b3c12bcac7bc3ac5d2c2b2kc3dc6e2c9bkb2c2bkcb6c17bc7b3c2bk4b7c2b6kbcbk3bkbckbdb2dc5b3c2b2kc2bk2c2b3c2bkc11bc3dc3k3c5a12e2ac5b3c2dc5kb3cbcacgbc3b2c3agb2c6b3c10e2c2bkbc4bk2bc2b2cb3kb2c9bkbd2c5bc24b3kbk2bcbk3bkbc2d3c7bk2bcb3c3bkbc2b2kc7kb2c7bc2bckc5a15ec5b3c2d2c4b5cbga2gbc3bkc3agb2cf3c12bc3a2cb3c3d4bc2b2c11bcbc2b2d2c41k5bkc2dc5b2c2kb2c2bd2c3bdbcb2c8b3c3bcbc3b2c5a16c4bcb3c2d2c7b2kcbga2gkc3kc3e2c2bcf4cbkc4b3cbc3a2cb3c3b5c2bkc16kd3c3kbc13bc2k2bc2kc3b2k3bc5k2b2kb2c8k2bcb2kbcb3c3bdbc8b2c2b3c7kc5a17c3fc2b2c3dc13bga2dbc3bc2gac7fc2b2c3b4c5a2cb3c3b5c2b2cb5dc2b2c2bc2d3c2bc2bkc4kbc3bdc4k2bckbc2b11ck2bd2bc6kc2bk2c2b3c2b3c3dbc7b4c2bkc4bc7a17c2f4c4d2c4kbc10ec5b2c3ackb3c6bc3kb3c5a2c2d2c3bkb3c2b2cb6c5bc4bkc2b2c8kc4dbc3kbc2k2c2b2k2bkb2kbc2k2fd2c5kb2c3bkbcdbkbc2b3c9bc2kb3cbc11ea13e3c4f5c2d2c5kbkc9ec6bc3agkb3c2b2c7kdc7ec2d2c27fc6b3c3bc4bkc2bc6b2c3bkb8c2d2fc5dc2b3c2kbkc2b2kbcb3c7b2kbc2b2kc2b2c4a4e3a12e2c2kc3f5d2c7kc3bckc4ec10agb4c2b5c8fc4a2cb2c27kbc3bc3bc4b2c3k2c3b2c3kdc2b3kb6c2adc5kd3ckb2c3b3c2kbkc2bc9b4cbkbkc5a7e2a12c3bkc4f2d2c5bkc4kb2c3bga2c9e2c3b2cb6c3kcb2c6a2cb2c3b7c17b2c3k3c4bc2bc4b2ck2bc4kc2kbk2bkb3c3ac5k2d3c2bd2c3b2kck2dbc7b3c2b2kc2k2c4a9e3a10c2k2c7d2c6b2c3bkb2c3gcacgb2kbc4ec8b4c3k2cbkb2c4e2cd2c3b8c2b3d2bc2k2dc3kc5kbkc8bc5kb2c2bc3b3kb3kb2c2a2c3kb3kd3c2k2c3b3c2kc9b4cb2c3bc3a12e2a8c3k2c3kc4dc4bc8kbc4ga2cb3kdc2f2ec15bc2b4cb2ce2cd2c3b2k5bc2b2d2b2c2b2dc3kc2b2c9bc3b2c3b2c2b2kc2k2b5kbc3a2ckb3kb2cd2c2k3c3b3c7bk2c2bkbc4kc3a14e3a6c2bkc3b2c15b2c6bc2acdbd4cbc2eck2c15b3c2kc2ac2d2c3kbk2bk2bc2b2d3bc2b2c3kc4b3c3bc5kc2bc4bckbkc3b2k2bk3bc2a3cd2kbk2bc2d2c2b3c2b3c7bkbc3bd2cb2c3a16e2a4c7b2c9b3c4kb2kc3b2gca2dbkd3c2bgfecb3c2kc13bc2kca2cb2kc3b8c2b2kd2bc7kc2bc2b2c9b2c8kbkc2k2b3k4c2a4c2dbkbkbc2d3cb3c9b2c2bkbc2b2kc5ea16e3a2c2k2c3kc12bc4b2kbc4bgca2g2b2dkbc3fa2gb2c3k4c15e2cb3c3kb3kb3c2b3db2c2b2c6b2c5kc2kc4b2c2b3c3bkc2k5bkbkc2a4c2db3c5d2c2bkbc7dbkbcb4c2b3c3aea17e2c3kc4kc17b3c3bkc3a2cgbkb3c2bc2acgbc3k4c16e2cb3c3kb5c4b6c2bc8b3c3b2c3b2c4kb2c7bk8c2a5c3dc4fkc2d2cb2c6bc2b3c2b3c2bkc3a20c3bc3b2c10bkbc4fcbkc3kbgc2eacgb2kbk2c5acb2c2k4c4bkc4dc6e2c7bkb3c5b6c2bc6bc8b2c3b3c2bkbcbkc4k5bk3c2a5bc7b2c2d2c8b3cb4cb4c5a15ea3c8bc11b2c12g2c2ae2cgkbk2b2c3kc2ackc3k3c4bkc2fc2d2bdkce2c10db2c4bkb5c2bc2kc5bc4bc4bc2bc2bkbc2bdc5kb2k2bkc2a6k2c3kbc2kdc2dc5bc2b3c2b3c2b2kc4a16eac3bc4bdc9bc6b2c6gc2a4c3kb6c2k2c2ac4k3c12d2bdkca2ckc12bc2b7c7bc8b2c3b2c8d2bc4b8c2a6kbc2db2c3d2c6bkc3bkbcb2kdc2b2c3ea16c3b2c14bkb2c3kbk2c7a3c3gbc2kb4c3g2ceagc3kc5db2c5d4bc2ac2b2cbc13b6c6b3c5bc2bc4b2c4k2c2b2c3b5kb2c2a7b2c3k2dc7bc2k2bc2b3c2b4cbc3e2a14c3b2kc14bk2c4b2c8e2ac3bkb2c3b4c2gca2ecgb2c6db4c4b3kbca2cb2c2bc3b2c12b2c6b4kc4bc3b2c5dk3c2kb2c2b7kc2a7c5k3c5kb2c2b4c2b3c2d2bc4aea11e2c3b2kc3bg2c9b2c4kc6gce3c3gc2bk2b2c3b2c3a3cgbd2bc5kb5c4b4c2a2cb2c2bc3b6c17kb2c10b2c3fdk4ck3c2b3k2bc4a7cbc2b2kc5b2kc4b3c3b3cbkdc3a2ea8g2ce2cbkbc3bgc2a2c5bc6b2c5gc2a2c2fcb2c3b5c6a2c2gbk2bc5b2k3b2c4b3c2a2c2b2ckbc6b6c15kbc2b2c4bc2bc3d2k2bkck3c2kc9a7kbc2dc7k2bckbc2b2kc2b3c2b2c2e2a9g2b2cacbc3b2g2ae2a2c2kbkc5bc7a3c4bc2b2c2b5c4aec2gc2b2dc4bc2bk5c2kb3c2a2c6b2c3b2c9k2c15b2kbc3bc4bd2k4ckc14a7bkc6k2bcb2c2k2c2b3c3b3cbc3a9g3b3gaec3bg2ca2c3ac3bk2c2gc2e2a3e2ac2gc3b2cb2c3b2c4e2ac4bc7b3c2bk4c2kb3ca3cb2kc7b2cb2c5b3cbkc12bkbc9d4c10b5c3a8bkc5k2b2c2bck4c2b3c2b3c4a9g2b5gcecgbgca3d3gac3b2k2c2a3c7gb2c3kbc2kbc7aec2gbc3bc5b4kc2bk3c2b2gc2a2cgb3cbc5bc2bc2kbc2b2c2b2c3bc10bc2kc15b2c2b3kb2c3a8c5b3kb3c3k2bkbcb3c3bdbc2a9g2b5k2ca2c3a2d4c2ec4b2c2a2cgcbdb2c2b2c4b2kckbc5a2cgc2b3c7b2kb4c2bk2c2bc2a3cgb4cb3c3bc2bc2bc3b2c2b2c3b2c11k2c10bkcb3kc2bkb4c3a8c3kb3kb2kbkc2k5c2b3c2d2bca10gb5kb2gcece2ag2da2e4c3kc2a2cgbckb3c8kbkc7a2cgbkc2kb2c4b10c2kc2bc2a3c2k2b2c2b3c3bcb2cb2c2kb2cb3c3b2kc5bc11kbkc5b3c3kbk2b2c3a8cbk3b7c3k4b2cb4c2dc2a9g2b6kg3ecac2gbd2aec2ac5e2cgb2c2bc10b3c6eac2kb2c3bc4bk2b8kc6a3c2b2kb2c2b2kc3bcb2cb2c2b2c2b2c4b2kb2c4bc5kc4kb3c4bk2c2bkb2kb2c2a9c2k4b5kc3k5bc2b2c5a9g2b2k2b2g3a2e3a2dg2c2ecgac4a2c2kb2c13bc4db2cecgc2b3c8bk2b6c7a2c6dk2ckb2kc8bc3b2c3kc3b7c11dbc2b3kc4b2c2bkbkbkbc2a9bc2bkb5kc2bc2k3bkbc4bc2a9g2b5g3a3c5a3g2e2cgac3a2cgbdbc3bkc5kc6kb2kc2ecbkc2bkc5k2c2bkb6c5e2ac2b4c5kb2c12b3c7bk2b4kc5bc10bc2bc6kb2c6a9b2ck2b3kb2c2b2c2k2b3c3b2ga9g2b2kb2g2a3c3bc2g2ca4g3aece2cgkbd2b2c7b2c6k2c3aecb3ckc5bkb2c2b8kc2ae2c2kb7c3b2c3b4c5k2bcb2c4b2kbkb5c10b3c3b3c4b2c3bkbc2a9b2c2k5b2ck2b2cbk3c2b4ce2a7gb5g2a2c2gb3c2bkg3da5e2c2kb3d2c6dc6b3c4bga2c2b2c8b3kc2b6gc2a2c5bk3b3cbc8b4c3b2c2b2c3b2k5b5c10b3c2b4c6b3kbc3a8bkbc2k5c2bkb2c2b2k2b4kgaea7gkb2g3a2c3b2fdc2bkb2kdg3c2ec4kb2c6bkbc6bkc3kb2ga2c2kc5b2c2db4c2b3c3a3c2b2c4kb4ckbc14b2c2bkc3b3k3bkb2kbkc4kc11bc2bc4b3kbc3a8kbkbc2k4ck3b3cb2k3b4ga8g2kg3ae2c2kc2bd2c2b2k2b5cgac4kc14bc5kc2kc2a2c7b4c2b5c2b2c2a3c2b5c3b3c9b2c8bcb2c3b4k3b4kb2c3bc2bc5b3c4k2c4b2kbc3a8k2b2kc2bkc2b6c2b2k2b3g2a8gc2ga2e3ck2c2bkbc2k4b5cga2c7gce2a5ec5b4c4a2gc5bk3bkc2bkb3c4e2c4b6c4bc5bc3b2c2b2c11b4k3b7c2kbc2b3c5b2c2kbkb2c5bc4a7bkbk2dc2kcb6kbc2bk2b3ga9g2ea2c3acgbc2bkbc2b2k3bkb2cdcac8a2c2gc3ea2ec3g2c3gce2c6b6c3kb3c2eaec2b2c3b6c7kbc3b2c2bc3bdc7b4k3b2c7bc5b2c7bk2b4c9a7kb2k2dbc3b8c2k4b2ga11c2g2bca2cb2cb3c2b2k2b2kbc4ec8ac2b2ckc4e2a3c5aec8b6c2b3c2e2ac4b2c4b3kbc5kb2c4bcb2c2b3cb2c4b4k3b2c9bkbc2b2c6k2b3kbc9a7k2b3dbdcb8k2c2k3b2ga9g3kb2dgcac5kbc2b2k3b3c4e2c4bc2ac2b2cbc8a4e2ac6kc3kb5c2bc2eaec2kbc3b3c2b3c5b3c7b2c2bkc2b2c3b4k4b2ck2dc5b3c3b2kc5b5c2b3c6a5ek2b3d2c2kb3k2b2kb2cb2kbg2a8g2b3k2bkcac2dc2b2c2b2k2b2c7agc6a2cgbcbc6bg3c2aec7b2c3bkb4c3a2c5b2c3b3c2bc12b2c2bc3b2c2b2c3b4k5bc2k2b2kc3b2c5kbc5bkb2ck2b2c6a2e4k2bk3bckb6kbkbkc2b2kga8g2kb4kb2ga2cb2cb3cb2f2c7bcag2c6a2g2cbc6bkbkbgc9b3c3kb2kc2e2ac2b2c3b2c3b3c5b3c10bc2b3cb2c4b7k3c2kb2kb2c5k2bc10bc2bkb2c3dc2e6k2b4c2b7k3b3cbkbga8gk3bk2bk2gcac2bc2b2cb2c6b2c2ga2c4b2gca2gcbc2b2c2b5c4b2kc3b4c3b2c2ae2c2d2b2c3bkc3bc5bkb2c4b3c2b2c2b2c2b2c3b8k3c2k4b2dc4b2k2c3b2c6k2b3c7e5kb2kb2cb8k3b2kc2kbga8gk6bkbc2a2ckc2b2c9b3cgcec5b2gcac9k3bc4b3kc3b5c5a2c4bdkb2c3kbc7b3kbc5kbc6b2c2b2c3b8k4cbk3b2kc5b3c4kbc5k2b3c7e2a3b5c2b10kb4c2bga8gk7c3gcacbkc7kb2c3b2c3ecgc3b2c3ec16bkb2c3b5kc2a3c5kbk3bc3b2c6k3bc3kc5b2c6b2c4b8k4cdkbdk3c2bc3bc2kc3kb2c5bc9a5bk2bkcb13kb2kb2ga7g2k5c5kcackc8dkbc6kga2gc9ac3k2c2b2c4dcb2k2c3b5c2e2ac2k2c3bk5c7bc3b2c3b3c4b2c11b9k4ck2c7k2c5b2kc3kdc15a4b2k2c2b6k2b5k3b2g2a8gk4bcb3c3ac6kbc2b3kc3bd2gcac9ga2c2b2c2bc4a2ckbk2c3b3gc2a2c5bc4bk5c5d2bc7b4c7b2c7b10k3c6bdc3k2bc3k4c3k2c14ea3kbk2c2b13kbk2bga9gk3b2c2b3c2ec6b3cbc6b4ge2c8gcac2b2c5bda2cdb3c3b2c2a3c3b2c7bkbkc4b2d2b2c5b2kbc2bc4b3cdbc4bkb2kb5k3c2dkbdbkbc2bkbkbc2kbkbc10kdc4e3a3b2dc2b14k4bga8g2k2b4c2b2ce2c2b2c2b3c4b2c2k2c4ec3f3c2ga2c2b2c5bdad4b2c3bc2a3c2bk2bc2b2c3b2dc5b5kc4b2k2c2kbc4bkc2dbc3d2k4b5k3c2db2db3c2bk2bk2cb5kc2kbc4g2ae4c2a3c2bc2b2kb6kb3kbk2bkga8gkb6c2gc2ac2b3c7bdkbc8ef4bfc3ac8kcbgd5b2c5a2c3b3k3c2b2c3bc7kb3c5kb2c2b2c6bc2bc4d5k3b2k5cdbkdb3c2bkbkbkc2g4c2kb2cbgcea2gc6a2bc3bk4b4k4bkbk3g2a8gb3k2b3c2a2c4b3c3b2c2b2c8bcaf2b2fc3ac7b2cbk2d4b2c3a3c2bc2kb2kb2c2b2c6bc3b4c3bc2bc2b2c9b2c3b2d4k8c3b3k4c2bk3b2c2ga3e2g2c2g2aeg3ac6akb2c3bk3b3k3bk6ga8g2b7g2a2c2b2c2bc4b3c9k2bcafgfc3e3c7bc2b3d2b4c2ea2c2bdc2b3kb2kc2dc5kd2c3b2c3b3c3bc5b3c3bc4bkbk2c2bk4c5kbkb2kbc2bk3b3cgagc2a3c2a3c2kga2c6g2k2bc2bk3b2k3b3k3g2a8g2b6cga2c4kc4kc2bc6ae3c3g2a2c3a2ec5b2c2bc2b4dbc3e3ac2dbd2c2k2bkbkc7d4c7b4dc8kb2c8b5cb2k6bkc2k7c2k4b2cgagbcg2ae2ac2dbkdgcec5ag2kbk6bk4b3k3ga10g3cb2gceac2b2c3fc2bc5a5c3ea2c3efa3c7kdc2bc2b2kgc3a2e2c2gd3kbc3b3c7f2d5c6b5c5bc2b2c2bc5b4kc2b4k6c2dk6c2k2bkc3gagb3g3c2d3b2k2cagc4a2gk2b5k7b2k3ga8ga4eg2caec2b2c4fc2bc3a4c3gc4a3e4c4fc4kbc2b2cbgc2a5c4b2dkbkbc3bc7kdf2d5c4b4c6bc2kbc2bkc8k2c2b5k6cdk6c2k5bkgagb6cbd3b2kbgagkc3a2g2k3b4k6b2k2g2a8g4cea2eac2bkc2b2c7eac2gcbkbc7e3c3fkc5k2c2bkc3a5c5b4k3b2c10k2bf2d4c3kb2kc4kc8b2c12db4k6bck4bk2c2bk3b2kgagd3bd4bd3bk2g3kc3a3g2kb6k3b4k2ga9gb2kcg2c8kbc7ac2gb2c2bc5bc4ecgkc7kbc2gc2a5c3dc3b4k5bc10bdf2kd4c3bc4bk2bc7bc6b4c6kb2k6cb2k2b2kc2k7gad9bd4bk6c2a4g2b5k4bkb2k2ga8g2b5kc3b2c2b2c2bc3a2c3b3c4bc7ga2c5bc3k2c3a5c3k2bc3b2kbk6c11d2kbc4dc6bk2bkbc3b2c8kbkb2c2bc5kbk4c2kb2kbkc3b2k2b2ga2d8kbd3b2k5dca5g3kbk5bg6a8gb4k2c3bc7b2c2eacgbc6b3c7gcacgk2b2c6ea3c4b2kbk2c2b4k5c6b2c4kd2c4d2c4b4k2b2c2b2c9kb2kc3bkb3c2bk4c2bkbkb2kc2b2k2b2g2ad9b2k3b3k4ca7g3k3g4a13gk2b2k2c2bc2b3c2b2c2aecgb2c4b2c7b2cbga2gb4kc3ae2ac3bd2b4k2c3b4kb2c7b3cbc2dc2bkdc6b4k4c2bc5bc5b3c2k2b4c2bk4c2kb2k3bc2k3b4gad9k3b2k4b3ca9g5a14g3bk4dc4b2c4bc2a2c2dc12bc3bc2gcackbgc3a2e2c3b2c2b2kb3kc3b5c6kbc2b3kc2dc2dc4b2c2b3k2b2c8b2c10b4kbc2b2k4cb3kb2kc2k2b2kb2ga2d6k2b2k2b6c3a12g2a15g5k2bkc3bc2b2c3a2cgc8fc2b3c4b2cbcacbc2a5c3dc2dc2db5kc3b4c5bc2bc2k2b3c7db3kc2b2kb3c3bc4bc4b2c5bkbkb2cb2k7b2kbkbc2k3b4g2ad4k3bk5b2c5ea25g2a6g4bkc4b2c3a2cgbkdc4fc3b2c3bc3dc2gcecea4c5dcec3k2b5c3b3c6bc2b2c2dkb2c6d3bkbc3bk3c3bc3bc5kb2k2c6b2c5k6bk2b3c2bkb6gad2k9bkc5e2ca25g6a5g2dgc3bkc3acdb3c3fc8bcbc3b2c3e2a3c2gbc3dkc4b7c3bc6bc2bc2kc2k4bc3d6b2kc2b2kc6bcb2kc3b4kc2kb2c10k3bk5bc3b4kb2g2ec2b3k4c5ae2c3a24g2k4g3a7c7a2gbkc14bc8aeae2c2gb3c3b2c5b4k2c8bc2bc5bc2k3bc2b2d5k3c3bc5b2c2b2c4kb2kc3k2b2k2c2k3bk7b5c2b5c4egkb2kbc6a3c5a24gk7g4a4dc6a2gc5b2c5b3cbc2bc3a4c3b2k3bc3b3d2c2b6c9bcbc2bc2bc3k3bckb2d4k2b2c4kc6b3c3bkb3c2b2kb3c2k2b2k7b2k3bc2b2c5bcagbkc6ae2ac3k2c2a23g2k6b4g5dgac4ac5b3c3bc7gc3e2a2c3bd3kfb2c3b4d2cb6c7bc4bc5bc2k3bc2b2kdbk2b2kc3dkc2bc5kc7bc2k4bkc2k2b3k6b6c6b4c2ec5a2e2c4kbkc2ba23g2b4k2b7kbga2e2c2ec11b2c3bc3a2e3c3k2bkd2f2bfc3kbkb3cbkb2kbc5bc4kc2bcbc2bc3k3c2b3kb2kb2c8dkc8dkc5kb3kbcbk11b3k2c4b2k3b2c2ec2a3e4cbkbkb2cbca24g2b3kb2g9a2e6a7c10a4ec3bdbkb2k2fb2c20bc4bc4bc5bc2k3bcb7c14b2c4b3kc2b2kbkbc2k10bk2bc6bk3c6e2a4c2eag2b4c2bca25g5cg2a10e3a16ea6c36kbcbc2bcbc7bc3k2bc2b4c3a6e2a2c8b5c2kbkbk2c2k9bkc4b2kc2kbc5a3e2c6ga2gbkb2cbc2a15ga13cea11c17a3ea3c3dc35b2c2bcbc10kc2k2bc2b3c3a2c8a4c5kb2kbc2kb3k2cbk10c3b5c6a6c5k3ga2gb2kc2kc2a12g4a4g8e2a5c10b2c2b2d2bkbc11b2dc3db5cb4cbc19b3cbc7bcbc2bkc2k3cbc3a2c13a2e2c8b5kc2bk5b2k2bc2k4c6a5c5k4g3a2gb3cbc2ka9g4kg3a3gb7cg2c2gc2db5c3kb2c2b4kb2cbkb5kb3kc35b3c7dcbc2bc2kc2k3c4a2c3k4c2b2c6e2a2c6b3kdc2kbk4b2k2b2c8ea4c5bk3g4a3g2k2c4k2a6g4k2g3a5gb13c2dkbkb2c3k2b2cbk2bkb2cb7kbkbkbc2db10cbc3bc2b3c10b3c5bcbc2bckc3bc2kbc3a2c2bk4c2bkdc2b2c5a4ec5bc2b5k2c4bc7ae2ac5dkb2g4a3g4c7b2a3g4k5ga2g2a3gk6b7c2bk2b2c3b4kc2dkb4cb7kb5c34bc5bcbc2bcbc5kc5aec3bk2b3c2b2dc2b2c9e2a2c20a4c6k4g4a3g4bc4k2c2b3g4k4b3kg5a2g2b4kb8c2kb2kbc3b6ck2b4cb2c14b2kb2kb4ckc3bc2b4c2b4c6b2cbc2bcbc8kc3a2c2b3kb2k2c2b3cbkbc3bdkc6a3e4ac4a2e4a4c6k2bkb2kga3g4bc4b2k3cb2k7b5k3b3g2agb5kb2d3b2kc2b3kbc67b2c2dcbc7kc4aec3kb6kc2bk2c2db2c3b5c9e5a4ec9b2c2bk6gag3bc4k3bk3c2b2k7b2k9g2agbk5ckd3k2dc34b3c8bk2bkcbc3bc2bk2bc2kb2c4d2cbc3bc7bc5a2c2bk2bk3b2kc2b2dc2d2c4b5c2bkb2c5ec10b6k2c2k7g3b2c3b2k7cbkb2k13b4ga2gc34bd2cbc4bcb6c34d2c3kc7bc2bc3e2c3kb2k3b2kbc2d2kcbd2c3bkb3c2b3k2c3bga2ckb2kc5b4k2bc2k5b2k8b2k3bk2c2b4k12bfc4e2c14b2db4c3kb6c5kbcbc4bc34kb3c3d2cbk2c5bc6e2c3k3b2k3b2kc7d2bc3bkb2kc2b3k2c3bga2c2b3c2k3b2k3b2c2bk4bk2bk3b2k4b2k3cbkbk5bk5b4fc4e2gb4c2k3bkb4kbkbkc3b4kb3c5bcbc4kcb5kc3b7c24b2ckbc4bcbc5aec4k7b4c2b2c9dbdb2c2bkbk2c2bkgagc2kb3k3bkc2bk2bc2db2k3b2k14c2bk2b2kb3k5b4fc2ga3gkbkbc2b3kb2kb6c3kb9c13bkbk2bc27kb3c3d2c5bc4bc2a3c2bc2k4b3kb2c2bdb2cbc5bd3bc2bkb2kbc2bceagkc2b2k5bkc7k19b2kcbkbkbk10b4c2bga3gb3c2b3kbkb5kbc22kb3cbk3b2c3b5c26bc4b2kc2bc3a2c3b2c3k3b4kbc2bd2c2dbfc6d2c2b4kc3g2ecgkc2b2kbk3bkbk2bc3k2d3k7b3kb4kc2bk6b2kbk8c2g2a2g2b3c22b3k2bk3c4b6c44b3kbkc4a2c2b4kc2k3bkb3c3d3c2bdc11bkbk2c3a2gckbkc2b3k4b3k3c2d3k7b2kbkb3kc3b4k5bk2bc8kga3gkb3c7b8c4bkb5kb5c3b6c2b2kb2c4b5kbdb3c2kb8ckb3c5bk3b3c2aec3k5bc3k3b4c2d4cdkdc3b4c5b3dc2eag2k3bc2bkbk4b2k4c3k6b2k3b4c4kb5k4c13kga3gkb2c2b8kb5c3b11kb2c4b5db6c3bkb6kb3c2b4k2b3cb4c3bkb5c3a2c2k3b2k2bkc2k6bc3d2c2kbkc3b4kc2bc7ec2k2b4c2kb2k4bk5c2k3b2k3b3kc4bkb5k6c4d2b7g2a3gb2kc2b14c3b3kb3kbkbkb3c3b5db2k2bc4bkb8kbc2b4k3b2cbkb2c3bk2b3c3a2c2b2k3bkb3c2k4b2c2dc4bdkc4b2kb2cb2kbkc4aec2k2b3c3kbk4b2k4c2bk3b2k2b3c2bkbk2b2k9b2c2b2k2bkb3ga3g2b2kc2b2k2b10c3b15c3b4kdb2k3bc3bkb3kb4k2c2kb7kcb4c3b4kc2e2c3bk2bk3bkb2c2kbk2bdc2b4c7d2kbkbck2b3dc2g2a2ck2b4c3b2k3b2k5c2kbk4b3c2b6k10b","LMR":{"adm":[81,91,93,96],"zimn":[92,79,100,87],"isaak":[83,101,86,104],"kazan":[111,99,115,103],"spas":[118,84,120,85],"mikh":[131,82,134,85],"kunst":[80,79,83,81],"birzha":[81,72,84,75],"ppk":[99,53,101,54],"mosk":[168,114,171,118],"finl":[160,32,163,38],"kresty":[177,41,185,46],"mechet":[111,38,112,39],"lavra":[206,138,213,144],"mari":[68,127,70,131],"gost":[117,101,128,110]},"BR":[{"n":"Благовещенский мост","a":[58.3,96.6],"b":[61.8,105.0],"d":1},{"n":"Дворцовый мост","a":[90.1,84.2],"b":[86.2,78.5],"d":1},{"n":"Троицкий мост","a":[120.6,65.3],"b":[114.5,51.5],"d":1},{"n":"Литейный мост","a":[151.4,43.7],"b":[150.1,54.3],"d":1},{"n":"Тучков мост","a":[55.8,55.5],"b":[52.0,60.1],"d":1},{"n":"Биржевой мост","a":[81.1,62.6],"b":[80.9,69.1],"d":1},{"n":"Сампсониевский мост","a":[129.6,30.4],"b":[135.3,30.4],"d":1},{"n":"Иоанновский мост","a":[109.1,50.3],"b":[110.3,46.4],"d":0},{"n":"Гренадерский мост","a":[126.0,1.1],"b":[130.8,-0.9],"d":0},{"n":"Калинкин мост","a":[44.2,157.4],"b":[45.1,155.7],"d":0,"s":1},{"n":"Банковский мост","a":[113.5,108.4],"b":[113.9,109.0],"d":0,"s":1}],"PTS":{"rider":[79.25,96.01],"start":[83.5,99.5],"admT":[88.61,93.7],"acol":[99.83,87.85],"ppkS":[100.44,54.01],"rost1":[84.94,70.95],"rost2":[87.27,75.32],"aur":[133.21,38.2],"mosqD":[112.15,38.9],"nevA":[97.41,95.86],"nevB":[167.35,111.52],"nose":[138.83,105.9],"akakiy":[44.65,156.55],"germann":[93.61,99.23],"griffin":[113.7,108.7],"sphinx":[60.77,92.1],"chizhik":[134.12,79.66],"lamp":[95.59,97.1],"cat":[52.04,79.2],"bridge":[90.12,84.36],"pysh":[111.82,91.49],"cafe":[144.97,118.19],"bulka":[44.0,82.69],"chai":[91.94,12.74],"mosk":[168.72,113.49],"finl":[161.43,37.63],"gun":[106.66,57.81],"senat":[80.57,96.19],"letn":[130.33,72.22],"mars":[122.9,75.56],"strel":[85.88,72.52],"pdam":[93.61,99.23],"anich":[141.67,105.46],"klodt":[[140.92,104.86],[140.91,106.06],[142.46,104.87],[142.45,106.07]]},"METRO":[["Петроградская",95.34,9.37],["Горьковская",105.38,38.97],["Спортивная",59.27,54.23],["Чкаловская",64.36,26.3],["Садовая",105.27,122.58],["Сенная площадь",106.29,127.52],["Достоевская",145.43,124.94],["Лиговский проспект",165.78,140.83],["Площадь Александра Невского",207.61,135.5],["Площадь Восстания",165.42,115.33],["Гостиный двор",121.69,102.43],["Невский проспект",118.95,103.24],["Обводный канал",153.07,166.38],["Спасская",102.71,126.65],["Адмиралтейская",96.95,96.7],["Технологический институт",102.17,160.26],["Площадь Ленина",159.84,32.72],["Звенигородская",125.57,139.87],["Пушкинская",125.71,141.72],["Василеостровская",38.48,75.33],["Чернышевская",168.08,75.53],["Маяковская",163.29,113.67],["Владимирская",147.69,127.49],["Горный институт",20.95,111.81]],"WALL":[[89,59],[90,60],[91,54],[91,60],[92,53],[92,60],[93,52],[93,60],[94,51],[94,60],[95,50],[95,60],[96,49],[96,60],[97,48],[97,60],[98,48],[98,60],[99,48],[99,60],[100,48],[100,60],[101,48],[101,59],[102,47],[102,59],[103,56],[103,57],[103,58],[104,47],[104,55],[105,47],[105,54],[106,47],[106,55],[107,47],[107,55],[108,47],[108,54],[109,48],[109,49],[109,51],[109,52],[109,53],[110,50]]};
 for(const bridge of MAP.BR)bridge.n=loc(bridge.n);
-for(const stop of MAP.METRO)stop[0]=loc(stop[0]);
 const W=MAP.W,H=MAP.H,T=16;
+// Street geometry is in metres. Keep save coordinates on the original city grid.
+const U=36.75,K=U/T,SETBACK=.85/U,wallOffset=U*(.5+SETBACK)-.01;
 const WATER=0,BUILD=1,STREET=2,PARK=3,BRIDGE=4,SQUARE=5,EMB=6,EDGE=7,DRAW=8,SPEC=9,YARD=10;
 const g=new Uint8Array(W*H).fill(BUILD);
 const riv=new Int8Array(W*H).fill(-1);
@@ -238,7 +246,7 @@ function rect(x0,y0,x1,y1,fn){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(i
 {let i=0;MAP.g.replace(/([a-k])(\d*)/g,(m,c,n)=>{const k=n?+n:1;g.fill(c.charCodeAt(0)-97,i,i+k);i+=k;return''})}
 const GEO=(la,lo)=>[(lo-MAP.bbox[1])/(MAP.bbox[3]-MAP.bbox[1])*W,(MAP.bbox[2]-la)/(MAP.bbox[2]-MAP.bbox[0])*H];
 // Keep the three columns on land and outside the scaled palace footprint.
-const PT={...MAP.PTS,acol:[99.5,89.5],rost1:[85.78,71.67],rost2:[85.78,75.36]},PTI=k=>[Math.floor(PT[k][0]),Math.floor(PT[k][1])];
+const PT={...MAP.PTS,acol:[99.83,88.65],rost2:[85.78,75.36]},PTI=k=>[Math.floor(PT[k][0]),Math.floor(PT[k][1])];
 /* ---------- Площади, сады, здания ---------- */
 const area=(x0,y0,x1,y1,t)=>rect(x0,y0,x1,y1,i=>{if(g[i]!==WATER)g[i]=t});
 const LM=[
@@ -261,6 +269,12 @@ const LM=[
 ];
 LM.forEach(l=>l.r=MAP.LMR[l.id]);
 LM.forEach(l=>area(...l.r,SPEC));
+// Reinstate the block on the west bank of the Griboyedov Canal. The coarse
+// street raster originally cut this corner away from Nevsky Prospekt.
+rect(113,95,115,96,i=>{if(g[i]===STREET||g[i]===YARD)g[i]=BUILD});
+rect(147,101,147,102,i=>{if(g[i]===STREET||g[i]===YARD)g[i]=BUILD});
+// Short corner frontages lost to road rasterisation at Bolshaya Konyushennaya and the stadium.
+for(const [x,y] of [[111,92],[111,93],[62,48]])if(g[I(x,y)]===STREET)g[I(x,y)]=BUILD;
 /* ---------- Мосты через Неву ---------- */
 const BR=MAP.BR.map(b=>Object.assign({},b));
 // На сетке вход в мост лежит на западной набережной, русло — в соседней клетке.
@@ -283,6 +297,31 @@ BR.forEach((b,k)=>{b.tiles=[];b.forced=false;
   paint([b.a,b.b],b.s?.6:.9,(i,x,y)=>{if(!mapped&&g[i]===WATER){g[i]=b.d?DRAW:BRIDGE;bId[i]=k;b.tiles.push(i)}else if(g[i]===BUILD||g[i]===SPEC)g[i]=STREET});
   if(!b.tiles.length){b.cx=(b.a[0]+b.b[0])/2;b.cy=(b.a[1]+b.b[1])/2;return}
   const xs=b.tiles.map(i=>i%W),ys=b.tiles.map(i=>i/W|0);b.cx=(Math.min(...xs)+Math.max(...xs)+1)/2;b.cy=(Math.min(...ys)+Math.max(...ys)+1)/2;b.v=Math.abs(b.b[1]-b.a[1])>Math.abs(b.b[0]-b.a[0])});
+const surface=surfaceNetwork(THREE,U);
+surface.reserve((x,y)=>{
+ const k=I(x,y);
+ if(g[k]===WATER)g[k]=BRIDGE;
+ if(g[k]===BUILD||g[k]===SPEC)g[k]=STREET;
+});
+// Keep the same footprint for the model, the closed area and the door.
+// Coarse landmark boxes formerly covered parts of real streets and canals.
+for(const landmark of LM){
+ const [l,t,r,b]=landmark.r;
+ const [maxW,maxD]=({zimn:[6,5],isaak:[3,3],spas:[2,2]})[landmark.id]||[W,H];
+ let best=0,rect;
+ for(let x=l;x<=r;x++)for(let y=t;y<=b;y++){
+   let w=Math.min(maxW,r-x+1);
+   for(let j=y;j<=b&&j<y+maxD&&w;j++){
+     for(let i=0;i<w;i++)if(g[I(x+i,j)]!==SPEC)w=i;
+     const score=w*(j-y+1)-.01*Math.hypot(2*x+w-1-l-r,y+j-t-b);
+     if(score>best){best=score;rect=[x,y,x+w-1,j]}
+   }
+ }
+ if(!rect)continue;
+ for(let x=l;x<=r;x++)for(let y=t;y<=b;y++)if(g[I(x,y)]===SPEC)g[I(x,y)]=SQUARE;
+ landmark.r=MAP.LMR[landmark.id]=rect;
+ area(...rect,SPEC);
+}
 // края — туман
 for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<2||y<2||x>=W-2||y>=H-2)g[I(x,y)]=EDGE;
 // дворы-колодцы
@@ -299,7 +338,7 @@ const raised=()=>{const h=(S?.t??0)/60;return h>=1&&h<5};
 function walk(i){const t=g[i];if(t===STREET||t===PARK||t===BRIDGE||t===SQUARE||t===EMB||t===EDGE||t===YARD)return true;if(t===DRAW){const b=BR[bId[i]];return !raised()||b.forced}return false}
 function walkXY(x,y){return inb(x,y)&&walk(I(x,y))}
 const INS=new Float32Array(W*H*4);{const open=t=>t!==BUILD&&t!==SPEC&&t!==WATER;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=I(x,y);if(g[i]!==BUILD)continue;
- [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dx,dy],k)=>{if(inb(x+dx,y+dy)&&open(g[I(x+dx,y+dy)]))INS[i*4+k]=.25})}}
+ [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dx,dy],k)=>{if(inb(x+dx,y+dy)&&open(g[I(x+dx,y+dy)]))INS[i*4+k]=SETBACK})}}
 // точка свободна, если клетка проходима или точка в полосе тротуара перед домом
 function freePt(px,py){const X=Math.floor(px/T),Y=Math.floor(py/T);if(walkXY(X,Y))return true;if(!inb(X,Y)||g[I(X,Y)]!==BUILD)return false;const o=I(X,Y)*4,fx=px/T-X,fy=py/T-Y;return fx<INS[o]||fx>1-INS[o+1]||fy<INS[o+2]||fy>1-INS[o+3]}
 // клетка героя для поиска пути: если он на тротуаре перед домом — ближайшая проходимая
@@ -322,7 +361,7 @@ function drawStatic(){
     c.fillStyle='rgba(255,255,255,.05)';c.fillRect(X,Y,T,1);
     const below=y<H-1?g[I(x,y+1)]:BUILD;
     if(below!==BUILD&&below!==YARD&&below!==SPEC){c.fillStyle=p;c.fillRect(X,Y+T*.45,T,T*.55);c.fillStyle='rgba(30,34,44,.75)';c.fillRect(X+3,Y+T*.58,3,4);c.fillRect(X+10,Y+T*.58,3,4);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(X,Y+T*.45,T,1)}}}
-  else if(t===STREET){c.fillStyle=h<.5?'#55555a':'#58585e';c.fillRect(X,Y,T,T)}
+  else if(t===STREET){c.fillStyle=drawStatic.ground?'#8a8581':h<.5?'#55555a':'#58585e';c.fillRect(X,Y,T,T)}
   else if(t===SQUARE){c.fillStyle='#7b736a';c.fillRect(X,Y,T,T);c.fillStyle='rgba(0,0,0,.12)';for(let k=0;k<4;k++)c.fillRect(X+(k%2)*8+(y%2)*4,Y+(k>>1)*8,1,8),c.fillRect(X,Y+(k>>1)*8,T,1)}
   else if(t===EMB){c.fillStyle='#8a7f7a';c.fillRect(X,Y,T,T);c.fillStyle='rgba(0,0,0,.08)';c.fillRect(X+(h*12|0),Y,1,T)}
   else if(t===PARK){c.fillStyle='#3f5a3c';c.fillRect(X,Y,T,T)}
@@ -367,15 +406,13 @@ function drawStatic(){
  }
  // подписи
  c.textAlign='center';c.textBaseline='middle';
- const lab=(t,x,y,sz,a,rot,cl)=>{c.save();c.translate(x*T,y*T);c.rotate(rot||0);c.font=`italic 500 ${sz}px Lora, Georgia, serif`;c.fillStyle=cl||`rgba(220,230,240,${a})`;c.fillText(t,0,0);c.restore()};
+ const lab=(t,x,y,sz,a,rot,cl)=>{c.save();c.translate(x*T,y*T);c.rotate(rot||0);c.font=`italic 500 ${sz}px Literata, Georgia, serif`;c.fillStyle=cl||`rgba(220,230,240,${a})`;c.fillText(t,0,0);c.restore()};
  const LB=(t,la,lo,sz,al,rot,cl)=>{const[x,y]=GEO(la,lo);lab(t,x,y,sz,al,rot,cl)};
  LB(loc('Б о л ь ш а я   Н е в а'),59.9405,30.2800,22,.45,-.45);LB(loc('Н е в а'),59.9480,30.3720,26,.45,-.2);LB(loc('М а л а я   Н е в а'),59.9500,30.2840,18,.45,.45);LB(loc('Большая Невка'),59.9600,30.3330,16,.45,-1.3);
  LB(loc('Фонтанка'),59.9250,30.3430,13,.6,-1.4);LB(loc('Мойка'),59.9325,30.3000,13,.6,.15);LB(loc('канал Грибоедова'),59.9262,30.3085,12,.6,-.35);LB(loc('Обводный канал'),59.9128,30.3300,13,.6,-.05);
  {const[a1,b1]=PT.nevA,[a2,b2]=PT.nevB;if(!GR)lab(loc('Невский проспект'),a1+(a2-a1)*.62,b1+(b2-b1)*.62-1.2,13,.55,Math.atan2(b2-b1,a2-a1),'rgba(240,230,200,.6)')}
  if(!GR){LB(loc('ВАСИЛЬЕВСКИЙ ОСТРОВ'),59.9440,30.2690,30,.22,0,'rgba(255,245,220,.22)');LB(loc('ПЕТРОГРАДСКАЯ СТОРОНА'),59.9625,30.2990,32,.2,0,'rgba(255,245,220,.2)');LB(loc('ВЫБОРГСКАЯ СТОРОНА'),59.9640,30.3660,32,.2,0,'rgba(255,245,220,.2)');LB(loc('АДМИРАЛТЕЙСКАЯ ЧАСТЬ'),59.9190,30.2960,32,.2,0,'rgba(255,245,220,.2)');LB(loc('ЛИТЕЙНАЯ ЧАСТЬ'),59.9405,30.3560,28,.2,0,'rgba(255,245,220,.2)')}
- lab(loc('Фонтанка'),128.5,92,13,.6,-1.3);lab(loc('Мойка'),48,77.4,13,.6,.1);lab(loc('канал Грибоедова'),62,104.2,12,.6,-.4);
- if(!GR)lab(loc('Невский проспект'),150,86.4,13,.55,Math.atan2(25,86),'rgba(240,230,200,.6)');if(!GR)lab(loc('Гороховая'),93,104,11,.5,Math.atan2(71,16)-Math.PI/2+Math.PI/2*0,'rgba(240,230,200,.5)');
- if(!GR)lab(loc('ВАСИЛЬЕВСКИЙ ОСТРОВ'),40,45.5,30,.22,0,'rgba(255,245,220,.22)');if(!GR)lab(loc('ПЕТРОГРАДСКАЯ СТОРОНА'),60,14,32,.2,0,'rgba(255,245,220,.2)');if(!GR)lab(loc('ВЫБОРГСКАЯ СТОРОНА'),165,20,32,.2,0,'rgba(255,245,220,.2)');if(!GR)lab(loc('АДМИРАЛТЕЙСКАЯ ЧАСТЬ'),60,128,32,.2,0,'rgba(255,245,220,.2)');if(!GR)lab(loc('ЛИТЕЙНАЯ ЧАСТЬ'),170,75,28,.2,0,'rgba(255,245,220,.2)');
+
 }
 
 /* ---------- Состояние ---------- */
@@ -417,6 +454,10 @@ function load(){try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.day){
  }
  S.language=gameLanguage;
  const migrate=!Array.isArray(s.relics)||s.relics.length!==7||new Set(s.relics).size!==7||s.relics.some(i=>!Number.isInteger(i)||!KEEPSAKES[i]);
+ if(S.wp?.place){
+   const now=mapDirectory().find(row=>row.id===S.wp.place);
+   if(now)S.wp=waypoint(now);
+ }
  if(migrate)S.relics=rollKeepsakes();disc=new Uint8Array((S.disc||'').split('').map(Number));if(disc.length!==(W/4)*(H/4))disc=new Uint8Array((W/4)*(H/4));if(migrate)save();return true}}catch(e){}return false}
 
 /* ---------- Персонажи ---------- */
@@ -447,10 +488,16 @@ const shopCells=new Set();
 NPC.forEach(n=>{
  if(PT[n.id]||n.id==='countess')n.at=PTI(n.id==='countess'?'germann':n.id);
  if(n.k==='shop'){
-  locateStore(n,...n.at,{W,H,g,BUILD,REACH,INS,T,street:[STREET,SQUARE,EMB,YARD]});
+  locateStore(n,...streetAnchor(n.id,GEO,n.at),{W,H,g,BUILD,REACH,INS,T,U,street:[STREET,SQUARE,EMB,YARD],reserved:shopCells});
   n.cells.forEach(i=>shopCells.add(i));return;
  }
- const [x,y]=nearWalk(...n.at);n.x=(x+.5)*T;n.y=(y+.5)*T;
+ const [x,y]=nearWalk(...n.at);
+ // The Countess and Hermann used to be drawn on top of each other.
+ const side=n.id==='countess'?.14:n.id==='germann'?-.14:0;
+ n.x=(x+.5+side)*T;n.y=(y+.5)*T;
+ if(!['bird','griffin','sphinx'].includes(n.k)){
+   n.x+=1.35/K;n.y+=1.35/K;
+ }
 });
 const npc=id=>NPC.find(n=>n.id===id);
 const sites={};
@@ -462,7 +509,7 @@ for(const [id,landmark,dy] of [['isaak','isaak',-1],['hermitage','zimn',1]]){
 }
 for(const id of ['flat','marel','library','singer','editions','exchange','cinema']){
  const n=sites[id];
- locateStore(n,...(STORY_PLACES[id].at||[101,107]),{W,H,g,BUILD,REACH,INS,T,street:[STREET,SQUARE,EMB,YARD],reserved:shopCells});
+ locateStore(n,...streetAnchor(id,GEO,STORY_PLACES[id].at||[101,107]),{W,H,g,BUILD,REACH,INS,T,U,street:[STREET,SQUARE,EMB,YARD],reserved:shopCells});
  n.cells.forEach(i=>shopCells.add(i));
 }
 Object.assign(sites.roof,{x:sites.flat.x,y:sites.flat.y});
@@ -489,7 +536,7 @@ const RIDER={x:0,y:0,tx:0,ty:0,on:false,home:null,ff:null,ffT:0,cool:0};
 /* Прохожие */
 const FOLK=[];
 const PH=[loc('Не подъезд, а парадная. Запомни.'),loc('Поребрик, молодой человек. Не бордюр — поребрик.'),loc('Опять дождь. А вчера был дождь. И завтра.'),loc('Мосты разведут — и до утра не попадёшь домой. Если у тебя есть дом.'),loc('Говорят, по ночам Всадник сходит с камня.'),loc('Я тоже когда-то пытался уехать. Давно. Не помню, откуда.'),loc('Шаверма у метро — лучшая в городе. Только не спрашивай, у какого метро.'),loc('Видели нос в мундире? Важный такой, на Невском.'),loc('Дворы-колодцы — это чтобы небо было поближе.'),loc('В полдень пушка бьёт. Город сверяет часы.'),loc('Ты здесь впервые? Здесь все не местные. Вначале.'),loc('Сфинксы задают вопросы. Отвечай честно — они знают.'),loc('Ночью у Калинкина моста шинели срывают. Одевайся теплее.'),loc('Кот на первой линии всё знает. Только не все его понимают.'),loc('Если долго идти по Невскому, выйдешь снова на Невский.')];
-function initFolk(){FOLK.length=0;let n=0;while(FOLK.length<94&&n<5000){n++;const near=n<130, x=near?78+Math.floor(Math.random()*46):2+Math.floor(Math.random()*(W-4)),y=near?92+Math.floor(Math.random()*23):2+Math.floor(Math.random()*(H-4));const t=g[I(x,y)];if(!inRock(x,y)&&!pedestalCells.has(I(x,y))&&(t===STREET||t===EMB||t===SQUARE||t===PARK)){const PW=PTYPES.flatMap((p,i)=>Array(p.w).fill(i));const ty=PW[Math.floor(Math.random()*PW.length)];FOLK.push({x:(x+.5)*T,y:(y+.5)*T,tx:x,ty:y,dir:[1,0],sp:(ty===1?14:20)+Math.random()*14,type:ty,night:Math.random()<PTYPES[ty].night,ph:Math.floor(Math.random()*20),wait:0})}}}
+function initFolk(){FOLK.length=0;let n=0;while(FOLK.length<94&&n<5000){n++;const near=n<130, x=near?78+Math.floor(Math.random()*46):2+Math.floor(Math.random()*(W-4)),y=near?92+Math.floor(Math.random()*23):2+Math.floor(Math.random()*(H-4));const t=g[I(x,y)];if(!inRock(x,y)&&!pedestalCells.has(I(x,y))&&(t===STREET||t===EMB||t===SQUARE||t===PARK)){const PW=PTYPES.flatMap((p,i)=>Array(p.w).fill(i));const ty=PW[Math.floor(Math.random()*PW.length)];FOLK.push({x:(x+.5)*T,y:(y+.5)*T,tx:x,ty:y,dir:[1,0],sp:((ty===1?1.14:1.3)+Math.random()*.6)/K,type:ty,night:Math.random()<PTYPES[ty].night,ph:Math.floor(Math.random()*20),wait:0})}}}
 /* Монетки */
 let COINS=[];
 function spawnCoins(){COINS=COINS.filter(c=>!c.got);let n=0;while(COINS.length<26&&n<5000){n++;const x=2+Math.floor(Math.random()*(W-4)),y=2+Math.floor(Math.random()*(H-4));const t=g[I(x,y)];if(t===STREET||t===EMB||t===SQUARE||t===PARK)COINS.push({x:(x+.5)*T,y:(y+.5)*T})}}
@@ -528,11 +575,29 @@ function giveArt(k){
  addLore('gift-'+k,name,story+' · '+gift);
  drawArts();
  if(S.f.opening)finishOpening();
- toast(ART[k].n+' + '+name+' · '+gift);
+ toast(name+' · '+gift);
  save();
  const n=Object.keys(S.arts).length;const v={1:loc('Голос Города: «Хочешь со мной договориться. Ну-ну.»'),3:loc('Голос Города: «Ты ходишь по моим снам. Осторожнее — в них легко остаться.»'),5:loc('Голос Города: «Я помню всех, кто хотел уйти. Почти никто не ушёл.»'),7:loc('Голос Города: «Семь. Приходи в полдень к пушке. Я буду слушать.»')}[n];if(v)setTimeout(()=>toast(v),1600)}
 function addLore(id,n,f){if(S.seen[id])return;S.seen[id]=1;S.lore.unshift({n,f})}
-function drawArts(){$('#arts').innerHTML=AK.map(k=>`<div class="${S.arts[k]?'on':''}" title="${S.arts[k]?ART[k].n+' · '+relic(k)[0]:'?'}">${svg(ART[k].s)}</div>`).join('')}
+function relicIcon(k){
+ const path=RELIC_PATHS[S.relics[AK.indexOf(k)]];
+ return svg('<path d="'+path+'"/>');
+}
+function drawArts(){
+ $('#arts').innerHTML=AK.map(k=>'<div class="'+(S.arts[k]?'on':'')+'" title="'+relic(k)[0]+'">'+relicIcon(k)+'</div>').join('');
+}
+function inventory(){
+ const found=AK.filter(has);
+ const rows=AK.map(k=>{
+   const [name,story,gift]=relic(k);
+   return '<div class="artl '+(has(k)?'found':'waiting')+'">'+relicIcon(k)+'<div><b>'+name+'</b><br>'+
+     (has(k)?'<em>'+story+'</em> · '+GIFTS[gift]:'<span class="keys">'+(english?'Not yet found':'Ещё не найдено')+'</span>')+'</div></div>';
+ }).join('');
+ const powers=found.map(k=>'<p><b>'+ART[k].n+'</b> · '+ART[k].d+'</p>').join('');
+ return '<details id="collection"><summary>'+(english?'Artifacts in this run':'Артефакты этой игры')+' · '+found.length+'/7</summary>'+rows+
+    (powers?'<h3>'+(english?'Gifts of the City':'Дары Города')+'</h3>'+powers:'')+'</details>';
+}
+$('#arts').onclick=()=>{if(!paused&&canOpenJournalOrMap()){toggleJour();$('#collection').open=true}};
 const H2=()=>S.t/60;
 const fmt=t=>{const h=Math.floor(t/60)%24,m=Math.floor(t%60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
 const WX={rain:loc('Дождь'),fog:loc('Туман'),clear:loc('Редкое солнце'),snow:loc('Мокрый снег')};
@@ -577,14 +642,14 @@ function shop(id,name,txt){
 }
 const TALK={
  akakiy(){if(has('coat'))return say(loc('Призрак титулярного советника'),loc('Тепло… Теперь тепло. Носите шинель бережно — не дайте её снять никому, даже значительному лицу.'));
-  if(S.items.pyshka>0)return say(loc('Призрак титулярного советника'),loc('Холодно… Ветер с залива… Что это у вас? Тёплое?'),[{t:loc('Отдать горячее из пакета'),f:()=>{S.items.pyshka--;say(loc('Призрак титулярного советника'),loc('Ах… Горячее. Я сто девяносто лет не держал в руках горячего. Вот — возьмите. Это моя шинель, новая, на кошке. Мне она больше не нужна — я согрелся.'),[{t:loc('Взять шинель'),f:()=>giveArt('coat')}])}},{t:loc('Уйти')}]);
+  if(S.items.pyshka>0)return say(loc('Призрак титулярного советника'),loc('Холодно… Ветер с залива… Что это у вас? Тёплое?'),[{t:loc('Отдать горячее из пакета'),f:()=>{S.items.pyshka--;say(loc('Призрак титулярного советника'),loc('Ах… Горячее. Я сто девяносто лет не держал в руках горячего. Вот — возьмите. Это моя шинель, новая, на кошке. Мне она больше не нужна — я согрелся.'),[{t:(english?'Take · ':'Забрать · ')+relic('coat')[0],f:()=>giveArt('coat')}])}},{t:loc('Уйти')}]);
   S.f.akakiy=1;say(loc('Призрак титулярного советника'),loc('Холодно… У меня отняли шинель — здесь, на Калинкином мосту. С тех пор я сам отнимаю шинели у прохожих, но ни одна не греет. <em>Он смотрит на твои руки.</em> Вот если бы что-нибудь горячее… из пышечной…'),[{t:loc('Я принесу'),f:()=>toast(loc('Купи горячее с собой в пышечной или кофейне и принеси ночью на Калинкин мост.'))}])},
  germann(){if(has('card'))return say(loc('Германн'),loc('<em>Германн сидит на ступенях и бормочет:</em> «Тройка, семёрка, дама… Тройка, семёрка, дама…»'));
   S.f.germann=1;say(loc('Германн'),loc('Сыграем в штосс? Я ставлю всё, что у меня есть, — одну карту. Пиковую даму. Вы назовёте три карты подряд. Угадаете — она ваша. Ошибётесь — потеряете кое-что поважнее денег.'),[{t:loc('Играть'),f:()=>cards([])},{t:loc('Не сегодня')}])},
  countess(){S.f.countess=1;say(loc('Старая графиня'),loc('<em>Призрак в белом платье и чепце медленно поворачивает голову.</em> Я пришла к тебе против своей воли… Тройка, семёрка, туз выиграют тебе сряду. Но более одной карты в сутки не ставь. И смотри — не обдёрнись.'))},
  griffin(){if(has('feather'))return say(loc('Грифоны'),loc('<em>Золотые крылья чуть шевелятся под дождём.</em> Беги. Теперь ты не устанешь.'));
    say(loc('Грифоны Банковского моста'),loc('Мы — грифоны. Мы стережём золото. Брось копейку в канал и ответь: что мы стерегли двести лет назад? <em>У канала стоит здание, в котором когда-то выдавали бумажные деньги.</em>'),[
-   {t:loc('Ассигнационный банк'),f:()=>{if(!payCoin(1))return say(loc('Грифоны'),loc('Без копейки разговора нет. Грифоны — существа финансовые.'));say(loc('Грифоны'),loc('Верно. Бумажные деньги империи. Держи перо с нашего крыла — с ним бегают, не задыхаясь.'),[{t:loc('Взять перо'),f:()=>giveArt('feather')}])}},
+   {t:loc('Ассигнационный банк'),f:()=>{if(!payCoin(1))return say(loc('Грифоны'),loc('Без копейки разговора нет. Грифоны — существа финансовые.'));say(loc('Грифоны'),loc('Верно. Бумажные деньги империи. Держи перо с нашего крыла — с ним бегают, не задыхаясь.'),[{t:(english?'Take · ':'Забрать · ')+relic('feather')[0],f:()=>giveArt('feather')}])}},
     {t:loc('Казну в Петропавловской крепости'),f:()=>griffinMistake(loc('В крепости? Посмотри за нашими спинами. Ты уже здесь.'))},
     {t:loc('Вход в Летний сад'),f:()=>griffinMistake(loc('Летний сад стерегут другие. Посмотри на здание у канала.'))},{t:loc('Уйти')}])},
  sphinx(){if(has('eye'))return say(loc('Сфинкс'),loc('Ты знаешь ответы. Иди, ты видишь в темноте.'));
@@ -592,7 +657,7 @@ const TALK={
   const Qs=[[loc('Сколько лучей расходится от Адмиралтейства?'),[loc('Три'),loc('Пять'),loc('Семь')],0],[loc('Откуда привезли нас, сфинксов?'),[loc('Из египетских Фив'),loc('Из Рима'),loc('Из Константинополя')],0],[loc('Кто изваял Медного всадника?'),[loc('Этьен Фальконе'),loc('Огюст Монферран'),loc('Карло Росси')],0],[loc('Что на шпиле Адмиралтейства?'),[loc('Кораблик'),loc('Ангел'),loc('Орёл')],0],[loc('Что происходит в полдень у Петропавловской крепости?'),[loc('Стреляет пушка'),loc('Звонят колокола'),loc('Разводят мосты')],0],[loc('Сколько лет строили Исаакиевский собор?'),[loc('Сорок'),loc('Десять'),loc('Сто')],0]];
   const q=Qs.sort(()=>Math.random()-.5).slice(0,3);let i=0;
   const ask=()=>{const[t,a,r]=q[i];const opts=a.map((x,k)=>({x,ok:k===r})).sort(()=>Math.random()-.5);
-   say(loc('Сфинкс'),`${loc("<em>Вопрос ")}${i+1}${loc(" из 3.</em> ")}${t}`,opts.map(o=>({t:o.x,f:()=>{if(o.ok){i++;if(i<3)ask();else say(loc('Сфинкс'),loc('Три тысячи лет я ждал того, кто знает этот город. Возьми моё око: тьма и туман больше не спрячут от тебя улиц.'),[{t:loc('Взять око'),f:()=>giveArt('eye')}])}else{S.san-=15;S.f.sphinxNo=S.day*24+Math.floor(H2());say(loc('Сфинкс'),loc('Неверно. <em>Каменный взгляд давит на виски. Рассудок −15. Приходи через час.</em>'))}}})))};
+   say(loc('Сфинкс'),`${loc("<em>Вопрос ")}${i+1}${loc(" из 3.</em> ")}${t}`,opts.map(o=>({t:o.x,f:()=>{if(o.ok){i++;if(i<3)ask();else say(loc('Сфинкс'),loc('Три тысячи лет я ждал того, кто знает этот город. Возьми моё око: тьма и туман больше не спрячут от тебя улиц.'),[{t:(english?'Take · ':'Забрать · ')+relic('eye')[0],f:()=>giveArt('eye')}])}else{S.san-=15;S.f.sphinxNo=S.day*24+Math.floor(H2());say(loc('Сфинкс'),loc('Неверно. <em>Каменный взгляд давит на виски. Рассудок −15. Приходи через час.</em>'))}}})))};
   say(loc('Сфинкс'),loc('Ты хочешь уйти из города, которого не знаешь? Ответь на три вопроса.'),[{t:loc('Спрашивай'),f:ask},{t:loc('Уйти')}])},
  chizhik(){if(has('bird'))return say(loc('Чижик-Пыжик'),loc('<em>Чижик тихо посвистывает с постамента.</em>'));
   say(loc('Чижик-Пыжик'),loc('Чижик-пыжик, где ты был? Крошечная птичка сидит на уступе над Фонтанкой. Попади монеткой на постамент — к удаче. Нажми «Бросить», когда метка в золотой полосе.'),[{t:loc('Бросить копейку'),keep:1,f:throwCoin},{t:loc('Уйти')}],el=>{el.innerHTML='<div class="bar"><b></b><i id="chzI"></i></div>';CHZ.on=true})},
@@ -600,7 +665,7 @@ const TALK={
   const lit=S.lamps.filter(Boolean).length;
   if(!S.f.lamp){S.f.lamp=1;return say(loc('Фонарщик'),loc('Шесть фонарей на Невском погасли — и проспект стал как чужой. А у меня ноги не те. Зажги их, а я сниму для тебя со шпиля кое-что. Кораблик. Он всегда знает, где дом.'),[{t:loc('Зажгу'),f:()=>toast(loc('Фонари отмечены огоньками на Невском. Подойди и нажми E.'))}])}
   if(lit<6)return say(loc('Фонарщик'),`${loc("Зажжено ")}${lit}${loc(" из 6. Невский длинный — до самой Фонтанки и дальше.")}`);
-  say(loc('Фонарщик'),loc('Светло! Как при Екатерине. Держи — кораблик с адмиралтейской иглы. Не спрашивай, как я его снял.'),[{t:loc('Взять кораблик'),f:()=>giveArt('ship')}])},
+  say(loc('Фонарщик'),loc('Светло! Как при Екатерине. Держи — кораблик с адмиралтейской иглы. Не спрашивай, как я его снял.'),[{t:(english?'Take · ':'Забрать · ')+relic('ship')[0],f:()=>giveArt('ship')}])},
  cat(){const today=S.catDay!==S.day;const tips={nose:loc('Нос в мундире гуляет днём по Невскому. Догоняй бегом, он быстро устаёт.'),coat:loc('Ночью на Калинкином мосту мёрзнет призрак. Принеси ему горячего из пышечной.'),card:loc('Германн играет днём у дома Пиковой дамы на Малой Морской. Ночью там бывает графиня — она знает карты.'),feather:loc('Грифоны на Банковском мосту любят копейки и правильные ответы.'),eye:loc('Сфинксы на Университетской набережной задают вопросы о городе.'),bird:loc('Чижик у Михайловского замка, над Фонтанкой. Бери копейки.'),ship:loc('Фонарщик выходит вечером к Адмиралтейству.')};
   const left=AK.filter(k=>!S.arts[k]);let t=left.length?loc('Мрр. ')+left.slice(0,2).map(k=>tips[k]).join(' '):loc('Мрр. Все семь у тебя. В полдень — к пушке в крепости. Или ночью — к Всаднику, если не боишься.');
   if(today){S.catDay=S.day;S.coins++;t+=loc(' <em>Кот подталкивает к тебе лапой копейку.</em>')}say(loc('Кот Василеостровский'),t)},
@@ -620,13 +685,13 @@ const TALK={
 };
 function cards(seq){const opts=[loc('Тройка'),loc('Семёрка'),loc('Туз'),loc('Дама')];
  say(loc('Штосс'),`${loc("<em>Карта ")}${seq.length+1}${loc(" из 3.</em> ")}${seq.length?loc('Уже легли: ')+seq.join(', ')+'.':''}${loc(" Назови карту.")}`,opts.map(o=>({t:o,f:()=>{const s=[...seq,o];if(s.length<3)return cards(s);
-  if(s.join()===loc('Тройка,Семёрка,Туз')){say(loc('Германн'),loc('<em>Германн бледнеет.</em> Туз… Туз выиграл! Не может быть… <em>Он бросает на стол пиковую даму. Тебе кажется, что она прищурилась и усмехнулась.</em>'),[{t:loc('Взять даму'),f:()=>giveArt('card')}])}
+  if(s.join()===loc('Тройка,Семёрка,Туз')){say(loc('Германн'),loc('<em>Германн бледнеет.</em> Туз… Туз выиграл! Не может быть… <em>Он бросает на стол пиковую даму. Тебе кажется, что она прищурилась и усмехнулась.</em>'),[{t:(english?'Take · ':'Забрать · ')+relic('card')[0],f:()=>giveArt('card')}])}
   else if(s[2]===loc('Дама')){S.san-=25;say(loc('Германн'),loc('Дама ваша убита. <em>Карта смотрит на тебя глазами старухи. Рассудок −25.</em>'))}
   else{S.san-=15;say(loc('Германн'),loc('Проигрыш. <em>Рассудок −15.</em> Кто-то в этом городе знает верные карты. Говорят, их шепчут по ночам.'))}}})))}
 const CHZ={on:false,p:0,v:1.6};
 function throwCoin(){if(!payCoin(1)){$('#dtext').innerHTML=loc('Копеек больше нет. Ищи блеск на мостовой.');return}
  const ok=Math.abs(CHZ.p-.5)<.06;tone(1200,.15,'triangle',.06);
- if(ok){closeDlg();say(loc('Чижик-Пыжик'),loc('Звяк! Монетка легла на постамент. Чижик спрыгивает к тебе на ладонь — медный, тёплый — и насвистывает: «Водку пил на Фонтанке…»'),[{t:loc('Взять чижика'),f:()=>giveArt('bird')}])}
+ if(ok){closeDlg();say(loc('Чижик-Пыжик'),loc('Звяк! Монетка легла на постамент. Чижик спрыгивает к тебе на ладонь — медный, тёплый — и насвистывает: «Водку пил на Фонтанке…»'),[{t:(english?'Take · ':'Забрать · ')+relic('bird')[0],f:()=>giveArt('bird')}])}
  else $('#dtext').innerHTML=`${loc("Плюх — мимо, в Фонтанку. Копеек: ")}${S.coins}${loc(". Попробуй ещё.")}`}
 
 function final(){paused=true;say(loc('Голос Города'),loc('<em>Пушка бьёт. Над крепостью поднимается тишина, в которой слышно, как Нева трётся о гранит.</em> Мои сны снова со мной. Чего ты хочешь?'),[
@@ -682,6 +747,7 @@ addEventListener('keydown',e=>{audio();const k=e.key.toLowerCase();
  if($('#heroPicker').open)return;
  if(!$('#pauseov').hidden){if(k==='escape')togglePause();return}
  if(!$('#mapov').hidden||!$('#jourov').hidden){
+  if(e.target===$('#placeSearch')&&k!=='escape')return;
   if(k==='escape'){$('#mapov').hidden=true;$('#jourov').hidden=true;paused=false;return}
   if(k==='m'||k==='ь')toggleMap();
   if(k==='j'||k==='о')toggleJour();
@@ -713,59 +779,165 @@ const stick={x:0,y:0,id:null},tRun={on:false};
  $('#tRun').addEventListener('pointerdown',e=>{e.preventDefault();tRun.on=!tRun.on;$('#tRun').style.background=tRun.on?'rgba(217,169,60,.5)':''})}
 
 /* ---------- Карта и журнал ---------- */
-function canOpenJournalOrMap(){return !subway&&$('#title').hidden&&$('#pauseov').hidden&&$('#endov').hidden}
-function toggleMap(){if(!canOpenJournalOrMap())return;const o=$('#mapov');if(!o.hidden){o.hidden=true;paused=false;return}$('#jourov').hidden=true;o.hidden=false;paused=true;showPlaces();drawMap()}
+function canOpenJournalOrMap(){return !subway&&$('#title').hidden&&$('#pauseov').hidden&&$('#endov').hidden&&!dlgOpen}
+function toggleMap(){if(!canOpenJournalOrMap())return;const o=$('#mapov');if(!o.hidden){o.hidden=true;paused=false;return}$('#jourov').hidden=true;o.hidden=false;paused=true;$('#placeSearch').value='';showPlaces();atlas.focus()}
+// A survey pin and a walkable entrance serve different purposes. Keep the
+// same pair for the directory, map hit tests, auto-walk and restored waypoints.
+let gazetteer;
+function approach(x,y){
+ let best=Infinity,point=null;
+ for(let j=Math.floor(y)-10;j<=Math.floor(y)+10;j++)for(let i=Math.floor(x)-10;i<=Math.floor(x)+10;i++){
+   if(!inb(i,j)||!REACH[I(i,j)]||pedestalCells.has(I(i,j))||inRock(i,j))continue;
+   const d=Math.hypot(i+.5-x,j+.5-y);
+   if(d>=best||!bodyFits((i+.5)*T,(j+.5)*T))continue;
+   best=d;point=[(i+.5)*T,(j+.5)*T];
+ }
+ return point;
+}
+function mapDirectory(){
+ if(gazetteer)return gazetteer;
+ const rows=[];
+ const add=(id,name,group,point,pin,info='',color='#674123')=>{
+   if(!point)return;
+   const [x,y]=point;
+   rows.push({id,name,group,x,y,pin:pin||[x/T,y/T],info,color});
+ };
+ for(const n of [...doors,...NPC.filter(n=>n.k==='shop')]){
+   const s=SHOPS[n.id]||STORY_PLACES[n.id];
+   const info=s.address||({isaak:english?'4 St Isaac’s Square':'Исаакиевская площадь, 4',pysh:english?'25 Bolshaya Konyushennaya':'Большая Конюшенная, 25'}[n.id])||(s.sign===n.n?'':n.n);
+   add(n.id,s.sign,'door',[n.x,n.y],sitePin(n.id,GEO),info);
+ }
+ for(const m of METRO){
+   const line=STATION_STYLE[m.n][0];
+   add(m.id,m.n,'metro',[m.x,m.y],m.target,(english?'Metro · Line ':'Метро · Линия ')+line,PETRO_LINES[line]);
+ }
+ for(const p of POI){
+   if(['isaak','zimn','bank','kalin'].includes(p.id))continue;
+   const n=npc(({sfinx:'sphinx',chizh:'chizhik',pdam:'germann',mosk:'mosk',finl:'finl'})[p.id]);
+   const pos=n?[n.x,n.y]:approach(p.x,p.y);
+   add('poi_'+p.id,p.n,'sight',pos,[p.x,p.y],'','#59365c');
+ }
+ for(const [id,name] of [['acol',english?'Alexander Column':'Александровская колонна'],['rost1',english?'North Rostral Column':'Северная Ростральная колонна'],['rost2',english?'South Rostral Column':'Южная Ростральная колонна']]){
+   add(id,name,'sight',approach(...PT[id]),MAP.PTS[id],'','#59365c');
+ }
+ BR.forEach((b,i)=>{
+   if(b.cy<2||b.cy>H-2)return;
+   const [a,c]=[b.a,b.b].sort((a,c)=>Math.hypot(a[0]-W/2,a[1]-H/2)-Math.hypot(c[0]-W/2,c[1]-H/2));
+   const pos=approach(...a)||approach(...c);
+   add('bridge_'+i,b.n,'bridge',pos,[b.cx,b.cy],b.d?(english?'Drawbridge':'Разводной мост'):'','#285665');
+ });
+ for(const route of surface.routes)for(const stop of route.stops){
+   const p=route.point(stop.d);
+   add('stop_'+route.id+'_'+stop.i,stop.name,'stop',[stop.x,stop.y],[p.x/U,p.z/U],route.name,route.color);
+ }
+ return gazetteer=rows;
+}
+function waypoint(row){return {place:row.id,name:row.name,x:row.x,y:row.y}}
+const searchBox=$('#placeSearch');
+searchBox.placeholder=english?'Place, address or metro':'Место, адрес или метро';
+searchBox.setAttribute('aria-label',searchBox.placeholder);
+searchBox.oninput=showPlaces;
+const simplifyPlace=t=>t.toLowerCase().replaceAll('ё','е').replace(/пр[. -]*т(?=\s|$)/g,'проспект').replace(/[^a-zа-я0-9]+/g,' ').trim();
 function showPlaces(){
  const places=$('#places');places.replaceChildren();
- for(const route of surface.routes){
-   const button=document.createElement('button');
-   button.type='button';button.style.borderLeft='5px solid '+route.color;
-   button.innerHTML='<strong>'+route.name+loc('</strong><span>Выбрать остановку · ')+route.stops.length+'</span>';
-   places.appendChild(button);
-   const list=document.createElement('div');list.hidden=true;list.className='serviceStops';
-   button.onclick=()=>{list.hidden=!list.hidden};
-   for(const stop of route.stops){
-     const b=document.createElement('button');b.type='button';b.textContent=stop.name;
-     b.onclick=()=>{S.wp={x:stop.x,y:stop.y,name:stop.n};toggleMap();AUTO.on=false;toggleAuto()};
-     list.appendChild(b);
+ const terms=simplifyPlace(searchBox.value||'').split(' ');
+ const groups={door:english?'Doors & shops':'Здания и магазины',sight:english?'Sights':'Достопримечательности',bridge:english?'Bridges':'Мосты',metro:english?'Metro':'Метро',stop:english?'Game routes':'Игровые маршруты'};
+ let count=0;
+ for(const [group,title] of Object.entries(groups)){
+   const list=mapDirectory().filter(r=>r.group===group&&terms.every(t=>simplifyPlace([r.name,r.info,title].join(' ')).includes(t)));
+   if(!list.length)continue;
+   const heading=document.createElement('h4');heading.textContent=title;places.appendChild(heading);
+   for(const r of list){
+     const button=document.createElement('button');button.type='button';
+     button.style.borderLeft='3px solid '+r.color;
+     const name=document.createElement('strong');name.textContent=r.name;button.appendChild(name);
+     const info=document.createElement('span');
+     const store=SHOPS[r.id]?npc(r.id):null;
+     info.textContent=[r.info,store?((store.when(S.t/60)?loc('Открыто'):loc('Закрыто'))+' · '+SHOPS[r.id].hours):''].filter(Boolean).join(' · ');
+     if(info.textContent)button.appendChild(info);
+     button.onclick=()=>{S.wp=waypoint(r);toggleMap();AUTO.on=false;toggleAuto()};
+     places.appendChild(button);count++;
    }
-   places.appendChild(list);
  }
- for(const n of [...doors,...NPC.filter(n=>n.k==='shop')]){
-  const s=SHOPS[n.id]||STORY_PLACES[n.id],button=document.createElement('button');
-  button.type='button';
-  button.innerHTML='<strong>'+s.sign+'</strong><span>'+(s.address||((n.when(S.t/60)?loc('Открыто'):loc('Закрыто'))+' · '+s.hours))+'</span>';
-  button.onclick=()=>{
-   S.wp={x:n.x,y:n.y,name:n.n};toggleMap();AUTO.on=false;
-   toggleAuto();
-  };
-  places.appendChild(button);
+ if(!count)places.textContent=english?'No places found':'Ничего не найдено';
+ if(terms[0]&&count===1){
+   const row=mapDirectory().find(r=>terms.every(t=>simplifyPlace([r.name,r.info,groups[r.group]].join(' ')).includes(t)));
+   if(row)atlas.focus(...row.pin,5);
+ }else if(!terms[0]&&document.activeElement===searchBox)atlas.focus();
+ places.scrollTop=0;
+}
+function drawMap(){atlas.draw()}
+function paintAtlas(ctx,to,mark,k,real){
+ const [x,y]=to(0,0);
+ if(!real)ctx.drawImage(stat,x,y,W*k,H*k);
+ if(!has('card')){
+   ctx.fillStyle=real?'rgba(255,248,217,.23)':'rgba(244,222,178,.28)';
+   ctx.beginPath();
+   for(let j=0;j<H/4;j++)for(let i=0;i<W/4;i++)if(!disc[j*(W/4)+i])ctx.rect(x+i*4*k,y+j*4*k,4*k,4*k);
+   ctx.fill();
+ }
+ drawService(ctx,to,k<10);
+ const directory=mapDirectory();
+ const active=directory.find(r=>r.id===S.wp?.place);
+ mark(S.px/T,S.py/T,'#135b52',loc('Ты'),6);
+ if(active){
+   const [u,v]=to(...active.pin),[a,b]=to(active.x/T,active.y/T);
+   if(Math.hypot(u-a,v-b)>8){
+     ctx.save();ctx.strokeStyle='#943a2c';ctx.lineWidth=1.8;ctx.setLineDash([3,3]);
+     ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(a,b);ctx.stroke();ctx.restore();
+     mark(active.x/T,active.y/T,'#943a2c',k>13?(english?'Approach':'Подход'):'',3);
+   }
+   mark(...active.pin,'#943a2c',active.name,5,active);
+ }else if(S.wp)mark(S.wp.x/T,S.wp.y/T,'#a32e32',S.wp.name||loc('Отметка'),5);
+ else if(goalNow)mark(goalNow.p[0]/T,goalNow.p[1]/T,'#983429',loc('Цель'),5);
+ if(has('card')&&NOSE.on)mark(NOSE.x/T,NOSE.y/T,'#80441d',loc('Нос'));
+ if(RIDER.on&&has('bird'))mark(RIDER.x/T,RIDER.y/T,'#912824',loc('Всадник'));
+ for(const r of directory){
+   if(active===r)continue;
+   const metro=r.group==='metro',door=r.group==='door';
+   if(metro&&!S.seen[r.id]&&!has('card')&&k<8)continue;
+   if(!door&&!metro&&k<(r.group==='sight'?5:8))continue;
+   const label=metro?(k>10?loc('М')+' · '+r.name:loc('М')):r.group==='stop'&&k<13?'':r.name;
+   mark(...r.pin,r.color,label,door?4:3.2,r);
+ }
+ for(const n of NPC){
+   if(n.k==='shop'||['sphinx','chizhik','mosk','finl'].includes(n.id))continue;
+   if(has('card')||disc[Math.floor(n.y/T/4)*(W/4)+Math.floor(n.x/T/4)])
+     mark(n.x/T,n.y/T,'#45305a',k>9?n.n:'',3);
  }
 }
-function drawMap(){const c=$('#mapc'),k=5;c.width=W*k;c.height=H*k;const x=c.getContext('2d');x.drawImage(stat,0,0,W*k,H*k);
- if(!has('card')){x.fillStyle='rgba(8,12,18,.86)';x.beginPath();for(let y=0;y<H/4;y++)for(let X=0;X<W/4;X++)if(!disc[y*(W/4)+X])x.rect(X*4*k,y*4*k,4*k,4*k);x.fill()}
- drawService(x,(a,b)=>[a*k,b*k]);
- x.font='14px Onest';x.textAlign='center';
- const mark=(px,py,cl,t)=>{x.fillStyle=cl;x.beginPath();x.arc(px/T*k,py/T*k,5,0,7);x.fill();if(t){x.fillStyle='#ece4cf';x.fillText(t,px/T*k,py/T*k-10)}};
- NPC.forEach(n=>{const d=disc[Math.floor(n.y/T/4)*(W/4)+Math.floor(n.x/T/4)];if(has('card')||d)mark(n.x,n.y,n.k==='shop'?'#c98d78':'#8fb4cf',n.k==='shop'?'':n.n.split(' ')[0])});
- doors.forEach(n=>mark(n.x,n.y,'#e8be76',n.id==='flat'?'№ 17':n.id==='isaak'?loc('Исаакий'):'◆'));
- if(has('card')&&NOSE.on)mark(NOSE.x,NOSE.y,'#e3c98d',loc('Нос'));
- if(RIDER.on&&has('bird'))mark(RIDER.x,RIDER.y,'#c0392b',loc('Всадник'));
- METRO.forEach(m=>{if(S.seen[m.id]||has('card'))mark(m.x,m.y,'#c0392b',loc('М'))});if(goalNow)mark(goalNow.p[0],goalNow.p[1],'#ffcf4a',loc('Цель'));if(S.wp)mark(S.wp.x,S.wp.y,'#ffcf4a',loc('Отметка'));
- mark(S.px,S.py,'#ece4cf',loc('Ты'))}
+const atlas=cityAtlas($('#mapc'),$('#chart'),W,H,paintAtlas,(x,y,name,row)=>{
+ if(row){
+   S.wp=S.wp?.place===row.id?null:waypoint(row);
+   toast(S.wp?row.name:loc('Отметка снята.'));
+   goalNow=curGoal();drawMap();return;
+ }
+ const [a,b]=nearWalk(Math.floor(x),Math.floor(y));
+ if(S.wp&&Math.hypot(S.wp.x/T-a-.5,S.wp.y/T-b-.5)<.5){S.wp=null;toast(loc('Отметка снята.'))}
+ else{S.wp={x:(a+.5)*T,y:(b+.5)*T,name};toast(loc('Отметка поставлена. Стрелка ведёт к ней.'))}
+ goalNow=curGoal();drawMap();
+});
+$('#closer').title=english?'Zoom in':'Приблизить';
+$('#farther').title=english?'Zoom out':'Отдалить';
+$('#closer').onclick=()=>atlas.magnify(1.6);
+$('#farther').onclick=()=>atlas.magnify(.625);
+$('#nearby').onclick=()=>atlas.focus(S.px/T,S.py/T,4);
+$('#whole').onclick=()=>atlas.focus();
+$('#closeMap').onclick=toggleMap;
 function toggleJour(){if(!canOpenJournalOrMap())return;const o=$('#jourov');if(!o.hidden){o.hidden=true;paused=false;return}$('#mapov').hidden=true;o.hidden=false;paused=true;
  const n=Object.keys(S.arts).length;
  const goalsT=[[loc('Собрать семь тайн Города (')+n+'/7)',n===7],[loc('Прийти в полдень к пушке Петропавловской крепости'),false]];
  const GL=goals();
  $('#jour').innerHTML=`${loc("<h2 style=\"font-size:32px\">Журнал</h2>\n <p class=\"keys\">")}${heroById(S.hero).name} · ${heroById(S.hero).role}</p>
+ ${inventory()}
  <ul id="jl">${goalsT.map(([t,d])=>`<li class="${d?'done':''}">${t}</li>`).join('')}${loc("</ul>\n <h3>Что делать дальше</h3><p class=\"keys\">")}${S.f.opening?loc('Стрелка ведёт к грифонам. Если выберешь другую тайну, вступление завершится.'):loc('Выбери, куда вести стрелку. Без выбора она ведёт к ближайшей доступной цели.')}</p>
   ${GL.map(g=>{
    const tracking=!S.wp&&(S.track===g.k||(!S.track&&S.f.opening&&g.k==='feather'));
-   return `<div class="quest"><div><b>${g.t}</b><span class="keys">${g.w}${g.blocked?' · '+g.blocked:loc(' · Можно сейчас')}</span></div><button type="button" class="btn ${tracking?'gold':''}" data-trk="${g.k}">${tracking?loc('Ведёт'):loc('Вести')}</button><p class="keys">${g.hint}</p></div>`;
+   return `<div class="quest"><div><b>${g.t}</b>${AK.includes(g.k)?'<span class="prize">◆ '+relic(g.k)[0]+'</span>':''}<span class="keys">${g.w}${g.blocked?' · '+g.blocked:loc(' · Можно сейчас')}</span></div><button type="button" class="btn ${tracking?'gold':''}" data-trk="${g.k}">${tracking?loc('Ведёт'):loc('Вести')}</button><p class="keys">${g.hint}</p></div>`;
   }).join('')}
  ${S.track||S.wp?loc('<div class="row"><button type="button" class="btn" data-trk="">Вести к ближайшей</button></div>'):''}
   ${S.f.opening?loc('<div class="row"><button type="button" class="btn" id="bSkipOpening">Закончить вступление</button></div>'):''}
- ${n?`${loc("<h3>Тайны и артефакты</h3><p class=\"keys\">В каждой новой игре выпадают семь разных артефактов из шестидесяти. Бонус действует при находке.</p>")}${AK.filter(has).map(k=>`<div class="artl">${svg(ART[k].s)}<div><b>${ART[k].n}</b><br><span class="keys">${ART[k].d}</span><br><b>◆ ${relic(k)[0]}</b> · ${GIFTS[relic(k)[2]]}<br><em>${relic(k)[1]}</em></div></div>`).join('')}`:''}${loc("\n <p class=\"keys\">Копейки: ")}${S.coins}${loc(" · Горячее с собой: ")}${S.items.pyshka}${loc(" · Ключи от мостов: ")}${S.items.key}${loc(" · Попыток уйти из города: ")}${S.attempts}${loc("</p>\n <details><summary>Рассудок, сырость и дыхание</summary><p class=\"keys\">Под дождём и снегом одежда намокает. Сырость выше 85% снижает рассудок, а при нуле герой очнётся на Сенатской площади. В открытом кафе можно согреться и прийти в себя. Дыхание расходуется при беге и восстанавливается на шагу.</p></details>\n <h3>Записки о городе</h3>")}${S.lore.length?S.lore.map(l=>`<div class="lore"><b>${l.n}.</b> ${l.f}</div>`).join(''):loc('<p class="keys">Пока пусто. Гуляй — город сам расскажет о себе.</p>')}${loc("\n  <div class=\"row\"><button class=\"btn\" id=\"bJc\" type=\"button\">Закрыть · J</button></div>")}`;
+ ${loc("\n <p class=\"keys\">Копейки: ")}${S.coins}${loc(" · Горячее с собой: ")}${S.items.pyshka}${loc(" · Ключи от мостов: ")}${S.items.key}${loc(" · Попыток уйти из города: ")}${S.attempts}${loc("</p>\n <details><summary>Рассудок, сырость и дыхание</summary><p class=\"keys\">Под дождём и снегом одежда намокает. Сырость выше 85% снижает рассудок, а при нуле герой очнётся на Сенатской площади. В открытом кафе можно согреться и прийти в себя. Дыхание расходуется при беге и восстанавливается на шагу.</p></details>\n <h3>Записки о городе</h3>")}${S.lore.length?S.lore.map(l=>`<div class="lore"><b>${l.n}.</b> ${l.f}</div>`).join(''):loc('<p class="keys">Пока пусто. Гуляй — город сам расскажет о себе.</p>')}${loc("\n  <div class=\"row\"><button class=\"btn\" id=\"bJc\" type=\"button\">Закрыть · J</button></div>")}`;
  $('#bJc').onclick=toggleJour;
  const skip=$('#bSkipOpening');
  if(skip)skip.onclick=()=>{finishOpening();save();toggleJour()};
@@ -780,8 +952,6 @@ $('#bView').onclick=()=>{audio();toggleView()};
 $('#bAuto').onclick=()=>{audio();toggleAuto()};
 $('#bMenu').onclick=()=>{audio();togglePause()};$('#bUI').onclick=e=>{e.currentTarget.blur();toggleUI()};$('#bMap').onclick=()=>{audio();if($('#title').hidden)toggleMap()};$('#bJour').onclick=()=>{audio();if($('#title').hidden)toggleJour()};
 $('#mapov').onclick=e=>{if(e.target.id==='mapov')toggleMap()};
-$('#mapc').addEventListener('click',e=>{const c=$('#mapc'),r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;const[a,b]=nearWalk(Math.floor(x),Math.floor(y));
- if(S.wp&&Math.hypot(S.wp.x/T-a,S.wp.y/T-b)<4){S.wp=null;toast(loc('Отметка снята.'))}else{S.wp={x:(a+.5)*T,y:(b+.5)*T};toast(loc('Отметка поставлена. Стрелка ведёт к ней.'))}goalNow=curGoal();drawMap()});
 
 let camSnap=true,camD=11,camSnapD=true,camDir=null,camPe=.62;
 /* ---------- Удобство: настройки, цели, мини-карта, метро ---------- */
@@ -819,7 +989,11 @@ function sampleQuality(elapsed){
  applySet();
 }
 let DPRMAX=2;
-const METRO=MAP.METRO.map(([n,x,y])=>{const[a,b]=nearWalk(Math.floor(x),Math.floor(y));return{n,id:'m_'+(english?RU_TEXT.get(n):n),x:(a+.5)*T,y:(b+.5)*T}});
+const METRO=MAP.METRO.map(([name,x,y])=>{
+ const target=stationSites[name]?GEO(...stationSites[name]):[x,y];
+ const [a,b]=nearWalk(...target.map(Math.floor));
+ return {n:loc(name),id:'m_'+name,target,x:(a+.5)*T,y:(b+.5)*T};
+});
 const metroOpen=()=>{const h=H2();return h>=5.5||h<.5};
 let subway=null;
 const chronicle=createChronicle({state:()=>S,clock:waitUntil,say,remember:addLore,save,
@@ -1026,13 +1200,16 @@ function curGoal(){if(S.wp)return{k:'wp',t:S.wp.name||loc('Отметка на �
  let best=null,bs=1e18;for(const g of L){const d=Math.hypot(g.p[0]-S.px,g.p[1]-S.py)+(g.ok?0:400*T);if(d<bs){bs=d;best=g}}return best}
 /* мини-карта */
 const miniC=$('#mini'),mc=miniC.getContext('2d');let miniT=0,goalNow=null;
-function drawMini(){const Wd=miniC.width,Hd=miniC.height,s=2.6;const tiles=Wd/s;const sx=S.px/T-tiles/2,sy=S.py/T-tiles/2;
+function drawMini(){const Wd=170,Hd=170,s=2.6,ratio=Math.min(devicePixelRatio||1,2);
+ if(miniC.width!==Math.round(Wd*ratio))miniC.width=miniC.height=Math.round(Wd*ratio);
+ mc.setTransform(ratio,0,0,ratio,0,0);const tiles=Wd/s;const sx=S.px/T-tiles/2,sy=S.py/T-tiles/2;
  mc.save();mc.clearRect(0,0,Wd,Hd);mc.beginPath();mc.arc(Wd/2,Hd/2,Wd/2-2,0,7);mc.clip();mc.fillStyle='#0b1118';mc.fillRect(0,0,Wd,Hd);
  mc.drawImage(stat,sx*T,sy*T,tiles*T,tiles*T,0,0,Wd,Hd);mc.fillStyle='rgba(8,12,18,.25)';mc.fillRect(0,0,Wd,Hd);
  const to=(x,y)=>[(x/T-sx)*s,(y/T-sy)*s];
  drawService(mc,(x,y)=>to(x*T,y*T),true);
+ for(const n of doors){const [x,y]=to(n.x,n.y);mc.fillStyle='#f6cf8c';mc.fillRect(x-2,y-2,4,4)}
  if(has('nose'))COINS.forEach(c=>{if(c.got)return;const[a,b]=to(c.x,c.y);if(a>0&&b>0&&a<Wd&&b<Hd){mc.fillStyle='#ffd65a';mc.fillRect(a-1.5,b-1.5,3,3)}});
- METRO.forEach(m=>{if(!S.seen[m.id])return;const[a,b]=to(m.x,m.y);mc.fillStyle='#c0392b';mc.beginPath();mc.arc(a,b,6,0,7);mc.fill();mc.fillStyle='#fff';mc.font='bold 9px Onest';mc.textAlign='center';mc.fillText(loc('М'),a,b+3)});
+ METRO.forEach(m=>{if(!S.seen[m.id])return;const[a,b]=to(m.x,m.y);mc.fillStyle='#c0392b';mc.beginPath();mc.arc(a,b,6,0,7);mc.fill();mc.fillStyle='#fff';mc.font='bold 9px Golos';mc.textAlign='center';mc.fillText(loc('М'),a,b+3)});
  NPC.forEach(n=>{if(n.k!=='shop'||!S.seen['shop_'+n.id])return;const[a,b]=to(n.x,n.y);mc.fillStyle='#c98d78';mc.beginPath();mc.arc(a,b,3.5,0,7);mc.fill()});
  if(RIDER.on&&(has('bird')||Math.hypot(RIDER.x-S.px,RIDER.y-S.py)<30*T)){const[a,b]=to(RIDER.x,RIDER.y);mc.fillStyle='#4fe0a8';mc.beginPath();mc.arc(a,b,5,0,7);mc.fill()}
  if(goalNow){let[a,b]=to(goalNow.p[0],goalNow.p[1]);const dx=a-Wd/2,dy=b-Hd/2,d=Math.hypot(dx,dy),R=Wd/2-10;if(d>R){a=Wd/2+dx/d*R;b=Hd/2+dy/d*R}mc.fillStyle='#ffcf4a';mc.strokeStyle='#1a1405';mc.lineWidth=1.5;mc.beginPath();mc.moveTo(a,b-7);mc.lineTo(a+6,b);mc.lineTo(a,b+7);mc.lineTo(a-6,b);mc.closePath();mc.fill();mc.stroke()}
@@ -1040,14 +1217,14 @@ function drawMini(){const Wd=miniC.width,Hd=miniC.height,s=2.6;const tiles=Wd/s;
  // стрелка игрока: направление камеры
  mc.save();mc.translate(Wd/2,Hd/2);mc.rotate(Math.PI-CAM.yaw);mc.fillStyle='#ece4cf';mc.strokeStyle='#0b1118';mc.lineWidth=2;mc.beginPath();mc.moveTo(0,-8);mc.lineTo(6,6);mc.lineTo(0,3);mc.lineTo(-6,6);mc.closePath();mc.stroke();mc.fill();mc.restore();
  mc.strokeStyle='rgba(217,169,60,.8)';mc.lineWidth=2;mc.beginPath();mc.arc(Wd/2,Hd/2,Wd/2-2,0,7);mc.stroke();
- mc.fillStyle='#ece4cf';mc.font='bold 11px Onest';mc.textAlign='center';mc.fillText(loc('С'),Wd/2,14)}
+ mc.fillStyle='#ece4cf';mc.font='bold 11px Golos';mc.textAlign='center';mc.fillText(loc('С'),Wd/2,14)}
 miniC.addEventListener('click',()=>{audio();toggleMap()});
 /* трекер цели */
 function updTracker(){const g=goalNow;const el=$('#trk');if(!g){el.style.display='none';return}el.style.display='grid';
- $('#trkT').textContent=g.t;const d=Math.hypot(g.p[0]-S.px,g.p[1]-S.py)/T*37;$('#trkD').textContent=(g.blocked?g.blocked+' · ':'')+(d<1000?Math.round(d/10)*10+loc(' м'):(d/1000).toFixed(1)+loc(' км'));
+ $('#trkT').textContent=g.t;const d=Math.hypot(g.p[0]-S.px,g.p[1]-S.py)*K;$('#trkD').textContent=(g.blocked?g.blocked+' · ':'')+(d<1000?Math.round(d/10)*10+loc(' м'):(d/1000).toFixed(1)+loc(' км'));
  el.classList.toggle('wait',!g.ok);
  const dx=g.p[0]-S.px,dz=g.p[1]-S.py,fx=Math.sin(CAM.yaw),fz=Math.cos(CAM.yaw);const a=Math.atan2(dx*-Math.cos(CAM.yaw)+dz*Math.sin(CAM.yaw),dx*fx+dz*fz);$('#trkA').style.transform=`rotate(${a}rad)`;
- if(S.wp&&!AUTO.on&&Math.hypot(dx,dz)<2*T){S.wp=null;toast(loc('Ты на месте.'))}}
+ if(S.wp&&!AUTO.on&&Math.hypot(dx,dz)<2.6/K){S.wp=null;toast(loc('Ты на месте.'))}}
 /* подсказки и предупреждения */
 const TIPS=[[3,loc('Не знаешь, куда идти? Нажми G (или кнопку «Идти к цели») — герой сам пойдёт по золотой дорожке. Любая клавиша движения — стоп.')],[18,loc('Золотой ромб над городом и стрелка слева — твоя текущая цель. В журнале (J) можно выбрать другую.')],[40,loc('Блестит на мостовой — это копейки. На них покупают пышки, жетоны метро и удачу у Чижика.')],[70,loc('Красная буква «М» — метро. Найди две станции, и между ними можно ездить за жетон.')],[100,loc('Устал или промок? В кафе можно посидеть и переждать время до нужного часа.')]];
 const warn={};
@@ -1067,7 +1244,7 @@ function toggleUI(){SET.ui=!SET.ui;saveSet();updUI()}
 function updViewBtn(){const b=$('#bView');if(b)b.textContent=SET.view==='fp'?loc('1-е лицо · V'):loc('3-е лицо · V')}
 /* маршрут до цели и автоходьба */
 const AUTO={on:false},ROUTE={path:null,i:0,t:0,key:''};
-const inRock=(X,Y)=>{const[hx,hy]=RIDER.home;const ex=(X-hx)/2.6,ey=(Y-hy)/1.8;return ex*ex+ey*ey<1};
+const inRock=(X,Y)=>{const[hx,hy]=RIDER.home;const ex=(X-hx)*U/4.1,ey=(Y-hy)*U/2.88;return ex*ex+ey*ey<1};
 // Cache the exact blocked lane centres and road segments near sculptures.
 const pedestalCells=new Set(),pedestalEdges=new Set();
 function markPedestal(x,z,w,d,h){
@@ -1085,7 +1262,7 @@ function findPath(gx,gy){const[sx,sy]=heroTile();[gx,gy]=nearWalk(gx,gy);const s
  const approach=pedestalCells.has(e);
  const prev=new Int32Array(W*H).fill(-1);const q=[s0];prev[s0]=s0;
  for(let h=0;h<q.length;h++){const i=q[h];if(i===e)break;const x=i%W,y=i/W|0;
- if(approach&&Math.hypot(x-gx,y-gy)<1.5){e=i;break}
+ if(approach&&Math.hypot(x-gx,y-gy)<=1){e=i;break}
  for(const[dx,dy]of DIRS){const X=x+dx,Y=y+dy;if(!inb(X,Y))continue;const j=I(X,Y);if(prev[j]<0&&walk(j)&&g[j]!==EDGE&&!inRock(X,Y)&&!pedestalCells.has(j)&&(!pedestalEdges.has(i*(W*H)+j)||(i===s0&&clearLine(S.px,S.py,(X+.5)*T,(Y+.5)*T)))){prev[j]=i;q.push(j)}}}
  if(prev[e]<0)return null;const P=[];for(let i=e;i!==s0;i=prev[i])P.push(i);P.reverse();return P}
 function bodyFits(x,y,r=4){
@@ -1100,14 +1277,14 @@ function bodyFits(x,y,r=4){
    const wall=g[i]===BUILD,o=i*4;
    const dx=Math.max(0,(a+(wall?INS[o]:0))*T-x,x-(a+1-(wall?INS[o+1]:0))*T);
    const dy=Math.max(0,(b+(wall?INS[o+2]:0))*T-y,y-(b+1-(wall?INS[o+3]:0))*T);
-   const margin=wall?radius/K:r;
+   const margin=radius/K;
    if(dx*dx+dy*dy<margin*margin)return false;
  }
  const [hx,hy]=RIDER.home;
- return ((x-(hx+.5)*T)/(3.3/K+r))**2+((y-(hy+.5)*T)/(1.98/K+r))**2>=1;
+ return ((x-(hx+.5)*T)/((3.3+radius)/K))**2+((y-(hy+.5)*T)/((1.98+radius)/K))**2>=1;
 }
 function clearLine(ax,ay,bx,by,r=4){
- const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/1.5));
+ const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)*K/.48));
  for(let j=1;j<=n;j++)if(!bodyFits(ax+(bx-ax)*j/n,ay+(by-ay)*j/n,r))return false;
  return true;
 }
@@ -1129,7 +1306,7 @@ function recoverPosition(x,y,r){
 }
 // Sweep in small increments and slide along the unblocked axis.
 function slidePerson(x,y,dx,dy,r){
- const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/1.25));
+ const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)*K/.32));
  for(let j=0;j<steps;j++){
   if(dx&&bodyFits(x+dx/steps,y,r))x+=dx/steps;
   if(dy&&bodyFits(x,y+dy/steps,r))y+=dy/steps;
@@ -1137,13 +1314,28 @@ function slidePerson(x,y,dx,dy,r){
  return [x,y];
 }
 function routeTick(dt){ROUTE.t-=dt;const g0=goalNow;if(!g0){ROUTE.path=null;return}const key=Math.floor(g0.p[0]/T)+','+Math.floor(g0.p[1]/T)+','+raised();
- if(ROUTE.t<=0||key!==ROUTE.key){ROUTE.t=.6;ROUTE.key=key;ROUTE.path=findPath(Math.floor(g0.p[0]/T),Math.floor(g0.p[1]/T));ROUTE.i=0;ROUTE.dirty=true}
+ if(ROUTE.t<=0||key!==ROUTE.key){ROUTE.t=3;ROUTE.key=key;ROUTE.path=findPath(Math.floor(g0.p[0]/T),Math.floor(g0.p[1]/T));ROUTE.i=0;ROUTE.dirty=true}
  const P=ROUTE.path;if(!P)return;while(ROUTE.i<P.length-1){const c=P[ROUTE.i],next=P[ROUTE.i+1];if(Math.hypot((c%W+.5)*T-S.px,((c/W|0)+.5)*T-S.py)<T*.9&&clearLine(S.px,S.py,(next%W+.5)*T,((next/W|0)+.5)*T)){ROUTE.i++;ROUTE.dirty=true}else break}}
 function autoSteer(){const P=ROUTE.path,g0=goalNow;if(!g0)return null;
- const door=doors.some(n=>n.x===g0.p[0]&&n.y===g0.p[1])||surface.stops.some(n=>n.x===g0.p[0]&&n.y===g0.p[1]);
- if(Math.hypot(g0.p[0]-S.px,g0.p[1]-S.py)<(door?.63:1.5)*T){toast(loc('Пришли: ')+g0.t+'.');return null}
+ const [gx,gy]=g0.p,remaining=Math.hypot(gx-S.px,gy-S.py);
+ if(remaining<1.05/K){toast(loc('Пришли: ')+g0.t+'.');return null}
+ if(remaining<1.6*T&&clearLine(S.px,S.py,gx,gy))return [(gx-S.px)/remaining,(gy-S.py)/remaining];
  if(!P){toast(raised()?loc('Мосты разведены — туда сейчас не пройти.'):loc('Туда не пройти.'));return null}
  if(!P.length){
+   // Approach the exact entrance around street furniture within the final tile.
+   for(const radius of [1.6,3,6,10])for(const a of [1,-1]){
+     const x=(gx+S.px)/2+a*(gy-S.py)/remaining*radius/K;
+     const y=(gy+S.py)/2-a*(gx-S.px)/remaining*radius/K;
+     if(clearLine(S.px,S.py,x,y)&&clearLine(x,y,gx,gy)){
+       const d=Math.hypot(x-S.px,y-S.py);return [(x-S.px)/d,(y-S.py)/d];
+     }
+   }
+   if(pedestalCells.has(I(Math.floor(gx/T),Math.floor(gy/T)))){
+     const d=Math.hypot(gx-S.px,gy-S.py);
+     const dx=(gx-S.px)/d,dy=(gy-S.py)/d;
+     if(d>2.55/K&&clearLine(S.px,S.py,S.px+dx*1.2,S.py+dy*1.2))return [dx,dy];
+     return null;
+   }
    // The destination can be the approach cell next to a plinth. Finish
    // crossing the cell instead of stopping as soon as we enter its corner.
    const [tx,ty]=heroTile(),x=(tx+.5)*T,y=(ty+.5)*T,d=Math.hypot(x-S.px,y-S.py);
@@ -1198,11 +1390,11 @@ function folkMove(p,dt){
  if(p.gx==null)reset();
  const ax=p.x-S.px,ay=p.y-S.py,range=Math.hypot(ax,ay);
  if(range>2*T)p.greeted=false;
- if(range<1.45*T&&!p.greeted&&clearLine(p.x,p.y,S.px,S.py,2)){
+ if(range<5.8/K&&!p.greeted&&clearLine(p.x,p.y,S.px,S.py,2)){
   p.greeted=true;p.wait=.7+Math.random()*.72;
  }
  p.wait=Math.max(0,p.wait-dt);
- if(Math.hypot(p.gx-p.x,p.gy-p.y)<1.6||!bodyFits(p.gx,p.gy,r)){
+ if(Math.hypot(p.gx-p.x,p.gy-p.y)<.64/K||!bodyFits(p.gx,p.gy,r)){
   const choices=[];
   for(const dir of DIRS){
    const [dx,dy]=dir,x=p.tx+dx,y=p.ty+dy;
@@ -1239,7 +1431,7 @@ function folkMove(p,dt){
   if(!clearLine(p.x,p.y,p.gx,p.gy,r))reset();
  }
  p.v=Math.hypot(p.x-x0,p.y-y0)/Math.max(.001,dt);
- p.stall=!p.wait&&p.v<.5?(p.stall||0)+dt:0;
+ p.stall=!p.wait&&p.v<.2/K?(p.stall||0)+dt:0;
  if(p.stall>.48){
   reset();p.dir=[-p.dir[0],-p.dir[1]];
   if(!clearLine(p.x,p.y,p.gx,p.gy,r)){
@@ -1259,7 +1451,7 @@ function update(dt){
  if(fade>0)fade=Math.max(0,fade-dt*.8);if(shake>0)shake=Math.max(0,shake-dt);
  if(paused||dlgOpen){curBest=null;return}
  moveTraffic(serviceTime+dt);
- S.t+=dt*2*SET.ts;nagging(dt);if(S.t>=1440){S.t-=1440;S.day++;toast(loc('День ')+S.day+loc('. Город всё тот же.'))}
+ S.t+=dt*.35*SET.ts;nagging(dt);if(S.t>=1440){S.t-=1440;S.day++;toast(loc('День ')+S.day+loc('. Город всё тот же.'))}
  const hN=Math.floor(S.t/60);if(hN!==lastH){lastH=hN;hourEvents(hN)}
  const h=S.t/60;
  const tot=S.day*1440+S.t;if(S.wxT<1440)S.wxT+=S.day*1440;if(tot>=S.wxT){const r=Math.random();S.wx=r<.45?'rain':r<.7?'fog':'clear';S.wxT=tot+180+Math.random()*120;toast({rain:loc('Начинается дождь.'),fog:loc('С залива наползает туман.'),clear:loc('Выглянуло солнце! Петербуржцы щурятся с недоверием.'),snow:loc('Пошёл мокрый снег.')}[S.wx])}
@@ -1272,8 +1464,8 @@ function update(dt){
  routeTick(dt);
  if(AUTO.on&&m<=.1){const st=autoSteer();if(st){mx=st[0];my=st[1];m=1;P.inF=true}else{AUTO.on=false;updAutoBtn()}}
  const shK=keys.ShiftLeft||keys.ShiftRight||tRun.on;const runK=(SET.run?!shK:shK)&&m>.1&&(S.stam>2||has('feather'));
- const sp=runK?112:64;if(runK&&!has('feather'))S.stam=Math.max(0,S.stam-dt*11);else S.stam=Math.min(100,S.stam+dt*(m>.1?14:22));
- P.moving=m>.1;P.run=runK;if(m>.1)P.face=Math.atan2(my,mx);P.anim+=dt*(runK?14:9)*(m>.1?1:0);
+ const sp=(AUTO.on?6.8:runK?5.6:2.12)/K;if(runK&&!has('feather'))S.stam=Math.max(0,S.stam-dt*11);else S.stam=Math.min(100,S.stam+dt*(m>.1?14:22));
+ P.moving=m>.1;P.run=runK||AUTO.on;if(m>.1)P.face=Math.atan2(my,mx);P.anim+=dt*(runK?14:9)*(m>.1?1:0);
  if(!bodyFits(S.px,S.py)){
   [S.px,S.py]=recoverPosition(S.px,S.py,4);
   P.vx=P.vy=0;camSnap=true;ROUTE.t=0;
@@ -1285,7 +1477,7 @@ function update(dt){
  if(S.px===startX)P.vx=0;
  if(S.py===startY)P.vy=0;
  // A pedestrian yields to the player. Never push the player back into a wall.
- {const R=6;const push=(x,y,rr)=>{rr=rr||R;const dx=S.px-x,dy=S.py-y,d=Math.hypot(dx,dy);if(d<rr&&d>.01){
+ {const R=.81/K;const push=(x,y,rr)=>{rr=rr||R;const dx=S.px-x,dy=S.py-y,d=Math.hypot(dx,dy);if(d<rr&&d>.01){
    const k=rr-d;
    [S.px,S.py]=slidePerson(S.px,S.py,dx/d*k,dy/d*k,4);
   }};
@@ -1295,53 +1487,53 @@ function update(dt){
    if(n.k!=='shop'&&n.k!=='bird'&&n.when(h)&&Math.abs(n.x-S.px)<rr&&Math.abs(n.y-S.py)<rr)push(n.x,n.y,rr);
   }}
  if(inVehicle(S.px,S.py))[S.px,S.py]=yieldToCar(S.px,S.py,4);
- P.moving=Math.hypot(S.px-startX,S.py-startY)>dt*3;
+ P.moving=Math.hypot(S.px-startX,S.py-startY)>dt*.18/K;
  const tx=Math.floor(S.px/T),ty=Math.floor(S.py/T);
  if(g[I(tx,ty)]===EDGE){S.attempts++;teleportHome(EXITS[(S.attempts-1)%EXITS.length]);S.t=(S.t+60)%1440;lastH=Math.floor(S.t/60);S.san-=5;if(S.attempts===1)addLore('exit',loc('Черта города'),loc('Город не отпускает: за его чертой — туман, а за туманом снова Сенатская площадь.'))}
  for(let dy=-3;dy<=3;dy++)for(let dx=-4;dx<=4;dx++){const X=Math.floor(tx/4)+dx,Y=Math.floor(ty/4)+dy;if(X>=0&&Y>=0&&X<W/4&&Y<H/4)disc[Y*(W/4)+X]=1}
  // монетки
- if(has('nose'))for(const c of COINS){if(c.got)continue;const dx=S.px-c.x,dy=S.py-c.y,d=Math.hypot(dx,dy);if(d<5*T&&d>1){c.x+=dx/d*dt*90;c.y+=dy/d*dt*90}}
- for(const c of COINS)if(!c.got&&Math.abs(c.x-S.px)<14&&Math.abs(c.y-S.py)<14){c.got=1;S.coins++;tone(1500,.12,'square',.03);toast(loc('Копейка! Всего: ')+S.coins)}
+ if(has('nose'))for(const c of COINS){if(c.got)continue;const dx=S.px-c.x,dy=S.py-c.y,d=Math.hypot(dx,dy);if(d<32/K&&d>1/K){c.x+=dx/d*dt*90;c.y+=dy/d*dt*90}}
+ for(const c of COINS)if(!c.got&&Math.hypot(c.x-S.px,c.y-S.py)<3.2/K){c.got=1;S.coins++;tone(1500,.12,'square',.03);toast(loc('Копейка! Всего: ')+S.coins)}
  // открытия
  for(const st of METRO)if(!S.seen[st.id]&&Math.hypot(st.x-S.px,st.y-S.py)<6*T){S.seen[st.id]=1;toast(loc('Станция метро «')+st.n+loc('» — теперь на мини-карте'));addLore('metro',loc('Метро'),loc('Петербургское метро — одно из самых глубоких в мире: «Адмиралтейская» лежит на глубине около 86 метров. Ночью, с половины первого до половины шестого, оно закрыто.'))}
  for(const n of NPC)if(n.k==='shop'&&!S.seen['shop_'+n.id]&&Math.hypot(n.x-S.px,n.y-S.py)<6*T){S.seen['shop_'+n.id]=1;toast(n.n+loc(' — можно погреться'))}
  for(const p of POI)if(!S.seen[p.id]&&Math.hypot(p.x*T-S.px,p.y*T-S.py)<6*T){addLore(p.id,p.n,p.f);if(!S.f.opening)toast(loc('Новое место: ')+p.n+loc(' (в журнале)'))}
  // сырость и рассудок
  const night=h>=22||h<5;let warm=NPC.some(n=>n.k==='shop'&&n.when(h)&&Math.hypot(n.x-S.px,n.y-S.py)<3*T);
- let dd={rain:.42,fog:.25,snow:.55,clear:-.5}[S.wx]+(night?.15:0);if(has('coat')&&dd>0)dd*=.5;if(warm)dd=-4;S.damp=clamp(S.damp+dd*dt,0,100);
+ let dd={rain:.42,fog:.25,snow:.55,clear:-.5}[S.wx]+(night?.15:0);if(has('coat')&&dd>0)dd*=.5;if(warm)dd=-4;S.damp=clamp(S.damp+dd*dt*(dd>0?.2:1),0,100);
  let ds=(S.wx==='clear'&&!night?.35:.04)-(night?.07:0)-(S.wx==='fog'?.08:0)-(S.damp>85?.3:0)+(warm?1.5:0);
  const rd=RIDER.on?Math.hypot(RIDER.x-S.px,RIDER.y-S.py)/T:99;if(rd<10)ds-=1.2;S.san=clamp(S.san+ds*dt,0,100);
  if(S.san<=0){S.faints++;S.san=60;S.damp=30;teleportHome(loc('Ты теряешь сознание… и приходишь в себя на скамейке у Сенатской. Утро.'),8*60);addLore('faint',loc('Обморок'),loc('Когда рассудок кончается, Город возвращает тебя к Медному всаднику. Пышки, кофе и редкое солнце помогают держаться.'))}
  // Нос
  const noseDay=h>=9&&h<19&&!has('nose');if(noseDay&&!NOSE.on){NOSE.on=true;placeNose()}if(!noseDay)NOSE.on=false;
  if(NOSE.on){const d=Math.hypot(NOSE.x-S.px,NOSE.y-S.py)/T;NOSE.tired=Math.max(0,NOSE.tired-dt);if(d<4.5&&NOSE.tired<=0){NOSE.flee+=dt;if(NOSE.flee>6){NOSE.tired=3;NOSE.flee=0;toast(loc('Нос запыхался!'))}}else if(d>8)NOSE.flee=0;
-  const fleeing=d<4.5&&NOSE.tired<=0;moveEnt(NOSE,fleeing?84:NOSE.tired>0?26:30,dt,e=>{if(!fleeing)return wander(e);let best=null,bd=-1;for(const[dx,dy]of DIRS){const X=e.tx+dx,Y=e.ty+dy;if(!walkXY(X,Y)||g[I(X,Y)]===EDGE)continue;const dd=Math.hypot((X+.5)*T-S.px,(Y+.5)*T-S.py)+Math.random()*6;if(dd>bd){bd=dd;best=[X,Y]}}return best});
-  if(d<.9){NOSE.on=false;S.f.noseGot=1;say(loc('Нос в мундире статского советника'),loc('<em>Нос поправляет треуголку с плюмажем и смотрит на тебя свысока, хотя ростом тебе по колено.</em> Помилуйте, вы ошибаетесь! Я сам по себе! Впрочем… извольте. Я разыщу для вас любую тайну этого города — лишь бы не возвращаться к майору Ковалёву.'),[{t:loc('Взять Нос'),f:()=>giveArt('nose')}])}}
+  const fleeing=d<4.5&&NOSE.tired<=0;moveEnt(NOSE,(fleeing?4.8:NOSE.tired>0?1.1:1.6)/K,dt,e=>{if(!fleeing)return wander(e);let best=null,bd=-1;for(const[dx,dy]of DIRS){const X=e.tx+dx,Y=e.ty+dy;if(!walkXY(X,Y)||g[I(X,Y)]===EDGE)continue;const dd=Math.hypot((X+.5)*T-S.px,(Y+.5)*T-S.py)+Math.random()*6;if(dd>bd){bd=dd;best=[X,Y]}}return best});
+  if(d<.9){NOSE.on=false;S.f.noseGot=1;say(loc('Нос в мундире статского советника'),loc('<em>Нос поправляет треуголку с плюмажем и смотрит на тебя свысока, хотя ростом тебе по колено.</em> Помилуйте, вы ошибаетесь! Я сам по себе! Впрочем… извольте. Я разыщу для вас любую тайну этого города — лишь бы не возвращаться к майору Ковалёву.'),[{t:(english?'Take · ':'Забрать · ')+relic('nose')[0],f:()=>giveArt('nose')}])}}
  // Всадник
  const riderTime=h<5;if(riderTime&&!RIDER.on){RIDER.on=true;RIDER.tx=RIDER.home[0];RIDER.ty=RIDER.home[1];RIDER.x=(RIDER.tx+.5)*T;RIDER.y=(RIDER.ty+.5)*T;RIDER.ff=null}
  if(!riderTime&&RIDER.on){RIDER.on=false;toast(loc('Рассвет. Медный всадник вернулся на Гром-камень.'))}
  if(RIDER.on){RIDER.cool=Math.max(0,RIDER.cool-dt);ffTick-=dt;if(ffTick<=0){RIDER.ff=flow();ffTick=.4}
   const f=RIDER.ff;const near=rd<45&&RIDER.cool<=0;
-  moveEnt(RIDER,near?(has('bird')?66:80):20,dt,e=>{if(!near||!f)return null;let best=null,bv=1e9;for(const[dx,dy]of DIRS){const X=e.tx+dx,Y=e.ty+dy;if(!inb(X,Y))continue;const v=f[I(X,Y)];if(v>=0&&v<bv){bv=v;best=[X,Y]}}const here=f[I(e.tx,e.ty)];return best&&(here<0||bv<here)?best:null});
+  moveEnt(RIDER,(near?(has('bird')?3.65:4.75):1.8)/K,dt,e=>{if(!near||!f)return null;let best=null,bv=1e9;for(const[dx,dy]of DIRS){const X=e.tx+dx,Y=e.ty+dy;if(!inb(X,Y))continue;const v=f[I(X,Y)];if(v>=0&&v<bv){bv=v;best=[X,Y]}}const here=f[I(e.tx,e.ty)];return best&&(here<0||bv<here)?best:null});
   if(near&&rd<18){hoofT-=dt;if(hoofT<=0){hoofT=rd<8?.28:.45;tone(70,.12,'square',.08,40);shake=Math.max(shake,.12)}if(has('bird')&&Math.random()<dt*.6)tone(2200,.08,'sine',.03)}
   if(rd<.8&&RIDER.cool<=0){if(Object.keys(S.arts).length===7){paused=true;RIDER.cool=60;say(loc('Медный всадник'),loc('<em>Конь встаёт на дыбы прямо над тобой — и замирает. Всадник протягивает медную руку. Он знает, что у тебя семь тайн.</em>'),[{t:loc('Отдать тайны Всаднику'),f:()=>ending('rider')},{t:loc('Нет. Бежать'),f:()=>{paused=false;toast(loc('Всадник медлит. Беги!'))}}])}
    else{S.caught++;S.san=Math.max(10,S.san-30);RIDER.on=false;teleportHome(loc('«И во всю ночь безумец бедный… за ним повсюду Всадник Медный с тяжёлым топотом скакал». Ты приходишь в себя утром у Гром-камня.'),7*60);addLore('rider',loc('Медный всадник'),loc('С полуночи до пяти Всадник сходит с камня и гонится за тем, кто не спит. От него спасают разведённые мосты: на другой остров он не перескочит.'))}}}
  // прохожие
  for(const p of FOLK){if(night&&!p.night)continue;folkMove(p,dt);if(inVehicle(p.x,p.y)){[p.x,p.y]=yieldToCar(p.x,p.y,3.15);p.gx=null}}
  // взаимодействие
- let best=null,bd=1.9*T;const cand=[];
+ let best=null,bd=4.2/K;const cand=[];
  NPC.forEach(n=>{
   if(n.k==='shop'&&!n.when(h)){
    cand.push({x:n.x,y:n.y,label:n.n+loc(' · закрыто'),f:()=>say(loc('Часы работы'),n.n+' · '+SHOPS[n.id].hours)});
   }else if(n.k==='shop'){
    cand.push({x:n.x,y:n.y,label:loc('Войти · ')+n.n,f:()=>enterShop(n)});
-  }else if(n.when(h))cand.push({x:n.x,y:n.y,label:n.n,f:()=>{
+  }else if(n.when(h))cand.push({x:n.x,y:n.y,r:['sphinx','bird','griffin'].includes(n.k)?5.7/K:bd,label:n.n,f:()=>{
    if(AUTO.on)toggleAuto();
    TALK[n.id]();
   }});
  });
- for(const stop of surface.stops)cand.push({x:stop.x,y:stop.y,r:T*1.48,label:stop.n,f:()=>serviceMenu(stop)});
- for(const n of doors)cand.push({x:n.x,y:n.y,r:2*T,label:loc('Войти · ')+n.n,f:()=>enterShop(n)});
+ for(const stop of surface.stops)cand.push({x:stop.x,y:stop.y,r:4.8/K,label:stop.n,f:()=>serviceMenu(stop)});
+ for(const n of doors)cand.push({x:n.x,y:n.y,r:4.8/K,label:loc('Войти · ')+n.n,f:()=>enterShop(n)});
  if(S.f.lamp&&!has('ship'))NLAMP.forEach((l,i)=>{if(!S.lamps[i])cand.push({x:l.x,y:l.y,label:loc('зажечь фонарь'),f:()=>{S.lamps[i]=1;tone(880,.3,'triangle',.06);toast(`${loc("Фонарь зажжён: ")}${S.lamps.filter(Boolean).length}/6`)}})});
  if(raised()&&S.items.key>0)BR.forEach(b=>{if(b.d&&!b.forced)cand.push({x:b.cx*T,y:b.cy*T,r:Math.max(b.tiles.length/2,4)*T/1.4,label:loc('свести ')+b.n+loc(' ключом'),f:()=>{S.items.key--;b.forced=true;toast(b.n+loc(' сведён до утра.'))}})});
  METRO.forEach(st=>{
@@ -1356,24 +1548,22 @@ function update(dt){
 }
 
 /* ---------- 3D ---------- */
-const U=2,K=U/T;
+
 const solids=cityClearance();
-const surface=surfaceNetwork(THREE,U);
-for(const stop of surface.stops){
- stop.x=(stop.sx+.5)*T;stop.y=(stop.sz+.5)*T;
- stop.n=stop.route.name+' · '+stop.name;
-}
 let serviceTime=0;
 function moveTraffic(time){
  serviceTime=time%surface.period;
+ for(const {mesh,bridge} of surface.spans)mesh.visible=!raised()||bridge.forced;
  for(const c of surface.cars){
    c.pose=c.route.at(serviceTime+c.offset);
-   c.position(c.pose);
+   c.pose.active=c.pose.active&&!raised();
+   c.root.visible=c.pose.active;
+   if(c.pose.active)c.position(c.pose);
  }
 }
 function inVehicle(x,y,r=.36){
  for(const c of surface.cars){
-   const p=c.pose;if(!p)continue;
+   const p=c.pose;if(!p?.active)continue;
    const dx=x*K-p.pos.x,dz=y*K-p.pos.z;
    if(Math.abs(dx)>4.5||Math.abs(dz)>4.5)continue;
    const sn=Math.sin(p.yaw),cs=Math.cos(p.yaw);
@@ -1398,7 +1588,6 @@ function drawService(ctx,to,small=false){
  for(const route of surface.routes){
    ctx.lineWidth=small?1.3:3.6;ctx.strokeStyle=route.ink;ctx.globalAlpha=.83;ctx.beginPath();
    route.samples.forEach((p,i)=>{
-     if(i%4)return;
      const [x,y]=to(p.x/U,p.z/U);
      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
    });
@@ -1414,9 +1603,11 @@ function drawService(ctx,to,small=false){
 function serviceMenu(stop){
  if(AUTO.on)toggleAuto();
  const route=stop.route;
- const options=route.stops.filter(s=>s!==stop).map(to=>surface.journey(stop,to)).sort((a,b)=>a.legs-b.legs);
+ const options=route.stops.slice(stop.i+1).map(to=>surface.journey(stop,to)).sort((a,b)=>a.legs-b.legs);
  const title=route.name+' · '+stop.name;
- say(title,loc('Билет стоит одну копейку. В кармане ')+S.coins+'. '+(route.tram?loc('Движение в обе стороны.'):loc('Кольцевой маршрут.'))+loc(' Выбери остановку.'),[
+ if(raised())return say(title,loc('Мосты разведены. Движение возобновится в 05:00.'));
+ if(!options.length)return say(title,loc('Конечная остановка. Для обратной поездки выбери другое направление на карте.'));
+ say(title,loc('Билет стоит одну копейку. В кармане ')+S.coins+'. '+route.name+'.'+loc(' Выбери остановку.'),[
    ...options.map(j=>({t:j.to.name+' · '+j.minutes+loc(' мин'),f:()=>{
      if(!payCoin(1))return say(title,loc('Не хватает копейки. Поищи монетки на мостовой.'));
      if(document.pointerLockElement)document.exitPointerLock();
@@ -1424,8 +1615,8 @@ function serviceMenu(stop){
      for(const k in keys)keys[k]=false;
      curBest=null;actQ=jumpQ=false;
      const car=surface.cars.find(c=>c.route===route);
-     const launch=j.start*route.leg+.11*route.leg;
-     subway={ride:j,car,age:0,launch,look:0,dir:j.to.i<stop.i&&route.tram?-1:1,dispose(){}};
+     const launch=stop.time;
+     subway={ride:j,car,age:0,launch,look:0,dir:1,dispose(){}};
      moveTraffic(launch-car.offset);
      $('#app').classList.add('underground');
      $('#platform').hidden=false;$('#prompt').style.display='none';
@@ -1440,14 +1631,14 @@ function serviceMenu(stop){
 }
 function alight(early=false){
  const {ride:j,age,car,launch}=subway;
- const count=early?Math.min(j.legs,1+Math.floor(age/j.route.leg)):j.legs;
+ const count=early?Math.min(j.legs,1+j.route.indexAt(launch+age)-j.start):j.legs;
  const dest=j.route.visit(j.start+count);
- moveTraffic(launch-car.offset+count*j.route.leg);
- S.t+=count*3+1;
+ moveTraffic(dest.time-car.offset);
+ S.t+=(dest.time-launch)/60;
  if(S.t>=1440){S.day++;S.t-=1440}
  lastH=Math.floor(S.t/60);S.px=dest.x;S.py=dest.y;
- S.seen['surface_'+j.route.number+'_'+dest.i]=1;
- if(S.wp&&Math.hypot(S.wp.x-S.px,S.wp.y-S.py)<T*2)S.wp=null;
+ S.seen['surface_'+j.route.id+'_'+dest.i]=1;
+ if(S.wp&&Math.hypot(S.wp.x-S.px,S.wp.y-S.py)<2.6/K)S.wp=null;
  const target=j.route.point(dest.d);
  CAM.yaw=Math.atan2(target.x-S.px*K,target.z-S.py*K);
  ROUTE.t=0;goalT=0;goalNow=curGoal();
@@ -1458,12 +1649,12 @@ function rideFrame(dt){
  const p=subway,j=p.ride;
  if(!paused&&!dlgOpen){
    if(actQ||reduceMotion.matches)return alight();
-   p.age+=dt*1.54;
+   p.age+=dt*4;
    if(p.age>=j.duration)return alight();
    p.look=clamp(p.look+(CAM.py_||0)+dt*1.75*((keys.KeyQ||keys.ArrowLeft?1:0)-(keys.KeyR||keys.ArrowRight?1:0)),-2.5,2.5);
    CAM.py_=CAM.pp_=0;
    moveTraffic(p.launch+p.age-p.car.offset);
-   const i=Math.min(j.legs,Math.floor(p.age/j.route.leg)+1);
+   const i=Math.min(j.legs,j.route.indexAt(p.launch+p.age)-j.start+1);
    $('#stopName').textContent=j.route.name+' → '+j.to.name;
    $('#railHint').textContent=loc('Следующая · ')+j.route.visit(j.start+i).name+'   ·   '+i+' / '+j.legs+loc('   ·   Q / R — осмотреться');
  }
@@ -1560,7 +1751,20 @@ function makeFacade(variant){
  }else{ // простой дом: гладкие стены, водосточная труба
   floors.forEach(y=>colX.forEach(x=>{glass(x,y,ww,wh);r(x-6,y+wh,ww+12,6,'#e2dbcf',190)}));
   r(FW/2-5,30,10,FH-30,'#8b8f93',230);for(let y=60;y<FH;y+=90)r(FW/2-8,y,16,6,'#7a7e82',240);
-  r(0,gfY-4,FW,FH-gfY+4,'#e6e0d6',130);r(28,gfY+40,60,90,null,40);glass(28,gfY+40,60,90);r(160,gfY+30,64,FH-gfY-30,'#3b2f26',60);r(164,gfY+34,56,6,'rgba(255,255,255,.15)');
+  r(0,gfY-4,FW,FH-gfY+4,'#e6e0d6',130);r(28,gfY+40,60,90,null,40);glass(28,gfY+40,60,90);
+  // Glazed fanlight above a pair of oak doors, with a transom at 2.3 m.
+  r(154,504,76,136,'#bfb099',147);r(160,508,64,132,'#332a27',61);
+  glass(165,514,54,29,false);r(161,543,62,6,'#695041',149);
+  for(const dx of [163,193]){
+   r(dx,550,28,90,'#74533d',117);
+   r(dx+3,554,22,48,'#433028',92);glass(dx+5,557,18,42,false);
+   for(const y of [605,621]){
+    r(dx+3,y,22,14,'#473129',84);r(dx+5,y+2,18,10,'#865e40',145);
+   }
+   r(dx===163?dx+23:dx+3,590,2,10,'#e4b661',214);
+  }
+  r(150,497,84,7,'#e7d9c1',196);r(150,504,84,3,'#8f826f',113);
+  r(20,609,75,7,'#fff4e0',201);r(20,616,75,4,'#aa9b88',134);
  }
  if(v===0||v===2){
   const x=v===0?24:30;
@@ -1592,13 +1796,13 @@ function waterNormal(){const n=256,c=document.createElement('canvas');c.width=c.
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const dx=H(i+1,j)-H(i-1,j),dy=H(i,j+1)-H(i,j-1);let nx=-dx*2,ny=-dy*2,nz=1;const l=Math.hypot(nx,ny,nz);const k=(j*n+i)*4;im.data[k]=(nx/l*.5+.5)*255;im.data[k+1]=(ny/l*.5+.5)*255;im.data[k+2]=(nz/l*.5+.5)*255;im.data[k+3]=255}
  x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
 function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,240,200,.6)');g.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
-function textTex(txt,bg,fg,w,h){const c=document.createElement('canvas');c.width=w||256;c.height=h||64;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);x.fillStyle=fg;x.font=`bold ${c.height*.55}px "Onest", sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,c.width/2,c.height/2+2);return new THREE.CanvasTexture(c)}
+function textTex(txt,bg,fg,w,h){const c=document.createElement('canvas');c.width=w||256;c.height=h||64;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);signLine(x,txt,c.height*.5,c.height*.55,c.width*.92,'Golos',600,fg,c.width/2);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
 
 function resize(){DPR=Math.min(typeof DPRMAX!=='undefined'?DPRMAX:2,devicePixelRatio||1);VW=cv.clientWidth;VH=cv.clientHeight;ovc.width=VW*DPR;ovc.height=VH*DPR;if(R3){R3.setPixelRatio(DPR);R3.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}}
 addEventListener('resize',resize);
 
 
-function buildWorld(groundCanvas){
+function buildWorld(groundCanvas,survey){
  R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();scene.background=new THREE.Color('#8e989f');scene.fog=new THREE.Fog(0x8e989f,40,170);
  cam=new THREE.PerspectiveCamera(60,1,.08,600);resize();
@@ -1614,6 +1818,7 @@ function buildWorld(groundCanvas){
  const quays=buildQuays(THREE,scene,{g,W,H,U,WATER,DRAW,BRIDGE,EDGE});
   groundMat=new THREE.MeshPhongMaterial({color:0xffffff,map:gt,specular:0x111111,shininess:28});const ground=new THREE.Mesh(quays.ground,groundMat);ground.receiveShadow=true;scene.add(ground);
  cityArt.surface(groundMat,false);
+ if(survey)streetPaving(THREE,scene,survey,U,(x,y)=>inb(x,y)&&![BUILD,WATER,SPEC,EDGE,DRAW].includes(g[I(x,y)]),cityArt);
  reflectionExclusions.push(ground);
  // вода
  {const geo=quays.water;
@@ -1626,13 +1831,27 @@ function buildWorld(groundCanvas){
  }
  // дома
  {const comp=new Int32Array(W*H).fill(-1);let n=0;for(let s=0;s<W*H;s++){if(comp[s]>=0||g[s]!==BUILD)continue;const q=[s];comp[s]=n;for(let h=0;h<q.length;h++){const i=q[h],x=i%W,y=i/W|0;for(const[dx,dy]of DIRS){const X=x+dx,Y=y+dy;if(!inb(X,Y))continue;const j=I(X,Y);if(comp[j]<0&&g[j]===BUILD){comp[j]=n;q.push(j)}}}n++}
-  const tiles=[];for(let i=0;i<W*H;i++)if(g[i]===BUILD)tiles.push(i);
+  const tiles=[],size=new Uint32Array(n),deep=new Uint8Array(n);
+  for(let i=0;i<W*H;i++)if(g[i]===BUILD){
+    tiles.push(i);const id=comp[i];size[id]++;
+    if(i%W<W-1&&comp[i+1]===id&&comp[i+W]===id&&comp[i+W+1]===id)deep[id]=1;
+  }
+  // A detached plot gets a kiosk, a shallow strip a two-storey wing.
+  // All adjacent bays share the same eaves and plaster colour.
+  const levels=id=>size[id]===1?1:!deep[id]||size[id]<=5?2:5;
+  const height=id=>levels(id)===1?3.76:levels(id)===2?7.3:16.3+Math.floor(hash(id,7)*4)*.46;
   roofMat=lam('#5d625f');
-  for(let v=0;v<6;v++){const F=makeFacade(v);FM.push(daylight.coat(new THREE.MeshPhongMaterial({color:0xffffff,map:F.map,bumpMap:F.bump,bumpScale:.035,emissiveMap:F.glow,emissive:0xffffff,emissiveIntensity:0,specular:0x0c0c0c,shininess:8}),'street'))}
+  for(let v=0;v<8;v++){
+    const F=makeFacade(v===6?4:v===7?0:v);
+    for(const map of [F.map,F.bump,F.glow])map.repeat.x=6;
+    // Use the actual ground floor and first upper storey instead of squashing windows.
+    if(v>=6)for(const map of [F.map,F.bump,F.glow])map.repeat.y=(v===6?151:274)/640;FM.push(daylight.coat(new THREE.MeshPhongMaterial({color:0xffffff,map:F.map,bumpMap:F.bump,bumpScale:.035,emissiveMap:F.glow,emissive:0xffffff,emissiveIntensity:0,specular:0x0c0c0c,shininess:8}),'street'))}
   winMat=FM[0];
   const fronts=[];
   streetTrim=facadeRelief(THREE,scene,hash,daylight);
   const vOf=i=>{
+   const count=levels(comp[i]);
+   if(count!==5)return count===1?6:7;
    const v=Math.floor(hash(comp[i],31)*4);
    if(v!==1)return v;
    const x=i%W,y=Math.floor(i/W);
@@ -1642,27 +1861,30 @@ function buildWorld(groundCanvas){
   tiles.forEach(i=>cnt[vOf(i)]++);
   for(let v=0;v<FM.length;v++){const im=new THREE.InstancedMesh(BX(U,1,U),[FM[v],FM[v],roofMat,roofMat,FM[v],FM[v]],cnt[v]);im.castShadow=im.receiveShadow=true;BIMS.push(im);scene.add(im)}
   const m=new THREE.Matrix4(),c=new THREE.Color(),used=FM.map(()=>0);
-  tiles.forEach((i,k)=>{const x=i%W,y=i/W|0,v=vOf(i),l=used[v]++;const hh=4+Math.floor(hash(comp[i],7)*4)*.45,o=i*4,sx=1-INS[o]-INS[o+1],sz=1-INS[o+2]-INS[o+3],cx=x+.5+(INS[o]-INS[o+1])/2,cz=y+.5+(INS[o+2]-INS[o+3])/2;m.makeScale(sx,hh,sz);m.setPosition(cx*U,hh/2,cz*U);BIMS[v].setMatrixAt(l,m);bIdx[i]=k;bH[k]=hh;bMesh[k]=v;bLoc[k]=l;
+  tiles.forEach((i,k)=>{const x=i%W,y=i/W|0,v=vOf(i),l=used[v]++;const hh=height(comp[i]),o=i*4,sx=1-INS[o]-INS[o+1],sz=1-INS[o+2]-INS[o+3],cx=x+.5+(INS[o]-INS[o+1])/2,cz=y+.5+(INS[o+2]-INS[o+3])/2;m.makeScale(sx,hh,sz);m.setPosition(cx*U,hh/2,cz*U);BIMS[v].setMatrixAt(l,m);bIdx[i]=k;bH[k]=hh;bMesh[k]=v;bLoc[k]=l;
    solids.add((cx-sx/2)*U,(cz-sz/2)*U,(cx+sx/2)*U,(cz+sz/2)*U,hh+.04);
    const store=shopCells.has(i);
    for(const [dx,dy] of DIRS){
      if(![STREET,SQUARE,EMB,PARK].includes(g[I(x+dx,y+dy)]))continue;
      const fx=(cx+dx*sx/2)*U,fz=(cz+dy*sz/2)*U,width=(dx?sz:sx)*U;
      const avenue=x>=97&&x<=167&&Math.abs(y-(95.86+.224*(x-97.41)))<5.9&&dy!==0;
-     streetTrim.add(fx,fz,dx,dy,width,hh,v,i,store,avenue);
-     if(!store&&!avenue&&(v===1||v>=4)&&x>74&&x<125&&y>84&&y<116){
-       fronts.push({x:fx,z:fz,angle:Math.atan2(dx,dy),width,height:2.195});
+     for(let bay=0;bay<6;bay++){
+       const a=(bay-2.5)*width/6;
+       streetTrim.add(fx+a*dy,fz-a*dx,dx,dy,width/6,hh,v,i,store,avenue);
+     }
+     if(!store&&!avenue&&(v===1||v===4||v===5)&&x>74&&x<125&&y>84&&y<116){
+       fronts.push({x:fx,z:fz,angle:Math.atan2(dx,dy),width,height:hh*.198});
      }
    }
-   c.set(PAL[col[i]]);const j=.94+hash(x,y*3)*.08;c.multiplyScalar(j);BIMS[v].setColorAt(l,c)});
+   c.set(PAL[col[i]]);const j=.975+hash(comp[i],9)*.04;c.multiplyScalar(j);BIMS[v].setColorAt(l,c)});
   cityArt.streetDetails(fronts);
   bIm=BIMS[0];
   // печные трубы
-  {const ch=tiles.map((i,k)=>[i,k]).filter(([i])=>hash(i%W+7,(i/W|0)+3)<.12);chimIm=new THREE.InstancedMesh(BX(.35,.9,.35),lam('#7a4a3a'),ch.length);chimIm.castShadow=true;
+  {const ch=tiles.map((i,k)=>[i,k]).filter(([i])=>size[comp[i]]>1&&hash(i%W+7,(i/W|0)+3)<.12);chimIm=new THREE.InstancedMesh(BX(.35,.9,.35),lam('#7a4a3a'),ch.length);chimIm.castShadow=true;
    ch.forEach(([i,k],n)=>{const x=i%W,y=i/W|0;chimOf[k]=n;const o=i*4,ax=x+INS[o]+.2,bx=x+1-INS[o+1]-.2,az=y+INS[o+2]+.2,bz=y+1-INS[o+3]-.2;m.makeTranslation((ax+(bx-ax)*hash(x,y+5))*U,bH[k]+.45,(az+(bz-az)*hash(y,x+5))*U);chimIm.setMatrixAt(n,m)});scene.add(chimIm)}
-  const rt=roofTex();roofIm=new THREE.InstancedMesh(new THREE.PlaneGeometry(U,U).rotateX(-Math.PI/2),lam('#fff',{map:rt}),tiles.length);roofIm.receiveShadow=true;
+  const rt=roofTex();rt.repeat.set(6,6);roofIm=new THREE.InstancedMesh(new THREE.PlaneGeometry(U,U).rotateX(-Math.PI/2),lam('#fff',{map:rt}),tiles.length);roofIm.receiveShadow=true;
   const RP=['#6e7572','#7d8580','#5f6f66','#6a7a70','#8a6a5a','#727a7e','#7c776c'];
-  tiles.forEach((i,k)=>{const x=i%W,y=i/W|0,o=i*4;m.makeScale(1-INS[o]-INS[o+1],1,1-INS[o+2]-INS[o+3]);m.setPosition((x+.5+(INS[o]-INS[o+1])/2)*U,bH[k]+.02,(y+.5+(INS[o+2]-INS[o+3])/2)*U);roofIm.setMatrixAt(k,m);c.set(RP[Math.floor(hash(col[i]*13+1,(x>>3)+(y>>3)*7)*RP.length)]);roofIm.setColorAt(k,c)});scene.add(roofIm)}
+  tiles.forEach((i,k)=>{const x=i%W,y=i/W|0,o=i*4;m.makeScale(1-INS[o]-INS[o+1],1,1-INS[o+2]-INS[o+3]);m.setPosition((x+.5+(INS[o]-INS[o+1])/2)*U,bH[k]+.02,(y+.5+(INS[o+2]-INS[o+3])/2)*U);roofIm.setMatrixAt(k,m);c.set(RP[Math.floor(hash(comp[i],83)*RP.length)]);roofIm.setColorAt(k,c)});scene.add(roofIm)}
  // гранитный парапет
  // деревья
  {const L=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -1670,6 +1892,7 @@ function buildWorld(groundCanvas){
    const h=hash(x+3,y+9);
    if(h<.5&&![PT.rost1,PT.rost2].some(([a,b])=>Math.hypot(a-x-.5,b-y-.5)<1.4)){
     const u=(x+(h<.25?.18:.82))*U,v=(y+(hash(y,x)<.5?.18:.82))*U;
+    if(surface.nearLane(u,v,2.7))continue;
     solids.add(u-.15,v-.15,u+.15,v+.15,2.25,0,true);
     L.push([u,v,.8+hash(x,y+1)*.6]);
    }
@@ -1742,7 +1965,33 @@ function buildWorld(groundCanvas){
   if(box.max.y<.5)continue;
   solids.add(box.min.x,box.min.z,box.max.x,box.max.z,box.max.y,box.min.y);
  }
- buildSurfaceStops(THREE,scene,surface,solids);moveTraffic(0);
+ // Move the interaction anchors to the pavement in front of the built portals.
+ for(const n of [...doors,...NPC.filter(n=>n.k==='shop')]){
+   if(n.wall){n.x=n.wall[0]*T;n.y=n.wall[1]*T+n.dy*3.4/K}
+   else {n.x-=n.dx*(wallOffset-3.4)/K;n.y-=n.dy*(wallOffset-3.4)/K}
+ }
+ Object.assign(sites.roof,{x:sites.flat.x,y:sites.flat.y});
+ for(const stop of surface.stops){
+   const {pos,yaw}=stop.route.at(stop.time);
+   const sn=Math.sin(yaw),cs=Math.cos(yaw);
+   let found=false;
+   search:for(const side of [-1,1])for(const reach of [4,5.5,7,9,12,15,18])for(const along of [0,2,-2,4,-4,8,-8]){
+     const x=pos.x+side*reach*cs+along*sn,z=pos.z-side*reach*sn+along*cs;
+     if(!REACH[I(Math.floor(x/U),Math.floor(z/U))]||!bodyFits(x/K,z/K)||surface.nearLane(x,z,3.1))continue;
+     if(surface.stops.some(o=>o!==stop&&Math.hypot(o.x*K-x,o.y*K-z)<3.1))continue;
+     const cx=(Math.floor(x/U)+.5)*U,cz=(Math.floor(z/U)+.5)*U;
+     if(!clearLine(x/K,z/K,cx/K,cz/K))continue;
+     const poleX=x+(x>cx?.85:-.85),poleZ=z+(z>cz?.85:-.85);
+     if(g[I(Math.floor(x/U),Math.floor(z/U))]===DRAW||surface.nearLane(poleX,poleZ,3.6)||!bodyFits(poleX/K,poleZ/K))continue;
+     Object.assign(stop,{x:x/K,y:z/K,sx:x/U-.5,sz:z/U-.5,n:stop.route.name+' · '+stop.name});
+     found=true;break search;
+   }
+   if(!found)throw Error(stop.name);
+ }
+ buildSurfaceStops(THREE,scene,surface,solids,(x,z)=>{
+   const cell=I(Math.floor(x/U),Math.floor(z/U));
+   return g[cell]===DRAW?BR[bId[cell]]:null;
+ });moveTraffic(0);
  reflectionExclusions.push(goalM,routeM,ringM);
  // осадки
  {const n=1600,a=new Float32Array(n*6);for(let i=0;i<n;i++){const x=(Math.random()-.5)*70,y=Math.random()*30,z=(Math.random()-.5)*70;a.set([x,y,z,x-.05,y+.7,z],i*6)}const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(a,3));rain=new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0xc8d6e2,transparent:true,opacity:.45}));rain.frustumCulled=false;scene.add(rain);
@@ -1753,7 +2002,7 @@ function fac(c,w,h){const rp=[Math.max(1,Math.round(w/U)),Math.max(1,Math.round(
 let architecture,streetTrim;
 function buildLandmarks(){const gold=lam('#e8bd4a',{emissive:0x3a2a00});const at=(tx,ty)=>[tx*U,ty*U];
  const L={};LM.forEach(l=>L[l.id]=l);
- architecture=historicArchitecture(THREE,scene,solids,daylight);
+ architecture=historicArchitecture(THREE,scene,solids,daylight,3.2,U);
  const bespoke=new Set(['adm','zimn','isaak','kazan','spas','birzha','ppk','gost','mosk','mari','mikh','kunst','lavra']);
  const base=(id,h)=>{const r=rc(L[id].r);
  if(bespoke.has(id)){architecture.build(id,r,h,L[id].c,PT);return r}
@@ -1763,8 +2012,10 @@ function buildLandmarks(){const gold=lam('#e8bd4a',{emissive:0x3a2a00});const at
  const grp=(r,ow,od)=>{const q=new THREE.Group();q.position.set(r.x,0,r.z);q.scale.setScalar(clamp(Math.min(r.w/ow,r.d/od),.45,1));scene.add(q);return q};
  let r;
  base('adm',7);base('zimn',8.5);base('isaak',6.81);base('kazan',6.33);base('spas',5.52);
- r=base('mikh',8.5);mesh(CY(.06,.35,8,6),gold,r.x,12,r.z);
- r=base('kunst',6.5);mesh(CY(1.2,1.4,4,8),lam('#6fa0a0'),r.x,8,r.z);mesh(SP(1.1,10,8),lam('#8aa6a0'),r.x,10.4,r.z);mesh(SP(.5,8,6),lam('#d0e0e0'),r.x,11.8,r.z);
+ r=base('mikh',8.5);mesh(CY(.06,.35,8,6),gold,r.x,8.5*3.2+4,r.z);
+ r=base('kunst',6.5);
+ {const turret=grp(r,1,1);turret.scale.setScalar(3.2);
+ mesh(CY(1.2,1.4,4,8),lam('#6fa0a0'),0,8,0,turret);mesh(SP(1.1,10,8),lam('#8aa6a0'),0,10.4,0,turret);mesh(SP(.5,8,6),lam('#d0e0e0'),0,11.8,0,turret)}
  base('birzha',7.5);base('ppk',7);
  for(const [id,[a,b]] of [['rostral-north',PT.rost1],['rostral-south',PT.rost2],['alexander',PT.acol]]){
    architecture.column(id,a*U,b*U);
@@ -1822,7 +2073,7 @@ function buildBridges(){BR.forEach(b=>{if(!b.d||!b.tiles.length)return;const xs=
  axis.rotation.y=Math.atan2(dx,dz);
  axis.position.set(b.cx*U,0,b.cy*U);axis.visible=false;scene.add(axis);
  const length=Math.hypot(dx,dz)*U;
- const width=clamp(b.tiles.length*U*U/length,2.7,4.8);
+ const width=clamp(b.tiles.length*U*U/length,U,2.4*U);
  const half=length*.5;
  for(const dir of [-1,1]){
    const span=new THREE.Group(),batch=PB(),steel='#364957',trim='#a4865b';
@@ -2016,8 +2267,8 @@ function buildActors(){
     const x=ax+offset,z=az+side*1.23;markPedestal(x,z,.70,.626,2.94);
   }
   if(n.k==='shop'){
-   gr.position.x+=-1.49*n.dx+n.dy*n.shift;
-   gr.position.z+=-1.49*n.dy-n.dx*n.shift;
+   gr.position.x-=wallOffset*n.dx;
+   gr.position.z-=wallOffset*n.dy;
    solids.facade(gr.position.x,gr.position.z,n.dx,n.dy,n.width,-.07,.42,3.17);
    solids.facade(gr.position.x,gr.position.z,n.dx,n.dy,n.width,.42,.88,2.53,2.04);
   }
@@ -2051,9 +2302,10 @@ function buildActors(){
   riderM.userData.legs=[[-.24,1.85],[.24,1.85],[-.24,.1],[.24,.1]].map(([lx,lz])=>{const pv=new THREE.Group();pv.position.set(lx,-.15,lz);body.add(pv);
    mesh(CY(.14,.09,.72,8),bz,0,-.36,0,pv);const kn=new THREE.Group();kn.position.y=-.72;pv.add(kn);mesh(CY(.07,.06,.62,8),bz,0,-.31,0,kn);mesh(CY(.085,.1,.12,8),bz,0,-.66,.02,kn);pv.userData.kn=kn;return pv})}
  scene.add(riderM);
- for(const door of doors)if(!door.wall)storyDoor(THREE,scene,door,K,solids,daylight);
- dressNevsky(THREE,scene,{W,H,g,BUILD,INS,shopCells,NEV,U},daylight);
- METRO.forEach(m=>{m.gr=metroEntrance(THREE,scene,m,{g,W,H,U,K,BUILD,REACH,shopCells,TILE:T,solids})});
+ for(const door of doors)if(!door.wall)storyDoor(THREE,scene,door,K,solids,daylight,wallOffset);
+ dressNevsky(THREE,scene,{W,H,g,BUILD,INS,shopCells,NEV,U,SETBACK},daylight);
+ const occupied=new Set([...doors,...NPC,...surface.stops].map(n=>I(Math.floor(n.x/T),Math.floor(n.y/T))));
+ METRO.forEach(m=>{m.gr=metroEntrance(THREE,scene,m,{g,W,H,U,K,BUILD,REACH,shopCells,occupied,nearLane:surface.nearLane,wallOffset,TILE:T,solids})});
  goalM=new THREE.Mesh(new THREE.OctahedronGeometry(.6,0),new THREE.MeshBasicMaterial({color:0xffcf4a,depthTest:false,transparent:true,opacity:.92}));goalM.renderOrder=20;scene.add(goalM);
  {const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(90*3),3));const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');const gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,214,90,1)');gr.addColorStop(.5,'rgba(255,200,70,.6)');gr.addColorStop(1,'rgba(255,200,70,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);
   routeM=new THREE.Points(pg,new THREE.PointsMaterial({size:.48,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));routeM.frustumCulled=false;scene.add(routeM)}
@@ -2115,7 +2367,7 @@ function render(tms,front=false){const t=tms/1000,dt=Math.min(.05,t-(render.lt||
   const angle=Math.atan2(Math.sin(delta),Math.cos(delta));
   m.rotation.y+=angle*Math.min(1,dt*(turn?4:7));
   u.umb.visible=umb&&u.canUmb;
-  animHuman(m,dt,!dlgOpen&&!paused&&(p.v||0)>3,Math.max(p.v||0,p.sp*.5)*K*3.6);
+  animHuman(m,dt,!dlgOpen&&!paused&&(p.v||0)>.18/K,Math.max(p.v||0,p.sp*.5)*K*3.6);
   if(turn){
     u.head.rotation.y=clamp(angle*.35,-.52,.52);
     if(talking&&!reduceMotion.matches)u.head.rotation.x+=.037*Math.sin(4.6*t+u.ph);
@@ -2133,7 +2385,7 @@ function render(tms,front=false){const t=tms/1000,dt=Math.min(.05,t-(render.lt||
   if(act)riderM.position.y=Math.abs(Math.sin(t*8))*.25;{const bd=riderM.userData.body;bd.rotation.x+=((act?0:-.5)-bd.rotation.x)*Math.min(1,dt*3);riderM.userData.legs.forEach((l,i)=>{const ph=t*14+(i<2?0:Math.PI)+(i%2)*.5;l.rotation.x=act?Math.sin(ph)*.55:(i<2?-1.1:.5);l.userData.kn.rotation.x=act?Math.max(0,Math.cos(ph))*.9:(i<2?1.4:0)})}
   riderM.userData.mats[0].emissive.set(act?0x0c3a2a:0x000000);rlight.intensity=act?1.6:0;rlight.position.set(x,3,z)}
  const FP=!front&&SET.view==='fp';playerM.visible=!FP;$('#cross').style.display=FP&&!paused&&!dlgOpen?'block':'none';
- playerM.position.set(px,P.jy,pz);if(P.moving){const ta=Math.atan2(Math.cos(P.face),Math.sin(P.face));let d=ta-playerM.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));playerM.rotation.y+=d*Math.min(1,dt*8)}playerM.userData.umb.visible=umb;animHuman(playerM,dt,P.moving&&P.jy<=0,Math.hypot(P.vx,P.vy)*K*(P.run?2.9:3.6));if(P.jy>0){const u=playerM.userData;u.legs.forEach((l,i)=>{l.th.rotation.x=i?-.7:-.2;l.kn.rotation.x=i?1.1:.5});u.arms.forEach(a=>{a.sh.rotation.x=-.9;a.el.rotation.x=-.4})}
+ playerM.position.set(px,P.jy,pz);if(P.moving){const ta=Math.atan2(Math.cos(P.face),Math.sin(P.face));let d=ta-playerM.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));playerM.rotation.y+=d*Math.min(1,dt*8)}playerM.userData.umb.visible=umb;animHuman(playerM,dt,P.moving&&P.jy<=0,Math.min(14,Math.hypot(P.vx,P.vy)*K*(P.run?2.9:3.6)));if(P.jy>0){const u=playerM.userData;u.legs.forEach((l,i)=>{l.th.rotation.x=i?-.7:-.2;l.kn.rotation.x=i?1.1:.5});u.arms.forEach(a=>{a.sh.rotation.x=-.9;a.el.rotation.x=-.4})}
  METRO.forEach(m=>{m.gr.userData.sign.rotation.y=CAM.yaw+Math.PI-m.gr.rotation.y});
  let ci=0;COINS.forEach(c=>{if(c.got||ci>=COINM.length)return;const d=Math.hypot(c.x-S.px,c.y-S.py);if(d>40*T)return;const m=COINM[ci++];m.visible=true;m.position.set(c.x*K,.6+Math.sin(t*3+c.x)*.1,c.y*K);m.rotation.z=t*2});for(;ci<COINM.length;ci++)COINM[ci].visible=false;
  NLAMPM.forEach((m,i)=>{
@@ -2181,7 +2433,7 @@ function render(tms,front=false){const t=tms/1000,dt=Math.min(.05,t-(render.lt||
  if(lag>.001&&solids.limit(px,.9,pz,(camT.x-px)/lag,0,(camT.z-pz)/lag,lag,margin)<lag)camT.set(px,.9,pz);
  const sh=shake>0?clamp((Math.random()-.5)*shake*.6,-.026,.026):0,tx=camT.x,ty=.9,tz=camT.z;
  if(FP){
-  const ey=1.5+P.jy+(P.moving&&P.jy<=0?Math.abs(Math.sin(playerM.userData.ph))*.04:0),cf=Math.cos(CAM.fpp);
+  const ey=1.59+P.jy+(P.moving&&P.jy<=0?Math.abs(Math.sin(playerM.userData.ph))*.04:0),cf=Math.cos(CAM.fpp);
   const dx=Math.sin(CAM.yaw),dz=Math.cos(CAM.yaw);
   const ahead=solids.limit(px,ey,pz,dx,0,dz,.15,margin+.04);
   cam.position.set(px+dx*ahead+sh,ey,pz+dz*ahead+sh);
@@ -2206,8 +2458,21 @@ function render(tms,front=false){const t=tms/1000,dt=Math.min(.05,t-(render.lt||
  cityArt.reflect(t,wet,appliedQuality,reflectionExclusions);
  R3.render(scene,cam);if(viewing)return;renderSil();
  // надписи и эффекты поверх
- oc.setTransform(DPR,0,0,DPR,0,0);oc.clearRect(0,0,VW,VH);oc.textAlign='center';oc.font='600 17px Lora, Georgia, serif';
- const v=new THREE.Vector3();const lab=(x,y,z,txt,a)=>{v.set(x,y,z).project(cam);if(v.z>1)return;oc.fillStyle=`rgba(236,228,207,${a})`;oc.shadowColor='rgba(0,0,0,.8)';oc.shadowBlur=4;oc.fillText(txt,(v.x+1)/2*VW,(1-v.y)/2*VH);oc.shadowBlur=0};
+ oc.setTransform(DPR,0,0,DPR,0,0);oc.clearRect(0,0,VW,VH);oc.textAlign='center';oc.font='550 '+(VW<620?14:16)+'px Golos,sans-serif';
+ const v=new THREE.Vector3(),labelAreas=[];
+ const lab=(x,y,z,txt,a)=>{
+   v.set(x,y,z).project(cam);
+   if(v.z>1||v.z< -1||Math.abs(v.x)>1||Math.abs(v.y)>.88||a<.24)return;
+   const cx=(v.x+1)/2*VW,cy=(1-v.y)/2*VH,w=oc.measureText(txt).width+24;
+   if(w>VW-16)return;
+   const left=clamp(cx-w/2,8,VW-w-8);
+   if(labelAreas.some(r=>Math.abs(r.y-cy)<33&&r.x<left+w&&left<r.x+r.w))return;
+   labelAreas.push({x:left,y:cy,w});
+   oc.save();oc.globalAlpha=Math.min(1,a*1.22);
+   oc.fillStyle='rgba(12,22,31,.84)';oc.fillRect(left,cy-15,w,30);
+   oc.fillStyle='#e1b977';oc.fillRect(left,cy-15,2,30);
+   oc.fillStyle='#fff5e5';oc.textBaseline='middle';oc.fillText(txt,left+w/2,cy);oc.restore();
+ };
  for(const p of POI){const d=Math.hypot(p.x*T-S.px,p.y*T-S.py)/T;if(d<11)lab(p.x*U,9,p.y*U,p.n,Math.min(.9,(11-d)/4))}
  if(curBest&&!curBest.label.startsWith(loc('заговорить'))&&!NPC.some(n=>n.k==='shop'&&n.x===curBest.x&&n.y===curBest.y)&&curBest.label!==npc('griffin').n)lab(curBest.x*K,2,curBest.y*K,curBest.label,.95);
  if(S.san<35){const a=(35-S.san)/35*.6;const gr=oc.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.25,VW/2,VH/2,Math.max(VW,VH)*.7);gr.addColorStop(0,'rgba(60,0,10,0)');gr.addColorStop(1,`rgba(60,0,10,${a})`);oc.fillStyle=gr;oc.fillRect(0,0,VW,VH)}
@@ -2357,15 +2622,15 @@ function enterCity(){
 function startNew(id){
  if(subway)leaveMetro();
  $('#pauseov').hidden=$('#endov').hidden=true;
- let previous=S?.relics,previousReel=S?.reel;
+ let previous=S,previousReel=S?.reel;
  try{
    const saved=JSON.parse(localStorage.getItem(SAVE));
    if(Array.isArray(saved?.relics)&&saved.relics.length===7){
-     previous=saved.relics;previousReel=reelNumber(saved);
+     previous=saved;previousReel=reelNumber(saved);
    }
  }catch{}
  S=fresh(id);
- S.relics=rollKeepsakes(previous);
+ dealRelics(S,previous);
  const choices=reels.filter(n=>n!==previousReel);
  S.reel=choices[Math.floor(Math.random()*choices.length)];
  S.px=sites.marel.x;S.py=sites.marel.y;
@@ -2383,7 +2648,7 @@ function startNew(id){
   :loc('WASD — идти. Зажми мышь и тяни, чтобы повернуться. E — говорить.');
  enterShop(sites.marel);
  say(loc('Marel Hotel · Невский, 102'),
-  '<em>'+heroById(S.hero).story+loc('</em> У стойки отеля лежит гостевая книга. Из неё выпали четыре страницы. Подойди к стойке и нажми E или выйди в город через дверь за спиной. У отеля останавливается троллейбус № 10. На улице M открывает карту, J — журнал.<br>Теперь все поезда идут только в Петербург. На обороте билета проступили слова «Семь тайн, и город тебя услышит. Начни с грифонов на Банковском мосту. Возьми копейку».<br><span class="keys">')+controls+'</span>',
+  '<em>'+heroById(S.hero).story+loc('</em> У стойки отеля лежит гостевая книга. Из неё выпали четыре страницы. Подойди к стойке и нажми E или выйди в город через дверь за спиной. На Невском ищи остановку «Литейный пр.» троллейбуса № 10. На улице M открывает карту, J — журнал.<br>Теперь все поезда идут только в Петербург. На обороте билета проступили слова «Семь тайн, и город тебя услышит. Начни с грифонов на Банковском мосту. Возьми копейку».<br><span class="keys">')+controls+'</span><br><small>'+(english?'Artifacts in this run':'Артефакты этой игры')+' · '+AK.map(k=>relic(k)[0]).join(' · ')+'</small>',
   [{t:loc('Осмотреть отель'),f:finishOpening},{t:loc('Выйти к грифонам'),f:leaveMetro}]);
 }
 const picker=$('#heroPicker'),heroForm=$('#heroForm');
@@ -2480,13 +2745,13 @@ initFolk();placeNose();resize();
 S=fresh();spawnCoins();drawArts();
 // Canvas labels are drawn once. Wait for both alphabets and the numerals.
 const fontsReady=document.fonts?Promise.allSettled([
- '400 62px Prata','550 32px Lora','italic 500 32px Lora','550 24px Onest'
+ '600 72px Cormorant','italic 500 64px Cormorant','450 19px Literata','550 24px Golos'
 ].map(font=>document.fonts.load(font,loc('Нева течёт по кругу Ёж № 102 · Marel Hotel')))):Promise.resolve();
-fontsReady.then(()=>{
+Promise.all([fontsReady,streetSurvey().catch(()=>null)]).then(([,survey])=>{
  if(typeof THREE==='undefined'){$('#title .card').insertAdjacentHTML('beforeend',loc('<p style="color:#e88">Не удалось загрузить 3D-движок (vendor/three.min.js).</p>'));return}
  drawStatic.ground=true;drawStatic();const gc=document.createElement('canvas');gc.width=stat.width;gc.height=stat.height;gc.getContext('2d').drawImage(stat,0,0);
  drawStatic.ground=false;sc.clearRect(0,0,stat.width,stat.height);drawStatic();
- try{buildWorld(gc);applySet();updViewBtn();updHelp();updUI()}catch(e){$('#title .card').insertAdjacentHTML('beforeend',loc('<p style="color:#e88">WebGL недоступен: ')+String(e.message).replace(/[<>&]/g,'')+'</p>');return}
+ try{buildWorld(gc,survey);applySet();updViewBtn();updHelp();updUI()}catch(e){$('#title .card').insertAdjacentHTML('beforeend',loc('<p style="color:#e88">WebGL недоступен: ')+String(e.message).replace(/[<>&]/g,'')+'</p>');return}
  if(location.hash==='#views')openViews();
  requestAnimationFrame(loop)});
 window.__dbg={get S(){return S},PT,get CAM(){return CAM},get cam(){return cam},g,W,H,T,stat,NPC,BR,RIDER,NOSE,startNew,set paused(v){paused=v}};

@@ -309,7 +309,7 @@ function createCityArt({scene, renderer, camera, batch, rng}) {
     c.fillStyle='#cfa669';
     c.fillRect(5,480,246,2);
     c.fillRect(5,514,246,2);
-    c.font='550 21px Lora,Georgia,serif';
+    c.font='550 21px Literata,Georgia,serif';
     c.textAlign='center';
     c.fillText(label,128,505);
     gl.fillStyle='#100a04';

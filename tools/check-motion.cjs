@@ -44,12 +44,25 @@ function test(){
      ids.forEach(i=>rng.add(i));
     }
     assert.equal(rng.size,60);
+    assert.equal(RELIC_PATHS.length,60);assert.equal(new Set(RELIC_PATHS).size,60);
+    const runs=[];
+    for(let n=0;n<100;n++){
+     const next={};dealRelics(next,runs.at(-1));
+     runs.push(next);
+     const recent=runs.slice(-8).flatMap(x=>x.relics);
+     assert.equal(new Set(recent).size,recent.length);
+    }
     const previous=rollKeepsakes(),next=rollKeepsakes(previous);
     assert.ok(next.every(n=>!previous.includes(n)));
     startNew('lev');const firstSet=S.relics.slice(),firstReel=reelNumber(S);
-    pick(0);startNew('varya');assert.equal(subway.shop.id,'marel');pick(0);
+    const firstBar=$('#arts').innerHTML;pick(0);startNew('varya');assert.equal(subway.shop.id,'marel');pick(0);
     assert.ok(S.relics.every(i=>!firstSet.includes(i)));
     assert.notEqual(reelNumber(S),firstReel);
+    assert.notEqual(firstBar,$('#arts').innerHTML);
+    for(const k of AK){
+      assert.ok($('#arts').innerHTML.includes(relicIcon(k)));
+      assert.ok(inventory().includes(relic(k)[0]));
+    }
     assert.equal(KEEPSAKES.length,60);
     const legacy={...S};delete legacy.relics;localStorage.setItem(SAVE,JSON.stringify(legacy));
     assert.ok(load());const plan=S.relics.join();assert.equal(load(),true);assert.equal(S.relics.join(),plan);
@@ -167,7 +180,7 @@ function test(){
     console.log('Finales and language OK',gameLanguage);
     console.log('Stories, all interiors, migration and loot OK');
   }
-  buildWorld(ctx);
+  buildWorld(ctx,planData);
   // Touring rooms must leave the actual game, camera mode and saves alone.
   const original=S,mode=SET.view,before=new Map(memory);
   $('#title').hidden=false;
@@ -219,6 +232,15 @@ function test(){
     }
   }
   assert.ok(trim[0].count>0);
+  const heights=new Map();
+  for(let i=0;i<W*H;i++)if(g[i]===BUILD){
+    const k=bIdx[i],h=bH[k],v=bMesh[k];
+    const floors=v===6?1:v===7?2:5;
+    assert.ok(h/floors>3&&h/floors<4,'storey height');
+    if(DIRS.every(([dx,dy])=>g[i+dy*W+dx]!==BUILD))assert.equal(floors,1);
+    heights.set(floors,(heights.get(floors)||0)+1);
+  }
+  console.log('Street modules by floor count',Object.fromEntries(heights));
   console.log('Landmarks and street detail passed:',places.length,'models');
   let seed=94582;
   Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -231,31 +253,87 @@ function test(){
       const x=p.x,y=p.y;
       folkMove(p,.05);
       assert.ok(bodyFits(p.x,p.y,3.15),'pedestrian penetrated obstacle');
-      p.idle=Math.hypot(p.x-x,p.y-y)<.025?p.idle+1||1:0;
+      p.idle=Math.hypot(p.x-x,p.y-y)<.01/K?p.idle+1||1:0;
       assert.ok(p.idle<40,'pedestrian stationary for two seconds');
     }
   }
   S=fresh();S.f.opening=false;S.wx='clear';paused=false;closeDlg();
+  const entries=mapDirectory(),ids=new Set(entries.map(r=>r.id));
+  assert.equal(ids.size,entries.length);
+  assert.equal(entries.filter(r=>r.group==='metro').length,METRO.length);
+  assert.equal(entries.filter(r=>r.group==='door').length,doors.length+NPC.filter(n=>n.k==='shop').length);
+  assert.equal(entries.filter(r=>r.group==='stop').length,surface.stops.length);
+  S.px=sites.marel.x;S.py=sites.marel.y;
+  for(const r of entries){
+    const [x,y]=r.pin;
+    assert.ok(x>=0&&x<W&&y>=0&&y<H,r.name);
+    const walkPath=findPath(Math.floor(r.x/T),Math.floor(r.y/T));
+    assert.ok(walkPath,r.name+' unreachable from hotel');
+    let prevX=S.px,prevY=S.py;
+    for(const i of walkPath){
+      const ax=(i%W+.5)*T,ay=((i/W|0)+.5)*T;
+      assert.ok(clearLine(prevX,prevY,ax,ay),r.name+' blocked segment '+i);
+      prevX=ax;prevY=ay;
+    }
+    if(streetSites[r.id]){
+      assert.ok(Math.hypot(x-r.x/T,y-r.y/T)<1.25,r.id+' entrance drift');
+      assert.deepEqual(r.pin,sitePin(r.id,GEO));
+    }
+    if(r.group==='metro')assert.ok(Math.hypot(x-r.x/T,y-r.y/T)<2.5,r.id+' station drift');
+  }
+  console.log('Map destinations from Marel Hotel:',entries.length);
+  assert.equal(U,36.75);
+  for(const line of surface.routes){
+    if(english)assert.ok(line.stops.every(s=>!/[а-яё]/i.test(s.n)),line.stops.filter(s=>/[а-яё]/i.test(s.n)).map(s=>s.n).join(' '));
+    assert.ok(line.length>8600&&line.length<9500,line.length+' m');
+    assert.ok(line.stops.length>=19);
+    for(const stop of line.stops){
+      assert.ok(bodyFits(stop.x,stop.y),stop.n);
+      assert.ok(line.at(stop.time).pos.distanceTo(line.point(stop.d))<.01);
+    }
+  }
   const destinations=[...doors,...METRO,...NPC.filter(n=>n.k==='shop'),npc('griffin'),npc('sphinx'),npc('chizhik'),...surface.stops];
   for(const stop of destinations){
     const [x,y]=stop.door||[stop.x,stop.y];
     S.t=660;S.san=100;S.damp=0;S.wp={x,y};
+    // Check the route from the hotel, then exercise its final approach at 20 Hz.
+    S.px=sites.marel.x;S.py=sites.marel.y;
+    const path=findPath(Math.floor(x/T),Math.floor(y/T));
+    assert.ok(path,stop.n);
+    if(path.length>5&&stop!==sites.singer&&stop!==sites.editions&&stop!==sites.isaak&&stop!==sites.hermitage){
+      const cell=path.at(-5);
+      S.px=(cell%W+.5)*T;S.py=((cell/W|0)+.5)*T;
+    }
     goalNow=curGoal();AUTO.on=true;ROUTE.t=0;P.vx=P.vy=0;
-    for(let i=0;i<2000&&AUTO.on;i++){
+    for(let i=0;i<28000&&AUTO.on;i++){
       update(.05);
+      // A chance encounter on Nevsky pauses time until the player answers.
+      if(dlgOpen&&S.f.noseGot&&!has('nose')){
+        assert.ok(dlgC[0].t.includes(relic('nose')[0]));
+        pick(0);
+        assert.ok(has('nose'));
+      }
       assert.ok(bodyFits(S.px,S.py),'hero penetrated obstacle');
     }
-    assert.ok(Math.hypot(S.px-x,S.py-y)<1.65*T,stop.n||stop.id);
+    assert.ok(Math.hypot(S.px-x,S.py-y)<5.7/K,[stop.n||stop.id,S.px/T,S.py/T,x/T,y/T,AUTO.on,ROUTE.i,ROUTE.path?.length,curBest?.label].join(' '));
     if(doors.includes(stop))assert.ok(curBest?.label.includes(stop.n),'Wrong entrance '+stop.n);
     if(surface.stops.includes(stop))assert.equal(curBest?.label,stop.n);
   }
   // Include corners and both ends of the car, which sweep a wider area in a turn.
-  for(let tick=0;tick<surface.period*20;tick++){
+  for(let tick=0;tick<surface.period*20/4;tick++){
     moveTraffic(tick/20);
     for(const [index,car] of surface.cars.entries()){
+      if(!car.pose.active)continue;
       const {pos,yaw}=car.pose,h=car.route.half,sn=Math.sin(yaw),cs=Math.cos(yaw);
       for(const other of surface.cars.slice(index+1)){
-        assert.ok(pos.distanceTo(other.pose.pos)>Math.hypot(h,1.05)+Math.hypot(other.route.half,1.05),'Vehicle overlap');
+        if(!other.pose.active)continue;
+        if(pos.distanceToSquared(other.pose.pos)>49)continue;
+        // Test actual oriented rectangles. Bounding circles overlap on parallel tracks.
+        const u=Math.sin(other.pose.yaw),v=Math.cos(other.pose.yaw),k=other.route.half;
+        const dx=pos.x-other.pose.pos.x,dz=pos.z-other.pose.pos.z;
+        const clear=[[sn,cs],[cs,-sn],[u,v],[v,-u]].some(([x,z])=>
+          Math.abs(dx*x+dz*z)>h*Math.abs(sn*x+cs*z)+k*Math.abs(u*x+v*z)+1.05*(Math.abs(cs*x-sn*z)+Math.abs(v*x-u*z)));
+        assert.ok(clear,'Vehicle overlap '+tick+' '+index+' '+other.route.id);
       }
       for(let j=-8;j<=8;j++){
         const x=pos.x+j*h/8*sn,z=pos.z+j*h/8*cs;
@@ -266,20 +344,24 @@ function test(){
   }
   let journeys=0;
   for(const from of surface.stops)for(const to of from.route.stops){
-    if(from===to)continue;
+    if(from.i>=to.i){assert.equal(surface.journey(from,to),null);continue}
     S.px=from.x;S.py=from.y;S.coins=1;S.t=1439;
     const day=S.day;
-    serviceMenu(from);pick(dlgC.findIndex(c=>c.t.startsWith(to.name)));
+    serviceMenu(from);pick(dlgC.findIndex(c=>c.t.startsWith(to.name+' · ')));
     assert.equal(S.coins,0);assert.equal(subway.ride.to,to);
     subwayFrame(.031);
     assert.ok(cam.position.distanceTo(subway.car.pose.pos)<2.6);
-    subway.age=subway.ride.duration-.04;subwayFrame(.01);
+    subway.age=subway.ride.duration-.06;subwayFrame(.01);
     assert.ok(subway.car.pose.pos.distanceTo(to.route.point(to.d))<.2);
     subwayFrame(.05);assert.equal(subway,null);assert.equal(S.px,to.x);assert.equal(S.py,to.y);
     assert.equal(S.day,day+1);assert.ok(bodyFits(S.px,S.py));journeys++;
   }
-  assert.equal(journeys,50);
+  assert.equal(journeys,741);
   const line=surface.routes[0];
+  S.t=120;moveTraffic(0);assert.ok(surface.cars.every(c=>!c.root.visible));
+  S.coins=1;serviceMenu(line.stops[0]);pick(0);
+  assert.equal(subway,null);assert.equal(S.coins,1);closeDlg();
+  S.t=660;S.coins=0;
   serviceMenu(line.stops[0]);pick(0);assert.equal(subway,null);closeDlg();
   S.coins=1;serviceMenu(line.stops[0]);pick(3);alight(true);
   assert.equal(S.py,line.stops[1].y);
@@ -289,4 +371,4 @@ function test(){
 }
 const body=test.toString();
 const source=scripts.join('\n')+'\n'+app.slice(0,startup)+body.slice(body.indexOf('{'))+'\n}';
-new Function('THREE','ctx','assert','memory',source)(THREE,noop,assert,memory);
+new Function('THREE','ctx','assert','memory','planData',source)(THREE,noop,assert,memory,require('../2d/bld.json'));

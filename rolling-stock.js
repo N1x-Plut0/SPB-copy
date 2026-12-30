@@ -77,7 +77,7 @@ function buildStreetCar(T,route){
    pane(0,1.645,a*h,1.757,1.003,.016);
    B(trim,0,1.656,a*h,.042,1.032,.061);
    B(iron,0,2.19,a*h,1.788,.233,.093);
-   const label=tram?(a===1?loc('КУЗНЕЧНЫЙ'):loc('ЛИТЕЙНЫЙ МОСТ')):loc('НЕВСКИЙ');
+   const label=route.terminal.name.toUpperCase();
    sign(route.number+'   '+label,0,2.197,a*(h+.053),1.695,.195,a===1?0:Math.PI,'#102530','#ffdc92');
    for(const side of [-1,1]){
      const x=side*.627;
@@ -129,36 +129,54 @@ function buildStreetCar(T,route){
  return {root,position};
 }
 
-function buildSurfaceStops(T,scene,net,solids){
+function buildSurfaceStops(T,scene,net,solids,bridgeAt){
+ net.spans=[];
  const {box:B,cyl:C,board:sign,finish}=metroKit(T,scene),iron='#354448';
  const wire=(a,b,y,r=.025,c=iron)=>{
    const d=b.clone().sub(a);
    B(c,(a.x+b.x)/2,y,(a.z+b.z)/2,r,r,d.length()+.014,0,0,Math.atan2(d.x,d.z));
  };
- for(const line of net.routes){
-   if(line.tram){
-     const a=line.point(0),b=line.point(line.length),z=(a.z+b.z)/2;
-     for(const side of [-1,1]){
-       B('#564d47',a.x+side*.559,.007,z,.149,.016,line.length+6);
-       B('#aeaaa4',a.x+side*.559,.018,z,.074,.019,line.length+6,0,0,0,'metal');
-     }
-     for(let j=-2;j<line.length+3;j+=1.05)B('#4b4644',a.x,.005,a.z+j,1.472,.012,.071);
-     B(iron,a.x,3.64,z,.027,.027,line.length+6);
-   }else{
-     for(const s of [-1,1]){
-       let prev;
-       for(let i=0;i<=120;i++){
-         const d=i/120*line.length,v=line.point(d),axis=line.point(d+.1).sub(v).normalize();
-         v.x+=axis.z*s*.26;v.z-=axis.x*s*.26;
-         if(prev)wire(prev,v,3.64);
-         prev=v;
-       }
+ // Follow the actual centreline through bends. Keep rails above the paving.
+ function ribbon(line,half,offset,y,color){
+   const strips=new Map();
+   function vertex(p,tangent){
+     return [offset-half,offset+half].flatMap(a=>[p.x+a*tangent.z,y,p.z-a*tangent.x]);
+   }
+   const pair=d=>vertex(line.point(d),line.point(d+.18).sub(line.point(d-.18)).normalize());
+   let prev=pair(0);
+   for(let i=1;i<line.arc.length;i++){
+     const a=line.arc[i-1],len=line.arc[i]-a,n=Math.ceil(len/6);
+     for(let k=1;k<=n;k++){
+       const d=a+len*k/n,mid=line.point(d-len/(2*n));
+       const bridge=bridgeAt(mid.x,mid.z);
+       if(!strips.has(bridge))strips.set(bridge,{vertices:[],indices:[]});
+       const {vertices,indices}=strips.get(bridge),j=vertices.length/3,next=pair(d);
+       vertices.push(...prev,...next);
+       indices.push(j,j+2,j+1,j+1,j+2,j+3);
+       prev=next;
      }
    }
+   const mat=new T.MeshLambertMaterial({color,side:T.DoubleSide});
+   for(const [bridge,{vertices,indices}] of strips){
+     const geom=new T.BufferGeometry();
+     geom.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geom.setIndex(indices);geom.computeVertexNormals();
+     const mesh=new T.Mesh(geom,mat);
+     mesh.receiveShadow=true;scene.add(mesh);
+     if(bridge)net.spans.push({mesh,bridge});
+   }
+ }
+ for(const line of net.routes){
+   const y=line.tram?.025:.021;
+   ribbon(line,2.13,0,y,'#575658');
+   if(line.tram)for(const side of [-1,1]){
+     ribbon(line,.09,side*.76,y+.002,'#514944');
+     ribbon(line,.038,side*.76,y+.006,'#bcb9b4');
+   }
+   for(const shift of line.tram?[0]:[-.26,.26])ribbon(line,.019,shift,3.64,iron);
    for(const stop of line.stops){
-     const v=line.point(stop.d),dx=(stop.sx+.5)*2,dz=(stop.sz+.5)*2;
+     const v=line.point(stop.d),dx=(stop.sx+.5)*net.unit,dz=(stop.sz+.5)*net.unit;
      // Keep both centre lines of the pavement free for pedestrians and auto-walk.
-     const x=dx+(dx<v.x?-.68:.68),z=dz+(dz<v.z?-.68:.68);
+     const x=dx+(stop.sx>Math.round(stop.sx)?.85:-.85),z=dz+(stop.sz>Math.round(stop.sz)?.85:-.85);
      C(iron,x,1.893,z,.048,3.786,.048);C(iron,x,.147,z,.123,.294,.123);
      solids.add(x-.109,z-.109,x+.109,z+.109,3.82,0,true);
      wire(new T.Vector3(x,0,z),v,3.777,.056);

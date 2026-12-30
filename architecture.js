@@ -1,6 +1,6 @@
 // Local metres, +Z towards the viewer. Assemble repetitive stonework in batches
 // per building, sharing geometry and materials across the whole district.
-function historicArchitecture(T,scene,solids,daylight){
+function historicArchitecture(T,scene,solids,daylight,scale=1,unit=scale*2){
  const pi=Math.PI,tau=pi*2,both=[-1,1],cream='#f5e5c7',pearl='#fff4db',sand='#c4ab85',
    gold='#e0ad4e',brass='#aa7434',verd='#42635c',bronze='#38463f',ink='#202f39',
    zinc='#56666d',rose='#954f43',ash='#94857b',glass='#374f5e',lit='#ffdfa0';
@@ -503,6 +503,8 @@ function historicArchitecture(T,scene,solids,daylight){
  }
  function build(id,r,h,tint,pt){
    begin(id,r.x,r.z);
+   root.scale.setScalar(scale);
+   r={...r,w:r.w/scale,d:r.d/scale};
    if(id==='zimn')palace();
    else if(id==='isaak'||id==='kazan')cathedral(id==='kazan');
    else if(id==='spas')savior();
@@ -510,7 +512,7 @@ function historicArchitecture(T,scene,solids,daylight){
      arcade(r.w,r.d,h,tint,id==='gost');
      if(id==='adm'||id==='ppk'){
        const [a,b]=id==='adm'?pt.admT:pt.ppkS;
-       spire(a*2-r.x,b*2-r.z,id==='ppk');
+       spire((a*unit-r.x)/scale,(b*unit-r.z)/scale,id==='ppk');
      }
      if(id==='birzha'){
        for(const a of both){
@@ -528,8 +530,12 @@ function historicArchitecture(T,scene,solids,daylight){
        post(gold,0,h+5.369,-1.16,.043,1.625);
      }
    }
+   // Match the footprint to the available block independently of the cornice height.
+   const profile={zimn:[17.9,17.9,3.2],isaak:[8,8,6.4],kazan:[10,10,5.1],spas:[6,4,5.8]}[id];
+   if(profile)root.scale.set(r.w*scale/profile[0],profile[2],r.d*scale/profile[1]);
    finish();
-   solids.add(r.x-r.w/2, r.z-r.d/2, r.x+r.w/2, r.z+r.d/2,h+.22);
+   const a=r.w*scale/2,b=r.d*scale/2;
+   solids.add(r.x-a,r.z-b,r.x+a,r.z+b,h*root.scale.y+.22);
  }
  function column(id,x,z){
    begin(id,x,z);monument(id==='alexander');finish();
@@ -538,7 +544,7 @@ function historicArchitecture(T,scene,solids,daylight){
  function update(x,z,quality){
    for(const {root,detail} of buildings){
      const dist=(root.position.x-x)**2+(root.position.z-z)**2;
-     root.visible=dist<175**2;
+     root.visible=dist<380**2;
      detail.visible=dist<(quality==='low'?32:quality==='mid'?51:73)**2;
    }
  }

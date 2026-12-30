@@ -105,7 +105,8 @@ function buildQuays(THREE, scene, {g,W,H,U,WATER,DRAW,BRIDGE,EDGE}) {
     }
     for(const y of [.205,.828,.962])add(0,y,0,length,.043,.046,dark,iron);
     add(0,.994,0,length,.018,.059,edge,iron);
-    for(let j=1;j<10;j++)add(length*(j/10-.5),.565,0,.022,.754,.027,dark,iron);
+    const bars=Math.ceil(length/.64);
+    for(let j=1;j<bars;j++)add(length*(j/bars-.5),.565,0,.022,.754,.027,dark,iron);
     for(const k of [-1,0,1]){
       add(k*length*.299,.52,0,1,1,1,edge,iron,ring);
       add(k*length*.299,.52,0,.069,.095,.066,gold,iron);

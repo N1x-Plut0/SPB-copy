@@ -10,23 +10,24 @@ const SHOPS={
 
 // Выбираем полосу из соседних фасадов вдоль доступного тротуара.
 // Путь всегда заканчивается в свободной клетке перед дверью.
-function locateStore(n,tx,ty,{W,H,g,BUILD,REACH,INS,T,street,reserved}) {
+function locateStore(n,tx,ty,{W,H,g,BUILD,REACH,INS,T,U,street,reserved}) {
   let best=null;
-  for(let y=Math.max(2,ty-10);y<=Math.min(H-3,ty+10);y++)
-    for(let x=Math.max(2,tx-10);x<=Math.min(W-3,tx+10);x++){
+  for(let y=Math.max(2,Math.floor(ty)-10);y<=Math.min(H-3,ty+10);y++)
+    for(let x=Math.max(2,Math.floor(tx)-10);x<=Math.min(W-3,tx+10);x++){
       for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]){
-        const cells=[];
-        for(const k of [-1,0,1]){
-          const j=(y-k*dx)*W+x+k*dy,b=j-dy*W-dx;
-          if(!street.includes(g[j])||!REACH[j]||g[b]!==BUILD)break;
-          cells.push(b);
-        }
-        if(cells.length!==3||cells.some(i=>reserved?.has(i)))continue;
-        const cost=Math.hypot(x-tx,y-ty);
+        const j=y*W+x,wall=j-dy*W-dx;
+        if(!street.includes(g[j])||!REACH[j]||g[wall]!==BUILD||reserved.has(wall))continue;
+        const cells=[wall];
+        // A 6.4 metre bay now fits a shop. Requiring three bays moved the entrance down the street.
+        const l=INS[4*wall+(dx?2:0)],r=INS[4*wall+(dx?3:1)];
+        const width=Math.min(5.9,U*(1-2*Math.max(l,r))-.06);
+        const address=streetSites[n.id];
+        const facing=address?.[2]!=null?1-dx*address[2]-dy*address[3]:0;
+        const door=Math.hypot(x+.5-dx*.625-tx,y+.5-dy*.625-ty);
+        const walk=Math.hypot(x+.5-tx,y+.5-ty);
+        const cost=.55*door+.45*walk+facing*.52+(width<5?.11:0);
         if(best&&best.cost<=cost)continue;
-        const edge=(b,d)=>INS[b*4+(dx?(d*dx<0?3:2):(d*dy<0?0:1))];
-        const left=edge(cells[0],-1),right=edge(cells[2],1);
-        best={cost,x:(x+.5)*T,y:(y+.5)*T,dx,dy,angle:Math.atan2(dx,dy),width:2*(3-left-right),shift:left-right,cells};
+        best={cost,x:(x+.5)*T,y:(y+.5)*T,dx,dy,angle:Math.atan2(dx,dy),width,cells};
       }
     }
   if(!best)throw Error(loc('Не найден фасад для ')+n.id);
@@ -51,7 +52,7 @@ function createShops({THREE,scene,batch}) {
     const c=cv.getContext('2d');
     c.fillStyle=color;c.fillRect(0,0,cv.width,cv.height);
     c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(8,8,1008,cv.height-16);
-    signLine(c,label,cv.height*.5,cv.height*.55,930,'Lora',600);
+    signLine(c,label,cv.height*.5,cv.height*.72,930,'Cormorant',700);
     const map=new THREE.CanvasTexture(cv);
     map.anisotropy=4;
     const board=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map}));

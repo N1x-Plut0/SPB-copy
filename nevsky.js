@@ -1,9 +1,9 @@
 // The plaques face the walkable approach, including the two palace facades.
-function storyDoor(T,scene,n,K,solids,daylight){
+function storyDoor(T,scene,n,K,solids,daylight,wallOffset){
  const root=new T.Group(),{box:B,cyl:C,ring:R,board:sign,glow:L,finish}=metroKit(T,root,daylight);
  const {dx,dy,width:w,id}=n,style=STORY_PLACES[id],singer=id==='singer';
  const brass='#d5ac65',ink='#272129',trim='#f5e3c2',dark=style.color;
- const px=n.wall?n.wall[0]*2:n.x*K-1.49*dx+dy*n.shift,pz=n.wall?n.wall[1]*2:n.y*K-1.49*dy-dx*n.shift;
+ const px=n.x*K-wallOffset*dx,pz=n.y*K-wallOffset*dy;
  root.position.set(px,0,pz);root.rotation.y=n.angle;scene.add(root);
  solids.facade(px,pz,dx,dy,w,-.04,.375,3.6);
  B(dark,0,1.64,.076,w,3.28,.18);
@@ -122,7 +122,7 @@ function storyDoor(T,scene,n,K,solids,daylight){
  }
  finish();
 }
-function dressNevsky(T,scene,{W,H,g,BUILD,INS,shopCells,NEV,U},daylight){
+function dressNevsky(T,scene,{W,H,g,BUILD,INS,shopCells,NEV,U,SETBACK},daylight){
  const {box:B,board:sign,finish}=metroKit(T,scene,daylight);
  const cream='#f3dfba',iron='#262f36',gold='#c19656';
  const colors=['#788f80','#a16d54','#a88b55','#7c7780','#436664','#88514a'];
@@ -136,8 +136,9 @@ function dressNevsky(T,scene,{W,H,g,BUILD,INS,shopCells,NEV,U},daylight){
        const z=Math.floor(zc+side*j),k=z*W+i;
        if(g[k]!==BUILD)continue;
        if(shopCells.has(k)||INS[4*k+(side>0?2:3)]===0)break;
-       const l=INS[4*k],r=INS[4*k+1],w=(1-l-r)*U;
-       const x=(i+.5+(l-r)*.5)*U,b=(z+.5-side*.25)*U;
+       const l=INS[4*k],r=INS[4*k+1],w=(1-l-r)*U/6;
+       for(let bay=0;bay<6;bay++){
+       const x=(i+.5+(l-r)*.5)*U+(bay-2.5)*w,b=(z+.5-side*(.5-SETBACK))*U;
        const tone=colors[Math.floor(i/4+side+2)%colors.length];
        const trim=(col,dx,y,p,width,h,d,rz=0)=>B(col,x+dx,y,b-side*p,width,h,d,rz);
        trim(tone,0,2.005,.016,w,4.01,.058);
@@ -169,7 +170,8 @@ function dressNevsky(T,scene,{W,H,g,BUILD,INS,shopCells,NEV,U},daylight){
            trim(a%2?tone:cream,w*a/7,2.2,.667,w/7,.162,.046);
          }
        }
-       if(i%11===3&&w>1.4&&plaques++<10)sign(loc('НЕВСКИЙ ПРОСПЕКТ'),x,2.701,b-side*.238,w*.966,.229,side>0?Math.PI:0,'#243859',cream);
+       if(bay===3&&i%11===3&&w>1.4&&plaques++<10)sign(loc('НЕВСКИЙ ПРОСПЕКТ'),x,2.701,b-side*.238,w*.966,.229,side>0?Math.PI:0,'#243859',cream);
+       }
        break;
      }
    }

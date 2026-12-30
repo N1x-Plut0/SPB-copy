@@ -93,7 +93,7 @@ function readingCorner(T,id,kit,decor){
    const g=c.createLinearGradient(0,0,W,0);
    for(const [t,col] of [[0,'#c5a97c'],[.11,'#fff1c9'],[.46,'#efe2bf'],[.5,'#ad8658'],[.55,'#f8eac6'],[.91,'#fff2d2'],[1,'#d6be96']])g.addColorStop(t,col);
    c.fillStyle=g;c.fillRect(0,0,W,H);
-   c.fillStyle='#693930';c.font='italic 600 34px Lora,serif';
+   c.fillStyle='#693930';c.font='italic 600 34px Cormorant,serif';
    c.fillText([loc('Трамвай'),loc('У моста'),loc('Фонтанка'),loc('Наш кит')][['books','singer','editions','library'].indexOf(id)],43,76);
    for(let i=0;i<15;i++){
      c.fillStyle='#564539';c.fillRect(44,111+18*i,196+random()*101,4);
@@ -107,7 +107,7 @@ function readingCorner(T,id,kit,decor){
      }
      c.strokeStyle=blue;c.lineWidth=26;c.beginPath();c.moveTo(430,361);c.bezierCurveTo(538,31,563,352,712,65);c.stroke();
    }
-   c.fillStyle=red;c.font='italic 500 26px Lora,serif';c.fillText(loc('До завтра!'),519,397);
+   c.fillStyle=red;c.font='italic 500 26px Cormorant,serif';c.fillText(loc('До завтра!'),519,397);
  });
  B(used?walnut:blue,x-.068,y+.019,z+.084,.646,.036,.411);
  B(paper,x-.068,y+.048,z+.084,.623,.049,.39);
@@ -145,7 +145,7 @@ function readingCorner(T,id,kit,decor){
  const jackets=titles.map((title,i)=>cloth(256,362,c=>{
    c.fillStyle=colors[i%5];c.fillRect(0,0,256,362);
    c.strokeStyle='#ecc584';c.lineWidth=4;c.strokeRect(16,16,224,330);
-   c.fillStyle=paper;c.textAlign='center';c.font='600 40px Lora,serif';c.fillText(title,128,86,204);
+   c.fillStyle=paper;c.textAlign='center';c.font='600 40px Literata,serif';c.fillText(title,128,86,204);
    if(kids&&i===2)whale(c,125,223,.49);
    else if(i%2===0){
      c.fillStyle='#f7ce78';c.beginPath();c.arc(143,180,38,0,PI*2);c.fill();
@@ -271,7 +271,7 @@ function readingCorner(T,id,kit,decor){
      c.fillStyle='#f7e3b8';c.fillRect(0,0,W,H);
      c.fillStyle='#e9a35a';star(c,77,69,29);star(c,540,104,26);
      whale(c,305,218,1.41);
-     c.fillStyle='#65402c';c.textAlign='center';c.font='italic 500 38px Lora,serif';c.fillText(loc('Кит под Литейным'),320,355);
+     c.fillStyle='#65402c';c.textAlign='center';c.font='italic 500 38px Cormorant,serif';c.fillText(loc('Кит под Литейным'),320,355);
    });
    panel(pageArt,1.81,1.945,-1.476,1.019,.636);
    for(const a of [-1,1]){
@@ -286,22 +286,22 @@ function readingCorner(T,id,kit,decor){
        c.fillStyle=i===3?'#6093f4':'#ffce63';c.fillRect(74+i*115,212,88,109);
        c.fillStyle=walnut;c.fillRect(114+i*115,212,6,109);c.fillRect(74+i*115,247,88,5);
      }
-     c.fillStyle='#394669';c.font='italic 500 31px Lora,serif';c.fillText(loc('Соня'),550,409);
+     c.fillStyle='#394669';c.font='italic 500 31px Cormorant,serif';c.fillText(loc('Соня'),550,409);
    });
    panel(home,-1.97,1.31,-.691,1.043,.646);
  }else if(!used){
    const print=cloth(492,576,c=>{
      c.fillStyle='#eccd93';c.fillRect(0,0,492,576);c.strokeStyle='#794237';c.lineWidth=6;c.strokeRect(14,14,464,548);
-     c.fillStyle='#753327';c.textAlign='center';c.font='400 58px Prata,serif';
+     c.fillStyle='#753327';c.textAlign='center';c.font='400 58px Cormorant,serif';
      c.fillText(press?loc('ТИРАЖ'):loc('АТЛАС'),246,108);
      if(press){
-       c.fillStyle=ink;c.font='400 260px Prata,serif';c.fillText(loc('Я'),246,394);
-       c.font='italic 500 39px Lora,serif';c.fillText(loc('в один экземпляр'),246,495);
+       c.fillStyle=ink;c.font='400 260px Cormorant,serif';c.fillText(loc('Я'),246,394);
+       c.font='italic 500 39px Cormorant,serif';c.fillText(loc('в один экземпляр'),246,495);
      }else{
        c.strokeStyle=ink;c.lineWidth=4;
        for(const u of [42,96,161]){c.beginPath();c.ellipse(246,303,u,161,0,0,2*PI);c.stroke()}
        for(let i=-2;i<3;i++){const w=Math.sqrt(161**2-(i*58)**2);c.beginPath();c.moveTo(246-w,303+i*58);c.lineTo(246+w,303+i*58);c.stroke()}
-       c.font='italic 500 36px Lora,serif';c.fillText(loc('Два берега'),246,519);
+       c.font='italic 500 36px Cormorant,serif';c.fillText(loc('Два берега'),246,519);
      }
    });
    panel(print,0,press?2.047:1.977,-4.302,1.032,1.211);

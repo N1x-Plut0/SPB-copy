@@ -7,12 +7,15 @@ const root = path.resolve(__dirname, '..');
 const read = (file, encoding = 'utf8') => fs.readFileSync(path.join(root, file), encoding);
 const output = path.resolve(process.argv[2] || path.join(root, 'dist'), 'Petlya.html');
 const license = file => '/*\n' + read('vendor/' + file + '-LICENSE') + '\n*/\n';
-const css = read('city.css').replace(/vendor\/[\w-]+\.woff2/g,
+const css = (read('type.css') + read('city.css')).replace(/vendor\/[\w-]+\.woff2/g,
   file => 'data:font/woff2;base64,' + read(file, 'base64'));
 const html = read('index.html')
-  .replace('<link rel="stylesheet" href="city.css">', () =>
-    '<style>' + css + license('prata') + license('lora') + license('onest') + '</style>')
-  .replace(/<script src="((?:vendor\/)?[\w.-]+\.js)"><\/script>/g, (_, file) => {
+  .replace('<script id="city-plan" type="application/json"></script>', () =>
+    '<script id="city-plan" type="application/json">' + read('2d/bld.json').replace(/</g, '\\u003c') + '</script>')
+  .replace(/<link rel="stylesheet" href="type\.css(?:\?v=[\w.-]+)?">/, '')
+  .replace(/<link rel="stylesheet" href="city\.css(?:\?v=[\w.-]+)?">/, () =>
+    '<style>' + css + license('cormorant') + license('literata') + license('golos-text') + '</style>')
+  .replace(/<script src="((?:vendor\/)?[\w.-]+\.js)(?:\?v=[\w.-]+)?"><\/script>/g, (_, file) => {
     const source = (file === 'vendor/three.min.js' ? license('THREE') : '') + read(file);
     return '<script>\n' + source.replace(/<\/script/gi, '<\\/script') + '\n</script>';
   });
