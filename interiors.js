@@ -147,7 +147,7 @@ function buildShopInterior(T,n,store,hour){
    }
    for(const x of [-.69,0,.69])B(gold,x,1.59,d-.158,.032,2.12,.039);
    orb(gold,-.48,1.03,d-.18,.053,.053,.062);
-   sign(loc('ВЫХОД'),0,2.86,d-.14,1.16,.255,PI,ink,cream);
+   sign(()=>loc('ВЫХОД'),0,2.86,d-.14,1.16,.255,PI,ink,cream);
  }
  function room(){
    B('#47342d',0,-.086,0,w*2,.142,d*2);
@@ -183,7 +183,7 @@ function buildShopInterior(T,n,store,hour){
      B(walnut,.53*i,.49,-1.351,.474,.64,.042);
      B(accent,.53*i,.49,-1.313,.43,.601,.041);
    }
-   sign(store.sign,0,2.899,-d+.13,2.35,.638,0,accent,cream,store.hours+loc('    •    ПЕТЕРБУРГ'),gold);
+   sign(()=>store.sign,0,2.899,-d+.13,2.35,.638,0,accent,cream,()=>store.hours+loc('    •    ПЕТЕРБУРГ'),gold);
    for(const x of [-2.25,2.25]){
      block(x,-3.91,2.18,.81);
      B(walnut,x,1.41,-4.07,2.18,2.82,.47);
@@ -247,7 +247,7 @@ function buildShopInterior(T,n,store,hour){
      }
      for(const x of [.6,2.88])for(const z of [-1.45,-2.03])post(gold,x,1.42,z,.019,.598);
      plank(1.74,1.738,-1.74,2.36,.048,.694);
-     sign(id==='pysh'?loc('ПЫШКИ'):id==='bulka'?loc('СВЕЖИЙ ХЛЕБ'):id==='chai'?loc('ЧАЙ'):loc('КОФЕ'),1.72,1.004,-1.277,1.21,.179,0,ink,cream);
+     sign(()=>id==='pysh'?loc('ПЫШКИ'):id==='bulka'?loc('СВЕЖИЙ ХЛЕБ'):id==='chai'?loc('ЧАЙ'):loc('КОФЕ'),1.72,1.004,-1.277,1.21,.179,0,ink,cream);
    }
    if(id==='chai'){
      tea(-1.47,1.127,-1.68);
@@ -524,7 +524,7 @@ function buildStoryPlace(T,id,kit){
      C(i===0||i===1?'#2f5380':green,u,2.88,-8.96,.27,4.85,.27,0,0,0,'marble');
      for(const y of [.42,.63,5.22,5.37])post(gold,u,y,-8.96,.368,.116);
    }
-   sign(loc('ВЫХОД'),0,3.23,10.72,1.56,.36,PI,ink,cream);
+   sign(()=>loc('ВЫХОД'),0,3.23,10.72,1.56,.36,PI,ink,cream);
    for(const s of [-1,1])B(wood,s*.81,1.45,10.81,1.61,2.9,.2);
    for(const x of [-2.46,2.46]){
      block(x,-3.75,1.17,1.17);shadow(x,-3.75,.94,.85);
@@ -563,7 +563,7 @@ function buildStoryPlace(T,id,kit){
    B('#dab170',0,1.54,-3.624,.898,.423,.032);
    for(let j=0;j<18;j++)B(walnut,j*.034-.215,1.57,-3.589,.018,.27,.018);
    for(const x of [-.35,.35])C(ink,x,1.497,-3.57,.066,.09,.066,0,PI/2);
-   sign(loc('КВАРТИРА  17'),0,2.61,-4.312,1.94,.338,0,accent,cream);
+   sign(()=>loc('КВАРТИРА  17'),0,2.61,-4.312,1.94,.338,0,accent,cream);
    spot('radio',loc('Настроить приёмник'),0,-3.384,1.59);
    spot('tea',loc('Прочитать записку'),-2.19,-.52,1.45);
    B(cream,-2.231,.893,-.542,.228,.013,.34,0,0,.18);
@@ -576,7 +576,7 @@ function buildStoryPlace(T,id,kit){
    block(1.63,-2.79,.14,2.86);
    B(walnut,1.689,1.787,-2.72,.097,.093,3.19,0,.5);
    B(wood,2.5,2.53,-4.33,1.64,2.32,.186);
-   sign(loc('НА КРЫШУ   ↑'),2.5,3.12,-4.219,1.37,.262,0,ink,cream);
+   sign(()=>loc('НА КРЫШУ   ↑'),2.5,3.12,-4.219,1.37,.262,0,ink,cream);
    spot('up',loc('На крышу'),2.53,-3.93,1.19);
    spot('rest',loc('Дождаться вечера'),0,2.45,1.23);
  }else{
@@ -621,7 +621,7 @@ function buildStoryPlace(T,id,kit){
      sign(String(j+1),x,.888,-6.372,.242,.243,0,ink,cream);
      spot('lamp'+j,loc('Фонарь ')+(j+1),x,-6.32,1.31);
    }
-   B(walnut,0,1.18,6.78,2.12,2.38,.35);sign(loc('ВНИЗ'),0,1.51,6.585,1.1,.306,PI,ink,cream);
+   B(walnut,0,1.18,6.78,2.12,2.38,.35);sign(()=>loc('ВНИЗ'),0,1.51,6.585,1.1,.306,PI,ink,cream);
    spot('rest',loc('Дождаться белой ночи'),0,4.87,1.24);
    B('#7a4b34',0,.026,4.87,2,.022,1.47);
  }

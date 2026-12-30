@@ -77,8 +77,7 @@ function buildStreetCar(T,route){
    pane(0,1.645,a*h,1.757,1.003,.016);
    B(trim,0,1.656,a*h,.042,1.032,.061);
    B(iron,0,2.19,a*h,1.788,.233,.093);
-   const label=route.terminal.name.toUpperCase();
-   sign(route.number+'   '+label,0,2.197,a*(h+.053),1.695,.195,a===1?0:Math.PI,'#102530','#ffdc92');
+   sign(()=>route.number+'   '+route.terminal.name.toUpperCase(),0,2.197,a*(h+.053),1.695,.195,a===1?0:Math.PI,'#102530','#ffdc92');
    for(const side of [-1,1]){
      const x=side*.627;
      C(iron,x,.655,a*(h+.071),.131,.057,.131,0,Math.PI/2);
@@ -185,7 +184,7 @@ function buildSurfaceStops(T,scene,net,solids,bridgeAt){
      B('#f4e5c9',x,2.466,z,1.43,.66,.093,0,0,yaw);
      for(const a of [0,Math.PI]){
        const dir=yaw+a;
-       sign(line.name,x+.054*Math.sin(dir),2.466,z+.054*Math.cos(dir),1.37,.613,dir,line.color,'#fff6de',stop.name);
+       sign(()=>line.name,x+.054*Math.sin(dir),2.466,z+.054*Math.cos(dir),1.37,.613,dir,line.color,'#fff6de',()=>stop.name);
      }
      B(line.color,dx,.017,dz,.685,.021,.685,0,0,Math.PI/4);
      B('#fff0ba',dx,.03,dz,.415,.01,.415,0,0,Math.PI/4);

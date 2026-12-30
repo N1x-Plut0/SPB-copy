@@ -14,9 +14,10 @@ function surfaceNetwork(T,unit){
    }
    const route={tram,id:num+'_'+dir,number:String(num),color:tram?'#a32e32':'#12538a',
      ink:tram?'#ff7862':'#65caff',samples,arc,point,length,half:tram?3.22:2.54};
-   route.stops=stops.map(([name,k,time],i)=>({name:loc(name),i,route,d:arc[k],time}));
+   route.stops=stops.map(([name,k,time],i)=>({get name(){return placeName(name)},i,route,d:arc[k],time}));
    route.terminal=route.stops.at(-1);
-   route.name=(tram?loc('Трамвай № 3'):loc('Троллейбус № 10'))+' → '+route.terminal.name;
+   Object.defineProperty(route,'name',{enumerable:true,
+     get:()=>(tram?loc('Трамвай № 3'):loc('Троллейбус № 10'))+' → '+route.terminal.name});
    route.visit=k=>route.stops[k];
    route.indexAt=t=>{let i=0;while(i<stops.length-1&&route.visit(i+1).time<=t)i++;return i};
    route.at=time=>{

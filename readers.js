@@ -1,5 +1,5 @@
 // The readers' correspondence is independent of the four witness puzzles.
-const MARGINS={
+const MARGINS=live({
  books:{
    title:loc('Шестнадцатый пассажир'),place:loc('Букинист'),label:loc('Открыть старый путеводитель'),mark:loc('Билет на трамвай'),
    from:loc('Билет зажат между страницами 16 и 17. На обороте мелким почерком'),
@@ -36,7 +36,7 @@ const MARGINS={
      [loc('Уложить между страницами атласа'),loc('Уселся у Японии. Я оставила в атласе дырочку для воздуха, и теперь в читальном зале иногда идёт маленький дождь.')]
    ]
  }
-};
+});
 function writeInMargin(id,state,show,remember,saveGame){
  const item=MARGINS[id],key='reader_'+id;
  function page(text,actions){

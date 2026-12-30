@@ -10,11 +10,10 @@ const license = file => '/*\n' + read('vendor/' + file + '-LICENSE') + '\n*/\n';
 const css = (read('type.css') + read('city.css')).replace(/vendor\/[\w-]+\.woff2/g,
   file => 'data:font/woff2;base64,' + read(file, 'base64'));
 const html = read('index.html')
-  .replace('<script id="city-plan" type="application/json"></script>', () =>
-    '<script id="city-plan" type="application/json">' + read('2d/bld.json').replace(/</g, '\\u003c') + '</script>')
   .replace(/<link rel="stylesheet" href="type\.css(?:\?v=[\w.-]+)?">/, '')
   .replace(/<link rel="stylesheet" href="city\.css(?:\?v=[\w.-]+)?">/, () =>
-    '<style>' + css + license('cormorant') + license('literata') + license('golos-text') + '</style>')
+    '<style>' + css + license('cormorant') + license('literata') + license('golos-text') +
+      license('noto-naskh-arabic') + license('noto-kufi-arabic') + '</style>')
   .replace(/<script src="((?:vendor\/)?[\w.-]+\.js)(?:\?v=[\w.-]+)?"><\/script>/g, (_, file) => {
     const source = (file === 'vendor/three.min.js' ? license('THREE') : '') + read(file);
     return '<script>\n' + source.replace(/<\/script/gi, '<\\/script') + '\n</script>';

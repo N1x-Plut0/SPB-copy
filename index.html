@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="iu:title:ru" content="Нева течёт по кругу">
+<meta name="iu:title:en" content="The Neva Flows in Circles">
+<meta name="iu:title:ar" content="نهر نيفا يجري في دائرة">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Нева течёт по кругу — город, из которого нельзя уйти</title>
 <meta name="claude:search" content="Трёхмерная браузерная приключенческая игра с камерой от третьего лица: герой заперт в городе, построенном по плану Петербурга, и ищет семь тайн, чтобы вырваться. Острова, Нева, разводные мосты, ночной Медный всадник, Нос майора Ковалёва, сфинксы, грифоны и Чижик-Пыжик. Похоже на атмосферный 3D-квест с открытым миром, картой, журналом и сменой дня и ночи.">
@@ -100,10 +103,10 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
 .railButtons button:first-child{background:#f6d781;color:#161d2b}
 .railButtons button:disabled{opacity:.5}
 #app.underground:has(#dlg:not([hidden])) .railButtons{display:none}
-@media(max-width:650px){.railName{top:8px;left:8px;right:8px;padding:8px}.railName strong{font-size:16px}.railName small{font-size:11px}.railButtons{right:10px;flex-direction:column;gap:6px}.railButtons button{width:100%;padding:12px}}
+@media(max-width:650px){.railName{top:50px;left:8px;right:8px;padding:8px}.railName strong{font-size:16px}.railName small{font-size:11px}.railButtons{right:10px;flex-direction:column;gap:6px}.railButtons button{width:100%;padding:12px}}
 </style>
-<link rel="stylesheet" href="type.css?v=neva63">
-<link rel="stylesheet" href="city.css?v=neva63">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="city.css">
 </head>
 <body>
 <div id="app" class="front">
@@ -154,69 +157,76 @@ canvas#cv,canvas#ov{position:absolute;inset:0;width:100%;height:100%;display:blo
     <button id="vBack">В меню</button>
   </section>
   <div class="ov" id="title">
-    <button id="language" type="button" lang="en">English</button>
+    <button id="language" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="languageMenu">Русский</button>
+    <div class="languages" id="languageMenu" role="group" aria-label="Язык" hidden></div>
     <div class="card">
       <div class="ornament" aria-hidden="true">✦</div>
       <h2><span>Нева течёт</span> <em>по кругу</em></h2>
-      <p class="subtitle">Город, из которого нельзя уйти</p>
-      <div class="row"><button class="btn gold" id="bNew" type="button">Новая игра</button><button class="btn" id="bCont" type="button" hidden>Продолжить</button></div>
+      <p class="subtitle" data-iu-i18n>Город, из которого нельзя уйти</p>
+      <div class="row"><button class="btn gold" id="bNew" type="button" data-iu-start data-iu-i18n>Новая игра</button><button class="btn" id="bCont" type="button" hidden>Продолжить</button></div>
       <p class="credit">Карта © участники OpenStreetMap, ODbL</p>
     </div>
   </div>
   <div class="ov" id="mapov" hidden><div class="card"><button type="button" id="closeMap" class="btn">Закрыть · M</button><h2 style="font-size:27px">Карта города</h2><div class="atlas"><div id="chart"><canvas id="mapc"></canvas>
-<div class="chartTools"><button id="closer" type="button">+</button><button id="farther" type="button">−</button><button type="button" id="nearby">Где я</button><button type="button" id="whole">Весь город</button></div></div><div class="directory"><input id="placeSearch" type="search" autocomplete="off"><div id="places"></div></div></div><p class="keys" style="margin-top:8px">Выбери место в списке, чтобы пойти туда. Нажми на карту, чтобы поставить отметку.</p><small>© OpenStreetMap contributors · Overture Maps · GTFS 2021</small></div></div>
+<div class="chartTools"><button id="closer" type="button" title="Приблизить">+</button><button id="farther" type="button" title="Отдалить">−</button><button type="button" id="nearby">Где я</button><button type="button" id="whole">Весь город</button></div></div><div class="directory"><input id="placeSearch" type="search" autocomplete="off" placeholder="Место, адрес или метро" aria-label="Место, адрес или метро"><div id="places"></div></div></div><p class="keys" style="margin-top:8px">Выбери место в списке, чтобы пойти туда. Нажми на карту, чтобы поставить отметку.</p><small>© OpenStreetMap contributors · Overture Maps · GTFS 2021</small></div></div>
   <div class="ov" id="jourov" hidden><div class="card" id="jour"></div></div>
   <div class="ov" id="pauseov" hidden><div class="card" id="pausec"></div></div>
   <div class="ov" id="endov" hidden><div class="card" id="endc"></div></div>
   <div id="film" hidden><div id="curtain"></div><p id="caption" aria-live="polite"></p><button id="skipFilm" type="button"></button></div>
   <dialog id="heroPicker" aria-labelledby="heroHeading">
-    <form id="heroForm">
-      <h2 id="heroHeading">Выбери героя</h2>
+    <div id="heroForm">
+      <h2 id="heroHeading" data-iu-i18n>Выбери героя</h2>
       <div id="heroList" role="radiogroup" aria-labelledby="heroHeading"></div>
       <p id="heroStory" aria-live="polite"></p>
       <div class="heroActions">
         <button type="button" class="btn" id="heroCancel">Назад</button>
-        <button type="submit" class="btn gold" id="heroGo">Начать игру</button>
+        <button type="button" class="btn gold" id="heroGo" data-iu-i18n>Начать игру</button>
       </div>
-      <p id="heroNote"></p>
-    </form>
+      <p id="heroNote" data-iu-i18n></p>
+    </div>
   </dialog>
 </div>
 </div>
 
-<script src="vendor/three.min.js?v=neva63"></script>
-<script id="city-plan" type="application/json"></script>
-<script src="atlas.js?v=neva63"></script>
-<script src="language.js?v=neva63"></script>
-<script src="finale.js?v=neva63"></script>
-<script src="city.js?v=neva63"></script>
-<script src="people.js?v=neva63"></script>
-<script src="varya.js?v=neva63"></script>
-<script src="cast.js?v=neva63"></script>
-<script src="varya-rig.js?v=neva63"></script>
-<script src="shops.js?v=neva63"></script>
-<script src="quays.js?v=neva63"></script>
-<script src="clearance.js?v=neva63"></script>
-<script src="metro-stone.js?v=neva63"></script>
-<script src="metro.js?v=neva63"></script>
-<script src="chronicles.js?v=neva63"></script>
-<script src="relics.js?v=neva63"></script>
-<script src="abandoned.js?v=neva63"></script>
-<script src="marel.js?v=neva63"></script>
-<script src="geography.js?v=neva63"></script>
-<script src="neighbours.js?v=neva63"></script>
-<script src="readers.js?v=neva63"></script>
-<script src="salon.js?v=neva63"></script>
-<script src="rooms.js?v=neva63"></script>
-<script src="daylight.js?v=neva63"></script>
-<script src="architecture.js?v=neva63"></script>
-<script src="facade-relief.js?v=neva63"></script>
-<script src="nevsky.js?v=neva63"></script>
-<script src="lines.js?v=neva63"></script>
-<script src="transit.js?v=neva63"></script>
-<script src="rolling-stock.js?v=neva63"></script>
-<script src="interiors.js?v=neva63"></script>
-<script src="sculptures.js?v=neva63"></script>
+<script src="vendor/three.min.js"></script>
+<script src="platform.js"></script>
+<script src="plan.js"></script>
+<script src="atlas.js"></script>
+<script src="texts-en.js"></script>
+<script src="texts-es.js"></script>
+<script src="texts-ar.js"></script>
+<script src="language.js"></script>
+<script src="finale.js"></script>
+<script src="city.js"></script>
+<script src="people.js"></script>
+<script src="models.js"></script>
+<script src="varya.js"></script>
+<script src="cast.js"></script>
+<script src="varya-rig.js"></script>
+<script src="shops.js"></script>
+<script src="quays.js"></script>
+<script src="clearance.js"></script>
+<script src="metro-stone.js"></script>
+<script src="metro.js"></script>
+<script src="chronicles.js"></script>
+<script src="relics.js"></script>
+<script src="abandoned.js"></script>
+<script src="marel.js"></script>
+<script src="geography.js"></script>
+<script src="neighbours.js"></script>
+<script src="readers.js"></script>
+<script src="salon.js"></script>
+<script src="rooms.js"></script>
+<script src="daylight.js"></script>
+<script src="architecture.js"></script>
+<script src="facade-relief.js"></script>
+<script src="nevsky.js"></script>
+<script src="lines.js"></script>
+<script src="transit.js"></script>
+<script src="rolling-stock.js"></script>
+<script src="interiors.js"></script>
+<script src="sculptures.js"></script>
+<script src="demo.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -249,7 +259,7 @@ const GEO=(la,lo)=>[(lo-MAP.bbox[1])/(MAP.bbox[3]-MAP.bbox[1])*W,(MAP.bbox[2]-la
 const PT={...MAP.PTS,acol:[99.83,88.65],rost2:[85.78,75.36]},PTI=k=>[Math.floor(PT[k][0]),Math.floor(PT[k][1])];
 /* ---------- Площади, сады, здания ---------- */
 const area=(x0,y0,x1,y1,t)=>rect(x0,y0,x1,y1,i=>{if(g[i]!==WATER)g[i]=t});
-const LM=[
+const LM=live([
  {id:'adm',n:loc('Адмиралтейство'),r:[76,65,91,67],c:'#e0c066',f:loc('От Адмиралтейства расходятся три луча — Невский, Гороховая и Вознесенский. На шпиле — золотой кораблик-флюгер.')},
  {id:'zimn',n:loc('Зимний дворец'),r:[93,63,104,66],c:'#7fb39b',f:loc('Зелёно-белый дворец Растрелли на Дворцовой набережной; ныне главное здание Эрмитажа.')},
  {id:'isaak',n:loc('Исаакиевский собор'),r:[68,73,73,76],c:'#a99b86',f:loc('Собор Монферрана строили сорок лет, с 1818 по 1858 год. Купол позолочен.')},
@@ -266,7 +276,7 @@ const LM=[
  {id:'lavra',n:loc('Александро-Невская лавра'),r:[189,104,196,110],c:'#c9a37a',f:loc('Монастырь в конце Невского проспекта.')},
  {id:'mari',n:loc('Мариинский театр'),r:[50,92,56,95],c:'#7ba8a0',f:loc('Бирюзовое здание оперного театра на Театральной площади.')},
  {id:'gost',n:loc('Гостиный двор'),r:[116,80,123,83],c:'#e1c88e',f:loc('Старейший торговый ряд города, прямо на Невском.')},
-];
+]);
 LM.forEach(l=>l.r=MAP.LMR[l.id]);
 LM.forEach(l=>area(...l.r,SPEC));
 // Reinstate the block on the west bank of the Griboyedov Canal. The coarse
@@ -276,7 +286,7 @@ rect(147,101,147,102,i=>{if(g[i]===STREET||g[i]===YARD)g[i]=BUILD});
 // Short corner frontages lost to road rasterisation at Bolshaya Konyushennaya and the stadium.
 for(const [x,y] of [[111,92],[111,93],[62,48]])if(g[I(x,y)]===STREET)g[I(x,y)]=BUILD;
 /* ---------- Мосты через Неву ---------- */
-const BR=MAP.BR.map(b=>Object.assign({},b));
+const BR=live(MAP.BR.map(b=>Object.assign({},b)));
 // На сетке вход в мост лежит на западной набережной, русло — в соседней клетке.
 const bank=BR.find(b=>b.n===loc('Банковский мост'));
 bank.a=[PTI('griffin')[0]+.5,PTI('griffin')[1]+.5];
@@ -416,7 +426,7 @@ function drawStatic(){
 }
 
 /* ---------- Состояние ---------- */
-const ART={
+const ART=live({
  nose:{n:loc('Нос майора Ковалёва'),d:loc('Чует копейки: они сами катятся к тебе и видны на мини-карте.'),s:'<path d="M10 3c0 5-5 9-5 13a3 3 0 0 0 5 2c1 1 3 1 4 0a3 3 0 0 0 3-3c0-2-2-3-3-3"/>'},
  coat:{n:loc('Шинель Акакия Акакиевича'),d:loc('Сырость копится вдвое медленнее.'),s:'<path d="M8 3 4 7v14h16V7l-4-4-4 5z"/><path d="M12 8v13"/>'},
  card:{n:loc('Пиковая дама'),d:loc('На карте открыт весь город и отмечены все тайны.'),s:'<path d="M12 3C9 7 5 9 5 13a3.5 3.5 0 0 0 6 2.4L10 20h4l-1-4.6A3.5 3.5 0 0 0 19 13c0-4-4-6-7-10z"/>'},
@@ -424,12 +434,11 @@ const ART={
  eye:{n:loc('Око сфинкса'),d:loc('Видишь в темноте и в тумане вдвое дальше.'),s:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'},
  bird:{n:loc('Медный чижик'),d:loc('Свистит, когда рядом Всадник. Всадник скачет медленнее.'),s:'<path d="M3 14c3 0 5-5 10-5 3 0 4 2 8 1-1 4-5 6-9 6-4 0-6-2-9-2z"/><path d="M13 9l1-4M9 16l-1 4"/>'},
  ship:{n:loc('Кораблик с адмиралтейской иглы'),d:loc('Знает дорогу домой. Без него Город не отпустит.'),s:'<path d="M12 2v13M12 4l6 7h-6"/><path d="M4 16h16l-3 4H7z"/>'},
-};
+});
 const AK=Object.keys(ART);
 const svg=s=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
-const SAVE='petlya3d-save-v3';
 // Выбор хранится по постоянному идентификатору.
-const HEROES=[
+const HEROES=live([
  {id:'artem',name:loc('Артём'),role:loc('Путешественник'),
   story:loc('Ты приехал на три дня. В кармане лежит обратный билет на вчерашний поезд.'),
   look:{top:'#314262',scarf:'#e24427',hair:'curly',hairC:'#38231c',umb:'#354262',h:1.02}},
@@ -442,17 +451,63 @@ const HEROES=[
  {id:'nina',name:loc('Нина'),role:loc('Скрипачка'),
   story:loc('Ты приехала на гастроли. На пустой площади кто-то насвистывает мелодию, которую ты сочинила в поезде.'),
   look:{top:'#86253d',scarf:'#d7acd9',hair:'long',hairC:'#241a25',umb:'#683458',girth:.91,h:1.01,boots:'#2c1923',lips:'#983b45'}}
-];
+]);
 const heroById=id=>HEROES.find(h=>h.id===id)||HEROES[0];
 function fresh(hero=HEROES[0].id){const[sx,sy]=nearWalk(...PTI('start'));return{hero:heroById(hero).id,t:11*60,day:1,px:(sx+.5)*T,py:(sy+.5)*T,san:100,damp:10,stam:100,coins:2,arts:{},relics:rollKeepsakes(),items:{pyshka:0,key:0},f:{},lamps:[0,0,0,0,0,0],attempts:0,caught:0,faints:0,disc:'',seen:{},lore:[],wx:'rain',wxT:1440+13*60,catDay:0}}
 let disc=new Uint8Array((W/4)*(H/4));
-function save(){try{S.disc=Array.from(disc).join('');localStorage.setItem(SAVE,JSON.stringify({...S,language:gameLanguage}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.day){S=Object.assign(fresh(),s);
- if((s.language||'ru')!==gameLanguage){
-   for(const item of S.lore){item.n=savedText(item.n);item.f=savedText(item.f)}
-   if(S.wp?.name)S.wp.name=savedText(S.wp.name);
+const SAVE_VERSION=1;
+let saveRev=0,saveWarned=false;
+// Wrong types and ranges fall back to a fresh value. Unknown fields stay.
+function checkedSave(text){
+ let s;
+ try{s=JSON.parse(text)}catch{return null}
+ if(!s||typeof s!=='object'||!Number.isInteger(s.day)||s.day<1||s.day>1e6)return null;
+ const plain=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+ const number=(min,max)=>v=>Number.isFinite(v)&&v>=min&&v<=max;
+ const count=v=>Number.isInteger(v)&&v>=0&&v<=1e6;
+ const rules={
+  t:v=>number(0,1440)(v)&&v<1440,px:number(0,W*T),py:number(0,H*T),
+  san:number(0,100),damp:number(0,100),stam:number(0,100),
+  coins:count,attempts:count,caught:count,faints:count,catDay:count,tipI:count,playT:number(0,1e9),
+  wx:v=>['rain','fog','clear','snow'].includes(v),wxT:number(0,2e9),
+  arts:plain,seen:plain,f:plain,disc:v=>typeof v==='string'&&/^[01]*$/.test(v),
+  items:v=>plain(v)&&count(v.pyshka)&&count(v.key),
+  lamps:v=>Array.isArray(v)&&v.length===6,
+  lore:v=>Array.isArray(v)&&v.every(l=>plain(l)&&typeof l.n==='string'&&typeof l.f==='string'),
+  wp:v=>v===null||plain(v)&&number(0,W*T)(v.x)&&number(0,H*T)(v.y),
+  track:v=>v===null||typeof v==='string'
+ };
+ for(const key in rules)if(key in s&&!rules[key](s[key]))delete s[key];
+ if(s.arts)s.arts=Object.fromEntries(AK.filter(k=>s.arts[k]).map(k=>[k,1]));
+ return s;
+}
+const storedSave=()=>{try{return checkedSave(gameStorage.get('progress'))}catch{return null}};
+// Another tab or device may have moved on. An older tab must not undo that.
+// A new game takes over on purpose.
+function save(takeOver=false){
+ if(recordingDemo)return false;
+ try{
+  const newer=storedSave()?.rev||0;
+  if(newer>saveRev&&takeOver!==true){
+   if(!saveWarned){saveWarned=true;toast(loc('Игра продолжается в другой вкладке. Здесь прогресс не сохраняется.'))}
+   return false;
+  }
+  saveRev=Math.max(newer,saveRev)+1;saveWarned=false;
+  S.disc=Array.from(disc).join('');
+  gameStorage.set('progress',JSON.stringify({...S,language:gameLanguage,version:Math.max(SAVE_VERSION,S.version||0),rev:saveRev}));
+  return true;
+ }catch(e){return false}
+}
+// Notes keep the language they were written in. Read them in the current one.
+function retellSave(from){
+ if(from!==gameLanguage){
+  for(const item of S.lore){item.n=retell(item.n,from);item.f=retell(item.f,from)}
+  if(typeof S.wp?.name==='string')S.wp.name=retell(S.wp.name,from);
  }
  S.language=gameLanguage;
+}
+function load(){try{const s=storedSave();if(s){S=Object.assign(fresh(),s);saveRev=s.rev||0;saveWarned=false;
+ retellSave(knownLanguage(s.language)||'ru');
  const migrate=!Array.isArray(s.relics)||s.relics.length!==7||new Set(s.relics).size!==7||s.relics.some(i=>!Number.isInteger(i)||!KEEPSAKES[i]);
  if(S.wp?.place){
    const now=mapDirectory().find(row=>row.id===S.wp.place);
@@ -461,7 +516,7 @@ function load(){try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.day){
  if(migrate)S.relics=rollKeepsakes();disc=new Uint8Array((S.disc||'').split('').map(Number));if(disc.length!==(W/4)*(H/4))disc=new Uint8Array((W/4)*(H/4));if(migrate)save();return true}}catch(e){}return false}
 
 /* ---------- Персонажи ---------- */
-const NPC=[
+const NPC=live([
  {id:'akakiy',n:loc('Призрак титулярного советника'),at:[40,109],k:'ghost',when:h=>h>=22||h<5},
  {id:'germann',n:loc('Германн, инженер'),at:[82,74],k:'officer',when:h=>h>=9&&h<21},
  {id:'countess',n:loc('Старая графиня'),at:[82,74],k:'ghost2',when:h=>h>=22||h<4},
@@ -480,7 +535,7 @@ const NPC=[
  {id:'mosk',n:loc('Кассир Московского вокзала'),at:[166,93],k:'man',when:()=>1},
  {id:'finl',n:loc('Кассир Финляндского вокзала'),at:[150,47],k:'man',when:()=>1},
  {id:'gun',n:loc('Пушкарь Нарышкина бастиона'),at:[104,48],k:'man',when:()=>1},
-];
+]);
 // клетки, до которых можно дойти от старта (закрытые дворы-колодцы не в счёт)
 var REACH=new Uint8Array(W*H);{const ok=t=>t===STREET||t===PARK||t===BRIDGE||t===SQUARE||t===EMB||t===YARD||t===DRAW;const[sx,sy]=PTI('start');const q=[I(sx,sy)];REACH[q[0]]=1;
  for(let h=0;h<q.length;h++){const i=q[h],x=i%W,y=i/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(!inb(X,Y))continue;const j=I(X,Y);if(!REACH[j]&&ok(g[j])){REACH[j]=1;q.push(j)}}}}
@@ -501,7 +556,7 @@ NPC.forEach(n=>{
 });
 const npc=id=>NPC.find(n=>n.id===id);
 const sites={};
-for(const [id,meta] of Object.entries(STORY_PLACES))sites[id]={id,n:meta.sign,when:()=>true};
+for(const [id,meta] of Object.entries(STORY_PLACES))sites[id]={id,get n(){return meta.sign},when:()=>true};
 for(const [id,landmark,dy] of [['isaak','isaak',-1],['hermitage','zimn',1]]){
  const [x0,y0,x1,y1]=MAP.LMR[landmark],x=(x0+x1+1)/2,y=dy===1?y1+1:y0;
  const [tx,ty]=nearWalk(Math.floor(x),Math.floor(y+dy*.5));
@@ -514,7 +569,7 @@ for(const id of ['flat','marel','library','singer','editions','exchange','cinema
 }
 Object.assign(sites.roof,{x:sites.flat.x,y:sites.flat.y});
 const doors=[sites.marel,sites.isaak,sites.flat,sites.hermitage,sites.library,sites.singer,sites.editions,sites.exchange,sites.cinema];
-const POI=[...LM.map(l=>({id:l.id,n:l.n,f:l.f,x:(l.r[0]+l.r[2]+1)/2,y:(l.r[1]+l.r[3]+1)/2})),
+const POI=live([...LM.map(l=>({id:l.id,n:l.n,f:l.f,x:(l.r[0]+l.r[2]+1)/2,y:(l.r[1]+l.r[3]+1)/2})),
  {id:'senat',n:loc('Сенатская площадь и Медный всадник'),f:loc('Памятник Петру I работы Этьена Фальконе открыт в 1782 году. Постамент — Гром-камень. У Пушкина Всадник гонится за бедным Евгением всю ночь.'),x:PT.senat[0],y:PT.senat[1]},
  {id:'sfinx',n:loc('Сфинксы'),f:loc('Сфинксов привезли из египетских Фив и поставили на Университетской набережной в 1834 году. Им около трёх с половиной тысяч лет.'),x:PT.sphinx[0],y:PT.sphinx[1]},
  {id:'bank',n:loc('Банковский мост'),f:loc('Мостик через канал Грибоедова держат четыре грифона с золотыми крыльями. Когда-то за ним стоял Ассигнационный банк.'),x:PT.griffin[0],y:PT.griffin[1]},
@@ -525,7 +580,7 @@ const POI=[...LM.map(l=>({id:l.id,n:l.n,f:l.f,x:(l.r[0]+l.r[2]+1)/2,y:(l.r[1]+l.
  {id:'mars',n:loc('Марсово поле'),f:loc('Бывший луг для военных парадов.'),x:PT.mars[0],y:PT.mars[1]},
  {id:'anich',n:loc('Аничков мост'),f:loc('Мост через Фонтанку на Невском с четырьмя конными группами Клодта.'),x:PT.anich[0],y:PT.anich[1]},
  {id:'strel',n:loc('Стрелка Васильевского острова'),f:loc('Отсюда видно и Зимний, и крепость. В разведённые мосты сюда приходят смотреть, как поднимаются пролёты.'),x:PT.strel[0],y:PT.strel[1]},
-];
+]);
 
 /* Нос */
 const NOSE={x:0,y:0,tx:0,ty:0,dir:[1,0],flee:0,tired:0,on:false};
@@ -535,7 +590,7 @@ const RIDER={x:0,y:0,tx:0,ty:0,on:false,home:null,ff:null,ffT:0,cool:0};
 {const[x,y]=nearWalk(...PTI('rider'));RIDER.home=[x,y]}
 /* Прохожие */
 const FOLK=[];
-const PH=[loc('Не подъезд, а парадная. Запомни.'),loc('Поребрик, молодой человек. Не бордюр — поребрик.'),loc('Опять дождь. А вчера был дождь. И завтра.'),loc('Мосты разведут — и до утра не попадёшь домой. Если у тебя есть дом.'),loc('Говорят, по ночам Всадник сходит с камня.'),loc('Я тоже когда-то пытался уехать. Давно. Не помню, откуда.'),loc('Шаверма у метро — лучшая в городе. Только не спрашивай, у какого метро.'),loc('Видели нос в мундире? Важный такой, на Невском.'),loc('Дворы-колодцы — это чтобы небо было поближе.'),loc('В полдень пушка бьёт. Город сверяет часы.'),loc('Ты здесь впервые? Здесь все не местные. Вначале.'),loc('Сфинксы задают вопросы. Отвечай честно — они знают.'),loc('Ночью у Калинкина моста шинели срывают. Одевайся теплее.'),loc('Кот на первой линии всё знает. Только не все его понимают.'),loc('Если долго идти по Невскому, выйдешь снова на Невский.')];
+const PH=live([loc('Не подъезд, а парадная. Запомни.'),loc('Поребрик, молодой человек. Не бордюр — поребрик.'),loc('Опять дождь. А вчера был дождь. И завтра.'),loc('Мосты разведут — и до утра не попадёшь домой. Если у тебя есть дом.'),loc('Говорят, по ночам Всадник сходит с камня.'),loc('Я тоже когда-то пытался уехать. Давно. Не помню, откуда.'),loc('Шаверма у метро — лучшая в городе. Только не спрашивай, у какого метро.'),loc('Видели нос в мундире? Важный такой, на Невском.'),loc('Дворы-колодцы — это чтобы небо было поближе.'),loc('В полдень пушка бьёт. Город сверяет часы.'),loc('Ты здесь впервые? Здесь все не местные. Вначале.'),loc('Сфинксы задают вопросы. Отвечай честно — они знают.'),loc('Ночью у Калинкина моста шинели срывают. Одевайся теплее.'),loc('Кот на первой линии всё знает. Только не все его понимают.'),loc('Если долго идти по Невскому, выйдешь снова на Невский.')]);
 function initFolk(){FOLK.length=0;let n=0;while(FOLK.length<94&&n<5000){n++;const near=n<130, x=near?78+Math.floor(Math.random()*46):2+Math.floor(Math.random()*(W-4)),y=near?92+Math.floor(Math.random()*23):2+Math.floor(Math.random()*(H-4));const t=g[I(x,y)];if(!inRock(x,y)&&!pedestalCells.has(I(x,y))&&(t===STREET||t===EMB||t===SQUARE||t===PARK)){const PW=PTYPES.flatMap((p,i)=>Array(p.w).fill(i));const ty=PW[Math.floor(Math.random()*PW.length)];FOLK.push({x:(x+.5)*T,y:(y+.5)*T,tx:x,ty:y,dir:[1,0],sp:((ty===1?1.14:1.3)+Math.random()*.6)/K,type:ty,night:Math.random()<PTYPES[ty].night,ph:Math.floor(Math.random()*20),wait:0})}}}
 /* Монетки */
 let COINS=[];
@@ -591,16 +646,16 @@ function inventory(){
  const rows=AK.map(k=>{
    const [name,story,gift]=relic(k);
    return '<div class="artl '+(has(k)?'found':'waiting')+'">'+relicIcon(k)+'<div><b>'+name+'</b><br>'+
-     (has(k)?'<em>'+story+'</em> · '+GIFTS[gift]:'<span class="keys">'+(english?'Not yet found':'Ещё не найдено')+'</span>')+'</div></div>';
+     (has(k)?'<em>'+story+'</em> · '+GIFTS[gift]:'<span class="keys">'+loc('Ещё не найдено')+'</span>')+'</div></div>';
  }).join('');
  const powers=found.map(k=>'<p><b>'+ART[k].n+'</b> · '+ART[k].d+'</p>').join('');
- return '<details id="collection"><summary>'+(english?'Artifacts in this run':'Артефакты этой игры')+' · '+found.length+'/7</summary>'+rows+
-    (powers?'<h3>'+(english?'Gifts of the City':'Дары Города')+'</h3>'+powers:'')+'</details>';
+ return '<details id="collection"><summary>'+loc('Артефакты этой игры')+' · '+found.length+'/7</summary>'+rows+
+    (powers?'<h3>'+loc('Дары Города')+'</h3>'+powers:'')+'</details>';
 }
 $('#arts').onclick=()=>{if(!paused&&canOpenJournalOrMap()){toggleJour();$('#collection').open=true}};
 const H2=()=>S.t/60;
 const fmt=t=>{const h=Math.floor(t/60)%24,m=Math.floor(t%60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
-const WX={rain:loc('Дождь'),fog:loc('Туман'),clear:loc('Редкое солнце'),snow:loc('Мокрый снег')};
+const WX=live({rain:loc('Дождь'),fog:loc('Туман'),clear:loc('Редкое солнце'),snow:loc('Мокрый снег')});
 
 /* ---------- Диалоги ---------- */
 const has=k=>!!S.arts[k];
@@ -642,14 +697,14 @@ function shop(id,name,txt){
 }
 const TALK={
  akakiy(){if(has('coat'))return say(loc('Призрак титулярного советника'),loc('Тепло… Теперь тепло. Носите шинель бережно — не дайте её снять никому, даже значительному лицу.'));
-  if(S.items.pyshka>0)return say(loc('Призрак титулярного советника'),loc('Холодно… Ветер с залива… Что это у вас? Тёплое?'),[{t:loc('Отдать горячее из пакета'),f:()=>{S.items.pyshka--;say(loc('Призрак титулярного советника'),loc('Ах… Горячее. Я сто девяносто лет не держал в руках горячего. Вот — возьмите. Это моя шинель, новая, на кошке. Мне она больше не нужна — я согрелся.'),[{t:(english?'Take · ':'Забрать · ')+relic('coat')[0],f:()=>giveArt('coat')}])}},{t:loc('Уйти')}]);
+  if(S.items.pyshka>0)return say(loc('Призрак титулярного советника'),loc('Холодно… Ветер с залива… Что это у вас? Тёплое?'),[{t:loc('Отдать горячее из пакета'),f:()=>{S.items.pyshka--;say(loc('Призрак титулярного советника'),loc('Ах… Горячее. Я сто девяносто лет не держал в руках горячего. Вот — возьмите. Это моя шинель, новая, на кошке. Мне она больше не нужна — я согрелся.'),[{t:loc('Забрать · ')+relic('coat')[0],f:()=>giveArt('coat')}])}},{t:loc('Уйти')}]);
   S.f.akakiy=1;say(loc('Призрак титулярного советника'),loc('Холодно… У меня отняли шинель — здесь, на Калинкином мосту. С тех пор я сам отнимаю шинели у прохожих, но ни одна не греет. <em>Он смотрит на твои руки.</em> Вот если бы что-нибудь горячее… из пышечной…'),[{t:loc('Я принесу'),f:()=>toast(loc('Купи горячее с собой в пышечной или кофейне и принеси ночью на Калинкин мост.'))}])},
  germann(){if(has('card'))return say(loc('Германн'),loc('<em>Германн сидит на ступенях и бормочет:</em> «Тройка, семёрка, дама… Тройка, семёрка, дама…»'));
   S.f.germann=1;say(loc('Германн'),loc('Сыграем в штосс? Я ставлю всё, что у меня есть, — одну карту. Пиковую даму. Вы назовёте три карты подряд. Угадаете — она ваша. Ошибётесь — потеряете кое-что поважнее денег.'),[{t:loc('Играть'),f:()=>cards([])},{t:loc('Не сегодня')}])},
  countess(){S.f.countess=1;say(loc('Старая графиня'),loc('<em>Призрак в белом платье и чепце медленно поворачивает голову.</em> Я пришла к тебе против своей воли… Тройка, семёрка, туз выиграют тебе сряду. Но более одной карты в сутки не ставь. И смотри — не обдёрнись.'))},
  griffin(){if(has('feather'))return say(loc('Грифоны'),loc('<em>Золотые крылья чуть шевелятся под дождём.</em> Беги. Теперь ты не устанешь.'));
    say(loc('Грифоны Банковского моста'),loc('Мы — грифоны. Мы стережём золото. Брось копейку в канал и ответь: что мы стерегли двести лет назад? <em>У канала стоит здание, в котором когда-то выдавали бумажные деньги.</em>'),[
-   {t:loc('Ассигнационный банк'),f:()=>{if(!payCoin(1))return say(loc('Грифоны'),loc('Без копейки разговора нет. Грифоны — существа финансовые.'));say(loc('Грифоны'),loc('Верно. Бумажные деньги империи. Держи перо с нашего крыла — с ним бегают, не задыхаясь.'),[{t:(english?'Take · ':'Забрать · ')+relic('feather')[0],f:()=>giveArt('feather')}])}},
+   {t:loc('Ассигнационный банк'),f:()=>{if(!payCoin(1))return say(loc('Грифоны'),loc('Без копейки разговора нет. Грифоны — существа финансовые.'));say(loc('Грифоны'),loc('Верно. Бумажные деньги империи. Держи перо с нашего крыла — с ним бегают, не задыхаясь.'),[{t:loc('Забрать · ')+relic('feather')[0],f:()=>giveArt('feather')}])}},
     {t:loc('Казну в Петропавловской крепости'),f:()=>griffinMistake(loc('В крепости? Посмотри за нашими спинами. Ты уже здесь.'))},
     {t:loc('Вход в Летний сад'),f:()=>griffinMistake(loc('Летний сад стерегут другие. Посмотри на здание у канала.'))},{t:loc('Уйти')}])},
  sphinx(){if(has('eye'))return say(loc('Сфинкс'),loc('Ты знаешь ответы. Иди, ты видишь в темноте.'));
@@ -657,7 +712,7 @@ const TALK={
   const Qs=[[loc('Сколько лучей расходится от Адмиралтейства?'),[loc('Три'),loc('Пять'),loc('Семь')],0],[loc('Откуда привезли нас, сфинксов?'),[loc('Из египетских Фив'),loc('Из Рима'),loc('Из Константинополя')],0],[loc('Кто изваял Медного всадника?'),[loc('Этьен Фальконе'),loc('Огюст Монферран'),loc('Карло Росси')],0],[loc('Что на шпиле Адмиралтейства?'),[loc('Кораблик'),loc('Ангел'),loc('Орёл')],0],[loc('Что происходит в полдень у Петропавловской крепости?'),[loc('Стреляет пушка'),loc('Звонят колокола'),loc('Разводят мосты')],0],[loc('Сколько лет строили Исаакиевский собор?'),[loc('Сорок'),loc('Десять'),loc('Сто')],0]];
   const q=Qs.sort(()=>Math.random()-.5).slice(0,3);let i=0;
   const ask=()=>{const[t,a,r]=q[i];const opts=a.map((x,k)=>({x,ok:k===r})).sort(()=>Math.random()-.5);
-   say(loc('Сфинкс'),`${loc("<em>Вопрос ")}${i+1}${loc(" из 3.</em> ")}${t}`,opts.map(o=>({t:o.x,f:()=>{if(o.ok){i++;if(i<3)ask();else say(loc('Сфинкс'),loc('Три тысячи лет я ждал того, кто знает этот город. Возьми моё око: тьма и туман больше не спрячут от тебя улиц.'),[{t:(english?'Take · ':'Забрать · ')+relic('eye')[0],f:()=>giveArt('eye')}])}else{S.san-=15;S.f.sphinxNo=S.day*24+Math.floor(H2());say(loc('Сфинкс'),loc('Неверно. <em>Каменный взгляд давит на виски. Рассудок −15. Приходи через час.</em>'))}}})))};
+   say(loc('Сфинкс'),`${loc("<em>Вопрос ")}${i+1}${loc(" из 3.</em> ")}${t}`,opts.map(o=>({t:o.x,f:()=>{if(o.ok){i++;if(i<3)ask();else say(loc('Сфинкс'),loc('Три тысячи лет я ждал того, кто знает этот город. Возьми моё око: тьма и туман больше не спрячут от тебя улиц.'),[{t:loc('Забрать · ')+relic('eye')[0],f:()=>giveArt('eye')}])}else{S.san-=15;S.f.sphinxNo=S.day*24+Math.floor(H2());say(loc('Сфинкс'),loc('Неверно. <em>Каменный взгляд давит на виски. Рассудок −15. Приходи через час.</em>'))}}})))};
   say(loc('Сфинкс'),loc('Ты хочешь уйти из города, которого не знаешь? Ответь на три вопроса.'),[{t:loc('Спрашивай'),f:ask},{t:loc('Уйти')}])},
  chizhik(){if(has('bird'))return say(loc('Чижик-Пыжик'),loc('<em>Чижик тихо посвистывает с постамента.</em>'));
   say(loc('Чижик-Пыжик'),loc('Чижик-пыжик, где ты был? Крошечная птичка сидит на уступе над Фонтанкой. Попади монеткой на постамент — к удаче. Нажми «Бросить», когда метка в золотой полосе.'),[{t:loc('Бросить копейку'),keep:1,f:throwCoin},{t:loc('Уйти')}],el=>{el.innerHTML='<div class="bar"><b></b><i id="chzI"></i></div>';CHZ.on=true})},
@@ -665,7 +720,7 @@ const TALK={
   const lit=S.lamps.filter(Boolean).length;
   if(!S.f.lamp){S.f.lamp=1;return say(loc('Фонарщик'),loc('Шесть фонарей на Невском погасли — и проспект стал как чужой. А у меня ноги не те. Зажги их, а я сниму для тебя со шпиля кое-что. Кораблик. Он всегда знает, где дом.'),[{t:loc('Зажгу'),f:()=>toast(loc('Фонари отмечены огоньками на Невском. Подойди и нажми E.'))}])}
   if(lit<6)return say(loc('Фонарщик'),`${loc("Зажжено ")}${lit}${loc(" из 6. Невский длинный — до самой Фонтанки и дальше.")}`);
-  say(loc('Фонарщик'),loc('Светло! Как при Екатерине. Держи — кораблик с адмиралтейской иглы. Не спрашивай, как я его снял.'),[{t:(english?'Take · ':'Забрать · ')+relic('ship')[0],f:()=>giveArt('ship')}])},
+  say(loc('Фонарщик'),loc('Светло! Как при Екатерине. Держи — кораблик с адмиралтейской иглы. Не спрашивай, как я его снял.'),[{t:loc('Забрать · ')+relic('ship')[0],f:()=>giveArt('ship')}])},
  cat(){const today=S.catDay!==S.day;const tips={nose:loc('Нос в мундире гуляет днём по Невскому. Догоняй бегом, он быстро устаёт.'),coat:loc('Ночью на Калинкином мосту мёрзнет призрак. Принеси ему горячего из пышечной.'),card:loc('Германн играет днём у дома Пиковой дамы на Малой Морской. Ночью там бывает графиня — она знает карты.'),feather:loc('Грифоны на Банковском мосту любят копейки и правильные ответы.'),eye:loc('Сфинксы на Университетской набережной задают вопросы о городе.'),bird:loc('Чижик у Михайловского замка, над Фонтанкой. Бери копейки.'),ship:loc('Фонарщик выходит вечером к Адмиралтейству.')};
   const left=AK.filter(k=>!S.arts[k]);let t=left.length?loc('Мрр. ')+left.slice(0,2).map(k=>tips[k]).join(' '):loc('Мрр. Все семь у тебя. В полдень — к пушке в крепости. Или ночью — к Всаднику, если не боишься.');
   if(today){S.catDay=S.day;S.coins++;t+=loc(' <em>Кот подталкивает к тебе лапой копейку.</em>')}say(loc('Кот Василеостровский'),t)},
@@ -685,13 +740,13 @@ const TALK={
 };
 function cards(seq){const opts=[loc('Тройка'),loc('Семёрка'),loc('Туз'),loc('Дама')];
  say(loc('Штосс'),`${loc("<em>Карта ")}${seq.length+1}${loc(" из 3.</em> ")}${seq.length?loc('Уже легли: ')+seq.join(', ')+'.':''}${loc(" Назови карту.")}`,opts.map(o=>({t:o,f:()=>{const s=[...seq,o];if(s.length<3)return cards(s);
-  if(s.join()===loc('Тройка,Семёрка,Туз')){say(loc('Германн'),loc('<em>Германн бледнеет.</em> Туз… Туз выиграл! Не может быть… <em>Он бросает на стол пиковую даму. Тебе кажется, что она прищурилась и усмехнулась.</em>'),[{t:(english?'Take · ':'Забрать · ')+relic('card')[0],f:()=>giveArt('card')}])}
+  if(s.join()===loc('Тройка,Семёрка,Туз')){say(loc('Германн'),loc('<em>Германн бледнеет.</em> Туз… Туз выиграл! Не может быть… <em>Он бросает на стол пиковую даму. Тебе кажется, что она прищурилась и усмехнулась.</em>'),[{t:loc('Забрать · ')+relic('card')[0],f:()=>giveArt('card')}])}
   else if(s[2]===loc('Дама')){S.san-=25;say(loc('Германн'),loc('Дама ваша убита. <em>Карта смотрит на тебя глазами старухи. Рассудок −25.</em>'))}
   else{S.san-=15;say(loc('Германн'),loc('Проигрыш. <em>Рассудок −15.</em> Кто-то в этом городе знает верные карты. Говорят, их шепчут по ночам.'))}}})))}
 const CHZ={on:false,p:0,v:1.6};
 function throwCoin(){if(!payCoin(1)){$('#dtext').innerHTML=loc('Копеек больше нет. Ищи блеск на мостовой.');return}
  const ok=Math.abs(CHZ.p-.5)<.06;tone(1200,.15,'triangle',.06);
- if(ok){closeDlg();say(loc('Чижик-Пыжик'),loc('Звяк! Монетка легла на постамент. Чижик спрыгивает к тебе на ладонь — медный, тёплый — и насвистывает: «Водку пил на Фонтанке…»'),[{t:(english?'Take · ':'Забрать · ')+relic('bird')[0],f:()=>giveArt('bird')}])}
+ if(ok){closeDlg();say(loc('Чижик-Пыжик'),loc('Звяк! Монетка легла на постамент. Чижик спрыгивает к тебе на ладонь — медный, тёплый — и насвистывает: «Чижик-пыжик, где ты был?»'),[{t:loc('Забрать · ')+relic('bird')[0],f:()=>giveArt('bird')}])}
  else $('#dtext').innerHTML=`${loc("Плюх — мимо, в Фонтанку. Копеек: ")}${S.coins}${loc(". Попробуй ещё.")}`}
 
 function final(){paused=true;say(loc('Голос Города'),loc('<em>Пушка бьёт. Над крепостью поднимается тишина, в которой слышно, как Нева трётся о гранит.</em> Мои сны снова со мной. Чего ты хочешь?'),[
@@ -707,7 +762,7 @@ function ending(k){paused=true;save();const E={
  film.bridges=BRM.map(o=>o.ang);
  $('#app').classList.add('cinematic');$('#film').hidden=false;
  $('#caption').textContent='';$('#curtain').style.opacity='1';
- $('#skipFilm').textContent=english?'Skip · Esc':'Пропустить · Esc';
+ $('#skipFilm').textContent=loc('Пропустить · Esc');
  $('#skipFilm').focus();tone(86,.92,'sine',.16,26);
 }
 let film=null;
@@ -773,6 +828,8 @@ const stick={x:0,y:0,id:null},tRun={on:false};
 {const st=$('#stick'),kn=$('#knob');const mv=e=>{const r=st.getBoundingClientRect();let x=e.clientX-r.left-60,y=e.clientY-r.top-60;const m=Math.hypot(x,y);if(m>50){x*=50/m;y*=50/m}stick.x=x/50;stick.y=y/50;kn.style.transform=`translate(${x}px,${y}px)`};
  st.addEventListener('pointerdown',e=>{audio();stick.id=e.pointerId;st.setPointerCapture(e.pointerId);mv(e)});st.addEventListener('pointermove',e=>{if(e.pointerId===stick.id)mv(e)});
  const up=()=>{stick.id=null;stick.x=stick.y=0;kn.style.transform=''};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ // The same touch must not also press a button that appears under the finger.
+ $('#tbtn').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
  $('#tAct').addEventListener('pointerdown',e=>{audio();e.preventDefault();if(dlgOpen){if(CHZ.on||dlgC.length===1)pick(0)}else actQ=true});
  $('#tJump').addEventListener('pointerdown',e=>{e.preventDefault();audio();jumpQ=true});$('#tView').addEventListener('pointerdown',e=>{e.preventDefault();toggleView()});
  $('#tAuto').addEventListener('pointerdown',e=>{e.preventDefault();audio();toggleAuto()});
@@ -804,12 +861,12 @@ function mapDirectory(){
  };
  for(const n of [...doors,...NPC.filter(n=>n.k==='shop')]){
    const s=SHOPS[n.id]||STORY_PLACES[n.id];
-   const info=s.address||({isaak:english?'4 St Isaac’s Square':'Исаакиевская площадь, 4',pysh:english?'25 Bolshaya Konyushennaya':'Большая Конюшенная, 25'}[n.id])||(s.sign===n.n?'':n.n);
+   const info=s.address||({isaak:loc('Исаакиевская площадь, 4'),pysh:loc('Большая Конюшенная, 25')}[n.id])||(s.sign===n.n?'':n.n);
    add(n.id,s.sign,'door',[n.x,n.y],sitePin(n.id,GEO),info);
  }
  for(const m of METRO){
-   const line=STATION_STYLE[m.n][0];
-   add(m.id,m.n,'metro',[m.x,m.y],m.target,(english?'Metro · Line ':'Метро · Линия ')+line,PETRO_LINES[line]);
+   const line=STATION_STYLE[m.name][0];
+   add(m.id,m.n,'metro',[m.x,m.y],m.target,loc('Метро · Линия ')+line,PETRO_LINES[line]);
  }
  for(const p of POI){
    if(['isaak','zimn','bank','kalin'].includes(p.id))continue;
@@ -817,14 +874,14 @@ function mapDirectory(){
    const pos=n?[n.x,n.y]:approach(p.x,p.y);
    add('poi_'+p.id,p.n,'sight',pos,[p.x,p.y],'','#59365c');
  }
- for(const [id,name] of [['acol',english?'Alexander Column':'Александровская колонна'],['rost1',english?'North Rostral Column':'Северная Ростральная колонна'],['rost2',english?'South Rostral Column':'Южная Ростральная колонна']]){
+ for(const [id,name] of [['acol',loc('Александровская колонна')],['rost1',loc('Северная Ростральная колонна')],['rost2',loc('Южная Ростральная колонна')]]){
    add(id,name,'sight',approach(...PT[id]),MAP.PTS[id],'','#59365c');
  }
  BR.forEach((b,i)=>{
    if(b.cy<2||b.cy>H-2)return;
    const [a,c]=[b.a,b.b].sort((a,c)=>Math.hypot(a[0]-W/2,a[1]-H/2)-Math.hypot(c[0]-W/2,c[1]-H/2));
    const pos=approach(...a)||approach(...c);
-   add('bridge_'+i,b.n,'bridge',pos,[b.cx,b.cy],b.d?(english?'Drawbridge':'Разводной мост'):'','#285665');
+   add('bridge_'+i,b.n,'bridge',pos,[b.cx,b.cy],b.d?loc('Разводной мост'):'','#285665');
  });
  for(const route of surface.routes)for(const stop of route.stops){
    const p=route.point(stop.d);
@@ -834,14 +891,12 @@ function mapDirectory(){
 }
 function waypoint(row){return {place:row.id,name:row.name,x:row.x,y:row.y}}
 const searchBox=$('#placeSearch');
-searchBox.placeholder=english?'Place, address or metro':'Место, адрес или метро';
-searchBox.setAttribute('aria-label',searchBox.placeholder);
 searchBox.oninput=showPlaces;
 const simplifyPlace=t=>t.toLowerCase().replaceAll('ё','е').replace(/пр[. -]*т(?=\s|$)/g,'проспект').replace(/[^a-zа-я0-9]+/g,' ').trim();
 function showPlaces(){
  const places=$('#places');places.replaceChildren();
  const terms=simplifyPlace(searchBox.value||'').split(' ');
- const groups={door:english?'Doors & shops':'Здания и магазины',sight:english?'Sights':'Достопримечательности',bridge:english?'Bridges':'Мосты',metro:english?'Metro':'Метро',stop:english?'Game routes':'Игровые маршруты'};
+ const groups={door:loc('Здания и магазины'),sight:loc('Достопримечательности'),bridge:loc('Мосты'),metro:loc('Метро'),stop:loc('Игровые маршруты')};
  let count=0;
  for(const [group,title] of Object.entries(groups)){
    const list=mapDirectory().filter(r=>r.group===group&&terms.every(t=>simplifyPlace([r.name,r.info,title].join(' ')).includes(t)));
@@ -859,7 +914,7 @@ function showPlaces(){
      places.appendChild(button);count++;
    }
  }
- if(!count)places.textContent=english?'No places found':'Ничего не найдено';
+ if(!count)places.textContent=loc('Ничего не найдено');
  if(terms[0]&&count===1){
    const row=mapDirectory().find(r=>terms.every(t=>simplifyPlace([r.name,r.info,groups[r.group]].join(' ')).includes(t)));
    if(row)atlas.focus(...row.pin,5);
@@ -885,7 +940,7 @@ function paintAtlas(ctx,to,mark,k,real){
    if(Math.hypot(u-a,v-b)>8){
      ctx.save();ctx.strokeStyle='#943a2c';ctx.lineWidth=1.8;ctx.setLineDash([3,3]);
      ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(a,b);ctx.stroke();ctx.restore();
-     mark(active.x/T,active.y/T,'#943a2c',k>13?(english?'Approach':'Подход'):'',3);
+     mark(active.x/T,active.y/T,'#943a2c',k>13?loc('Подход'):'',3);
    }
    mark(...active.pin,'#943a2c',active.name,5,active);
  }else if(S.wp)mark(S.wp.x/T,S.wp.y/T,'#a32e32',S.wp.name||loc('Отметка'),5);
@@ -917,8 +972,6 @@ const atlas=cityAtlas($('#mapc'),$('#chart'),W,H,paintAtlas,(x,y,name,row)=>{
  else{S.wp={x:(a+.5)*T,y:(b+.5)*T,name};toast(loc('Отметка поставлена. Стрелка ведёт к ней.'))}
  goalNow=curGoal();drawMap();
 });
-$('#closer').title=english?'Zoom in':'Приблизить';
-$('#farther').title=english?'Zoom out':'Отдалить';
 $('#closer').onclick=()=>atlas.magnify(1.6);
 $('#farther').onclick=()=>atlas.magnify(.625);
 $('#nearby').onclick=()=>atlas.focus(S.px/T,S.py/T,4);
@@ -955,9 +1008,14 @@ $('#mapov').onclick=e=>{if(e.target.id==='mapov')toggleMap()};
 
 let camSnap=true,camD=11,camSnapD=true,camDir=null,camPe=.62;
 /* ---------- Удобство: настройки, цели, мини-карта, метро ---------- */
-const SETK='petlya3d-settings';
-const SET=Object.assign({q:'auto',ts:1,autocam:true,sound:true,tips:true,route:true,view:'tp',run:false,sens:1,inv:false,help:false,ui:true},(()=>{try{return JSON.parse(localStorage.getItem(SETK))||{}}catch(e){return{}}})());
-function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(SET))}catch(e){}applySet();if(typeof updUI==='function')updUI();if(typeof updHelp==='function')updHelp()}
+const SET={q:'auto',ts:1,autocam:true,sound:true,tips:true,route:true,view:'tp',run:false,sens:1,inv:false,help:false,ui:true};
+try{
+ const stored=JSON.parse(gameStorage.get('settings'))||{};
+ const allowed={q:['auto','high','mid','low'],ts:[.5,1],view:['tp','fp']};
+ for(const key in SET)if(typeof stored[key]===typeof SET[key]&&(!allowed[key]||allowed[key].includes(stored[key])))SET[key]=stored[key];
+ if(!(SET.sens>=.1&&SET.sens<=5))SET.sens=1;
+}catch(e){}
+function saveSet(){try{gameStorage.set('settings',JSON.stringify(SET))}catch(e){}applySet();if(typeof updUI==='function')updUI();if(typeof updHelp==='function')updHelp()}
 let autoQuality=matchMedia('(pointer: coarse)').matches?'mid':'high';
 let appliedQuality=null;
 function applySet(){
@@ -992,7 +1050,7 @@ let DPRMAX=2;
 const METRO=MAP.METRO.map(([name,x,y])=>{
  const target=stationSites[name]?GEO(...stationSites[name]):[x,y];
  const [a,b]=nearWalk(...target.map(Math.floor));
- return {n:loc(name),id:'m_'+name,target,x:(a+.5)*T,y:(b+.5)*T};
+ return {name,get n(){return loc(name)},id:'m_'+name,target,x:(a+.5)*T,y:(b+.5)*T};
 });
 const metroOpen=()=>{const h=H2();return h>=5.5||h<.5};
 let subway=null;
@@ -1090,9 +1148,9 @@ function chooseStation(){
  if(!subway||subway.trip||dlgOpen||paused)return;
  if(subway.age<4)subway.age=4;
  const st=subway.station;
- const dest=METRO.filter(m=>m!==st&&S.seen[m.id]).sort((a,b)=>STATION_STYLE[a.n][0]-STATION_STYLE[b.n][0]||a.n.localeCompare(b.n,'ru'));
+ const dest=METRO.filter(m=>m!==st&&S.seen[m.id]).sort((a,b)=>STATION_STYLE[a.name][0]-STATION_STYLE[b.name][0]||a.n.localeCompare(b.n,gameLanguage));
  const message=dest.length?loc('Жетон стоит одну копейку. В кармане ')+S.coins+loc('. Выбери станцию.'):loc('Пока знакома только эта станция. Другие откроются, когда ты пройдёшь мимо их входов в городе.');
- say(st.n,message,[...dest.map(m=>({t:loc('Линия ')+STATION_STYLE[m.n][0]+' · '+m.n,f:()=>{
+ say(st.n,message,[...dest.map(m=>({t:loc('Линия ')+STATION_STYLE[m.name][0]+' · '+m.n,f:()=>{
    if(!payCoin(1))return say(loc('Турникет'),loc('Для поездки нужна копейка.'));
    subway.trip={to:m,time:0};
    $('#railAction').disabled=$('#railExit').disabled=true;
@@ -1226,7 +1284,7 @@ function updTracker(){const g=goalNow;const el=$('#trk');if(!g){el.style.display
  const dx=g.p[0]-S.px,dz=g.p[1]-S.py,fx=Math.sin(CAM.yaw),fz=Math.cos(CAM.yaw);const a=Math.atan2(dx*-Math.cos(CAM.yaw)+dz*Math.sin(CAM.yaw),dx*fx+dz*fz);$('#trkA').style.transform=`rotate(${a}rad)`;
  if(S.wp&&!AUTO.on&&Math.hypot(dx,dz)<2.6/K){S.wp=null;toast(loc('Ты на месте.'))}}
 /* подсказки и предупреждения */
-const TIPS=[[3,loc('Не знаешь, куда идти? Нажми G (или кнопку «Идти к цели») — герой сам пойдёт по золотой дорожке. Любая клавиша движения — стоп.')],[18,loc('Золотой ромб над городом и стрелка слева — твоя текущая цель. В журнале (J) можно выбрать другую.')],[40,loc('Блестит на мостовой — это копейки. На них покупают пышки, жетоны метро и удачу у Чижика.')],[70,loc('Красная буква «М» — метро. Найди две станции, и между ними можно ездить за жетон.')],[100,loc('Устал или промок? В кафе можно посидеть и переждать время до нужного часа.')]];
+const TIPS=live([[3,loc('Не знаешь, куда идти? Нажми G (или кнопку «Идти к цели») — герой сам пойдёт по золотой дорожке. Любая клавиша движения — стоп.')],[18,loc('Золотой ромб над городом и стрелка слева — твоя текущая цель. В журнале (J) можно выбрать другую.')],[40,loc('Блестит на мостовой — это копейки. На них покупают пышки, жетоны метро и удачу у Чижика.')],[70,loc('Красная буква «М» — метро. Найди две станции, и между ними можно ездить за жетон.')],[100,loc('Устал или промок? В кафе можно посидеть и переждать время до нужного часа.')]]);
 const warn={};
 function nagging(dt){if(!S.f.opening){S.playT=(S.playT||0)+dt;if(SET.tips){S.tipI=S.tipI||0;if(S.tipI<TIPS.length&&S.playT>TIPS[S.tipI][0]){toast(TIPS[S.tipI][1]);S.tipI++}}}
  const chk=(k,cond,txt)=>{if(cond&&!warn[k]){warn[k]=1;toast(txt)}else if(!cond)warn[k]=0};
@@ -1353,15 +1411,17 @@ function togglePause(force){if(film)return;const o=$('#pauseov');if(!o.hidden&&f
  if(!$('#title').hidden||!$('#endov').hidden)return;$('#mapov').hidden=true;$('#jourov').hidden=true;o.hidden=false;paused=true;drawPause()}
 function drawPause(){const opt=(k,v,t)=>`<button type="button" class="btn ${SET[k]===v?'gold':''}" data-k="${k}" data-v="${v}">${t}</button>`;
  $('#pausec').innerHTML=`${loc("<h2 style=\"font-size:34px\">Пауза</h2>\n <div class=\"heroSummary\"><b>")}${heroById(S.hero).name}${loc("</b>\n <button type=\"button\" class=\"btn\" id=\"pHero\">Сменить героя</button></div>\n <h3>Графика</h3><div class=\"row\">")}${opt('q','auto',loc('Авто'))}${opt('q','high',loc('Высокая'))}${opt('q','mid',loc('Средняя'))}${opt('q','low',loc('Низкая, без теней'))}${loc("</div>\n <h3>Время в городе</h3><div class=\"row\">")}${opt('ts',1,loc('Обычное: сутки за 12 минут'))}${opt('ts',.5,loc('Медленное: сутки за 24 минуты'))}${loc("</div>\n <h3>Вид</h3><div class=\"row\">")}${opt('view','tp',loc('От третьего лица'))}${opt('view','fp',loc('От первого лица'))}${loc("</div>\n <h3>Виджеты на экране</h3><div class=\"row\">")}${opt('ui',true,loc('Показывать'))}${opt('ui',false,loc('Скрыть (U)'))}${loc("</div>\n\n <h3>Чувствительность мыши</h3><div class=\"row\">")}${opt('sens',.6,loc('Низкая'))}${opt('sens',1,loc('Средняя'))}${opt('sens',1.6,loc('Высокая'))}${loc("</div>\n <h3>Мышь по вертикали</h3><div class=\"row\">")}${opt('inv',false,loc('Обычно'))}${opt('inv',true,loc('Инверсия'))}${loc("</div>\n <h3>Ходьба</h3><div class=\"row\">")}${opt('run',false,loc('Шагом, Shift — бег'))}${opt('run',true,loc('Всегда бегом, Shift — шаг'))}${loc("</div>\n <h3>Дорожка к цели на мостовой</h3><div class=\"row\">")}${opt('route',true,loc('Показывать'))}${opt('route',false,loc('Скрыть'))}${loc("</div>\n <h3>Звук и подсказки</h3><div class=\"row\">")}${opt('sound',true,loc('Звук вкл'))}${opt('sound',false,loc('Звук выкл'))}${opt('tips',true,loc('Подсказки вкл'))}${opt('tips',false,loc('Подсказки выкл'))}${loc("</div>\n <h3>Управление</h3><p class=\"keys\">WASD или ↑ ↓ — идти · ← → — поворот камеры · Shift — бег · пробел — прыжок · V — вид от 1-го/3-го лица · мышь (зажать и тянуть) или Q / R — камера · колесо — приблизить · G — идти к цели · E или F — говорить · H — подсказка по клавишам · 1–4 — выбрать ответ · M — карта (нажми на неё, чтобы поставить отметку) · J — журнал и выбор цели · Esc — пауза.</p>\n <div class=\"row\"><button class=\"btn gold\" type=\"button\" id=\"pCont\">Продолжить</button><button class=\"btn\" type=\"button\" id=\"pSave\">Сохранить</button><button class=\"btn\" type=\"button\" id=\"pNew\">Начать заново</button></div>")}`;
+ $('#pausec .heroSummary').insertAdjacentHTML('afterend','<h3 data-iu-i18n>'+loc('Язык')+'</h3><div class="row languages">'+languageButtons()+'</div>');
+ $('#pausec').querySelectorAll('h2,h3,#pHero,#pCont,#pSave,#pNew').forEach(el=>el.setAttribute('data-iu-i18n',''));
  $('#pausec').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;v=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;SET[k]=v;saveSet();drawPause()});
- $('#pCont').onclick=()=>togglePause();$('#pSave').onclick=()=>{save();toast(loc('Сохранено.'));togglePause()};
+ $('#pCont').onclick=()=>togglePause();$('#pSave').onclick=()=>{saveWarned=false;if(save())toast(loc('Сохранено.'));togglePause()};
  $('#pHero').onclick=()=>chooseHero('switch');
  $('#pNew').onclick=()=>chooseHero('new');
 }
 
 /* ---------- Логика ---------- */
 function teleportHome(msg,toT){camSnap=true;const[x,y]=RIDER.home;const[a,b]=nearWalk(x+2,y+3);S.px=(a+.5)*T;S.py=(b+.5)*T;if(toT!=null){if(toT<=S.t)S.day++;S.t=toT;lastH=Math.floor(S.t/60)}if(msg)toast(msg);fade=1}
-const EXITS=[loc('Туман сгущается. Ты идёшь долго, очень долго — и выходишь из него на Сенатскую площадь.'),loc('Дорога за городом сворачивается в кольцо. Перед тобой снова Медный всадник.'),loc('Вдали мелькает шоссе. Потом — гранит, Нева и бронзовый конь.'),loc('Город не отпускает. Конь на Гром-камне, кажется, усмехается.'),loc('Ты оборачиваешься — и это снова Петербург.')];
+const EXITS=live([loc('Туман сгущается. Ты идёшь долго, очень долго — и выходишь из него на Сенатскую площадь.'),loc('Дорога за городом сворачивается в кольцо. Перед тобой снова Медный всадник.'),loc('Вдали мелькает шоссе. Потом — гранит, Нева и бронзовый конь.'),loc('Город не отпускает. Конь на Гром-камне, кажется, усмехается.'),loc('Ты оборачиваешься — и это снова Петербург.')]);
 let lastH=0,fade=0,shake=0,ffTick=0,saveT=0,hoofT=0;
 function hourEvents(h){
  if(h===1){toast(loc('Час ночи. Мосты разводят!'));BR.forEach(b=>b.forced=false);unstuck()}
@@ -1508,7 +1568,7 @@ function update(dt){
  const noseDay=h>=9&&h<19&&!has('nose');if(noseDay&&!NOSE.on){NOSE.on=true;placeNose()}if(!noseDay)NOSE.on=false;
  if(NOSE.on){const d=Math.hypot(NOSE.x-S.px,NOSE.y-S.py)/T;NOSE.tired=Math.max(0,NOSE.tired-dt);if(d<4.5&&NOSE.tired<=0){NOSE.flee+=dt;if(NOSE.flee>6){NOSE.tired=3;NOSE.flee=0;toast(loc('Нос запыхался!'))}}else if(d>8)NOSE.flee=0;
   const fleeing=d<4.5&&NOSE.tired<=0;moveEnt(NOSE,(fleeing?4.8:NOSE.tired>0?1.1:1.6)/K,dt,e=>{if(!fleeing)return wander(e);let best=null,bd=-1;for(const[dx,dy]of DIRS){const X=e.tx+dx,Y=e.ty+dy;if(!walkXY(X,Y)||g[I(X,Y)]===EDGE)continue;const dd=Math.hypot((X+.5)*T-S.px,(Y+.5)*T-S.py)+Math.random()*6;if(dd>bd){bd=dd;best=[X,Y]}}return best});
-  if(d<.9){NOSE.on=false;S.f.noseGot=1;say(loc('Нос в мундире статского советника'),loc('<em>Нос поправляет треуголку с плюмажем и смотрит на тебя свысока, хотя ростом тебе по колено.</em> Помилуйте, вы ошибаетесь! Я сам по себе! Впрочем… извольте. Я разыщу для вас любую тайну этого города — лишь бы не возвращаться к майору Ковалёву.'),[{t:(english?'Take · ':'Забрать · ')+relic('nose')[0],f:()=>giveArt('nose')}])}}
+  if(d<.9){NOSE.on=false;S.f.noseGot=1;say(loc('Нос в мундире статского советника'),loc('<em>Нос поправляет треуголку с плюмажем и смотрит на тебя свысока, хотя ростом тебе по колено.</em> Помилуйте, вы ошибаетесь! Я сам по себе! Впрочем… извольте. Я разыщу для вас любую тайну этого города — лишь бы не возвращаться к майору Ковалёву.'),[{t:loc('Забрать · ')+relic('nose')[0],f:()=>giveArt('nose')}])}}
  // Всадник
  const riderTime=h<5;if(riderTime&&!RIDER.on){RIDER.on=true;RIDER.tx=RIDER.home[0];RIDER.ty=RIDER.home[1];RIDER.x=(RIDER.tx+.5)*T;RIDER.y=(RIDER.ty+.5)*T;RIDER.ff=null}
  if(!riderTime&&RIDER.on){RIDER.on=false;toast(loc('Рассвет. Медный всадник вернулся на Гром-камень.'))}
@@ -1532,7 +1592,7 @@ function update(dt){
    TALK[n.id]();
   }});
  });
- for(const stop of surface.stops)cand.push({x:stop.x,y:stop.y,r:4.8/K,label:stop.n,f:()=>serviceMenu(stop)});
+ for(const stop of surface.stops)cand.push({x:stop.x,y:stop.y,r:4.8/K,label:stop.label(),f:()=>serviceMenu(stop)});
  for(const n of doors)cand.push({x:n.x,y:n.y,r:4.8/K,label:loc('Войти · ')+n.n,f:()=>enterShop(n)});
  if(S.f.lamp&&!has('ship'))NLAMP.forEach((l,i)=>{if(!S.lamps[i])cand.push({x:l.x,y:l.y,label:loc('зажечь фонарь'),f:()=>{S.lamps[i]=1;tone(880,.3,'triangle',.06);toast(`${loc("Фонарь зажжён: ")}${S.lamps.filter(Boolean).length}/6`)}})});
  if(raised()&&S.items.key>0)BR.forEach(b=>{if(b.d&&!b.forced)cand.push({x:b.cx*T,y:b.cy*T,r:Math.max(b.tiles.length/2,4)*T/1.4,label:loc('свести ')+b.n+loc(' ключом'),f:()=>{S.items.key--;b.forced=true;toast(b.n+loc(' сведён до утра.'))}})});
@@ -1658,7 +1718,7 @@ function rideFrame(dt){
    $('#stopName').textContent=j.route.name+' → '+j.to.name;
    $('#railHint').textContent=loc('Следующая · ')+j.route.visit(j.start+i).name+'   ·   '+i+' / '+j.legs+loc('   ·   Q / R — осмотреться');
  }
- render(performance.now());
+ render(gameClock());
 }
 function rideView(p){
  const {pos,yaw}=p.car.pose,forward=yaw+(p.dir===1?0:Math.PI);
@@ -1691,7 +1751,13 @@ const BX=(w,h,d)=>new THREE.BoxGeometry(w,h,d),CY=(a,b,h,s)=>new THREE.CylinderG
 /* Фасады: четыре типа домов, у каждого цвет, рельеф и свет в окнах */
 const FW=256,FH=640;
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}}
+// Lettering on the shop windows is part of the facade picture.
 function makeFacade(variant){
+ const maps=facadeCanvases(variant).map(cv=>{const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t});
+ if(variant%3===1||variant>=4)paintSign(maps[0],()=>maps[0].image.getContext('2d').drawImage(facadeCanvases(variant)[0],0,0));
+ return{map:maps[0],bump:maps[1],glow:maps[2]}
+}
+function facadeCanvases(variant){
  const v=variant>=4?1:variant;
  const C=document.createElement('canvas'),B=document.createElement('canvas'),G=document.createElement('canvas');[C,B,G].forEach(c=>{c.width=FW;c.height=FH});
  const c=C.getContext('2d'),b=B.getContext('2d'),gl=G.getContext('2d');const R=rng(1234+variant*977);
@@ -1784,8 +1850,7 @@ function makeFacade(variant){
  const age=v===3?1.6:v===0?.8:1;
  for(let k=0;k<14*age;k++){const x=R()*FW,y=40+R()*380,w=6+R()*16,h=60+R()*200;const gr=c.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,`rgba(60,55,45,${.12*age})`);gr.addColorStop(1,'rgba(60,55,45,0)');c.fillStyle=gr;c.fillRect(x,y,w,h)}
  {const gr=c.createLinearGradient(0,FH-110,0,FH);gr.addColorStop(0,'rgba(40,40,35,0)');gr.addColorStop(1,`rgba(40,40,35,${.32*age})`);c.fillStyle=gr;c.fillRect(0,FH-110,FW,110)}
- const T3=cv=>{const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
- return{map:T3(C),bump:T3(B),glow:T3(G)}}
+ return[C,B,G]}
 function roofTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,128,128);const R=rng(77);
  for(let i=0;i<128;i+=16){x.fillStyle='rgba(0,0,0,.2)';x.fillRect(i,0,2.5,128);x.fillStyle='rgba(255,255,255,.3)';x.fillRect(i+3,0,1.5,128)}
  for(let i=0;i<128;i+=64){x.fillStyle='rgba(0,0,0,.06)';x.fillRect(0,i,128,1)}
@@ -1798,7 +1863,7 @@ function waterNormal(){const n=256,c=document.createElement('canvas');c.width=c.
 function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,240,200,.6)');g.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 function textTex(txt,bg,fg,w,h){const c=document.createElement('canvas');c.width=w||256;c.height=h||64;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);signLine(x,txt,c.height*.5,c.height*.55,c.width*.92,'Golos',600,fg,c.width/2);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
 
-function resize(){DPR=Math.min(typeof DPRMAX!=='undefined'?DPRMAX:2,devicePixelRatio||1);VW=cv.clientWidth;VH=cv.clientHeight;ovc.width=VW*DPR;ovc.height=VH*DPR;if(R3){R3.setPixelRatio(DPR);R3.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}}
+function resize(){DPR=Math.min(typeof DPRMAX!=='undefined'?DPRMAX:2,devicePixelRatio||1);VW=cv.clientWidth;VH=cv.clientHeight;if(demoDirector){DPR=1;VW=demoDirector.WIDTH;VH=demoDirector.HEIGHT}ovc.width=VW*DPR;ovc.height=VH*DPR;if(R3){R3.setPixelRatio(DPR);R3.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}}
 addEventListener('resize',resize);
 
 
@@ -1983,7 +2048,7 @@ function buildWorld(groundCanvas,survey){
      if(!clearLine(x/K,z/K,cx/K,cz/K))continue;
      const poleX=x+(x>cx?.85:-.85),poleZ=z+(z>cz?.85:-.85);
      if(g[I(Math.floor(x/U),Math.floor(z/U))]===DRAW||surface.nearLane(poleX,poleZ,3.6)||!bodyFits(poleX/K,poleZ/K))continue;
-     Object.assign(stop,{x:x/K,y:z/K,sx:x/U-.5,sz:z/U-.5,n:stop.route.name+' · '+stop.name});
+     Object.assign(stop,{x:x/K,y:z/K,sx:x/U-.5,sz:z/U-.5,label:()=>stop.route.name+' · '+stop.name});
      found=true;break search;
    }
    if(!found)throw Error(stop.name);
@@ -2121,7 +2186,7 @@ function makeHuman(id,look){
  return actor;
 }
 function animHuman(m,dt,moving,rate=7){
- const u=m.userData, k=1-Math.exp(-dt*14), time=performance.now()*.001;
+ const u=m.userData, k=1-Math.exp(-dt*14), time=gameClock()*.001;
  u.stride=(u.stride||0)+((moving?1:0)-(u.stride||0))*k;
  if(moving)u.ph+=dt*clamp(rate,4,14)*u.gait;
  const stride=u.stride, s=Math.sin(u.ph)*stride,c=Math.cos(u.ph)*stride;
@@ -2163,15 +2228,15 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const SKIN=['#f2d3b8','#e8c4a2','#dcb08c','#c99670','#a8724f','#f6dcc8','#8a5a3c'];
 const HAIRC=['#2a1f18','#4a3424','#6b4a2e','#a07a50','#d6bd8a','#1a1a1a','#8a3a1e','#b05a2a'];
 const GRAY=['#9a9a9a','#c8c8c8','#e2e2e2','#7a7a7a'];
-const PTYPES=[
+const PTYPES=live([
  {n:loc('Интеллигент'),w:3,night:.2,o:()=>({h:rnd(1.05,1.12),girth:rnd(.85,.95),style:'coat',top:rpick(['#2b2f3a','#3a3530','#2f3a33','#45403a','#4a4a52']),pants:'#2a2a30',scarf:rpick(['#8a2a2a','#2a4a6a','#a07a2a','#5a2a4a']),scarfLong:1,glasses:1,hat:rpick(['flatcap','fedora',null]),hatC:rpick(['#2a2a2a','#4a3a2a','#3a3a40']),hair:rpick(['short','bald','side']),hairC:rpick(GRAY),beard:rpick(['full','must',null]),item:'briefcase',gloves:'#2a1a12'}),
   ph:[loc('Не подъезд, а парадная. Запомните, пожалуйста.'),loc('Вы не подскажете, где жил Достоевский? Впрочем, он жил везде.'),loc('Я сорок лет хожу по этой набережной и всё ещё нахожу новые трещины в граните.'),loc('В Эрмитаже есть зал, куда никто не заходит. Я там отдыхаю.'),loc('Петербург — город, где все читали Гоголя, но никто не признаётся, что боится Носа.')]},
  {n:loc('Бабушка'),w:3,night:0,o:()=>({h:rnd(.84,.9),girth:rnd(1.2,1.32),style:'dress',stoop:1,gait:.75,top:rpick(['#5a4a5a','#4a4a5a','#6a5040','#3a4a4a','#5a3a2a']),hat:'platok',hatC:rpick(['#b03030','#3a5a9a','#c8902a','#7a3a7a','#2a7a5a']),blush:1,hair:'bun',hairC:rpick(GRAY),item:'avoska',skin:rpick(['#efcdb2','#e8c4a2']),boots:'#3a2a22',umbOK:false,glasses:Math.random()<.4}),
   ph:[loc('Поребрик, милое дитя! Не бордюр — поребрик.'),loc('Батон, а не булка хлеба. Булка — это сладкое.'),loc('Шапку надень, с залива дует.'),loc('Я в этот гастроном с пятьдесят седьмого хожу. Раньше кефир был с зелёной крышечкой.'),loc('Мосты разведут — и сиди на своём острове, как барыня. Хорошо!')]},
  {n:loc('Студентка'),w:3,night:.6,o:()=>({h:rnd(.94,1),girth:rnd(.85,.92),style:'parka',top:rpick(['#e0663a','#3a8ad0','#d04a7a','#e8c040','#5ab08a','#f2f2f2']),pants:rpick(['#3a5a9a','#2a3a6a','#1a1a1a']),sneak:1,shoes:'#f0f0f0',hair:rpick(['long','pony','bob']),hairC:rpick(HAIRC),phones:1,phonesC:rpick(['#f2f2f2','#e04a6a','#1a1a1a']),back:rpick(['backpack','tube','backpack']),backC:rpick(['#2a2a2a','#5a6a3a','#7a2a2a','#2a4a7a']),item:rpick(['phone',null]),lips:'#b04a5a'}),
-  ph:[loc('Сессия как мосты: разводится ночью и сводится к утру.'),loc('Я из Политеха. Ну, почти — я на Петроградке заблудилась.'),loc('Тубус — это не оружие, это чертежи. Хотя на Невском разницы нет.'),loc('Пойдём на крышу? Тут все ходят на крыши.'),loc('Я в наушниках слушаю дождь. Так громче.')]},
+  ph:[loc('Сессия как мосты: разводится ночью и сводится к утру.'),loc('Я из Политеха. Ну, почти — я на Петроградке заблудилась.'),loc('Тубус — это не оружие, это чертежи. Хотя на Невском разницы нет.'),loc('Пойдём на колоннаду Исаакия? Оттуда виден весь город.'),loc('Я в наушниках слушаю дождь. Так громче.')]},
  {n:loc('Бородатый в шапке'),w:3,night:.6,o:()=>({h:rnd(1,1.08),girth:rnd(1,1.1),style:'parka',top:rpick(['#5a5a3a','#3a4a3a','#2a3a4a','#6a3a2a','#4a4038']),pants:rpick(['#2a3550','#3a3a2a']),sneak:1,shoes:'#2a2a2a',hat:'beanie',hatC:rpick(['#d0a030','#c04a2a','#2a2a2a','#3a7a6a']),beard:'full',hair:'short',hairC:rpick(['#4a3424','#6b4a2e','#8a3a1e','#2a1f18']),item:'cup'}),
-  ph:[loc('Эта кофейня закрылась, но есть другая, в подвале, без вывески. Она сама тебя найдёт.'),loc('Шаверма. Не шаурма. Это важно.'),loc('У меня во дворе-колодце жил поэт. Или живёт. Там непонятно.'),loc('Лучший вид на город — с крыши на Лиговском. Но я тебе этого не говорил.'),loc('Солнце? В Петербурге? Это к перемене погоды.')]},
+  ph:[loc('Эта кофейня закрылась, но есть другая, в подвале, без вывески. Она сама тебя найдёт.'),loc('Шаверма. Не шаурма. Это важно.'),loc('У меня во дворе-колодце жил поэт. Или живёт. Там непонятно.'),loc('Лучший вид на город — со Стрелки, рано утром. Но я тебе этого не говорил.'),loc('Солнце? В Петербурге? Это к перемене погоды.')]},
  {n:loc('Художница'),w:2,night:.3,o:()=>({h:rnd(.96,1.02),girth:.88,style:'coat',top:rpick(['#7a2a3a','#2a5a5a','#5a3a6a','#8a5a2a']),hat:'beret',hatC:rpick(['#a01a2a','#1a1a1a','#2a4a8a']),scarf:rpick(['#e0a030','#3aa08a','#e0d0b0','#d04a4a']),scarfLong:1,hair:rpick(['bob','long','curly']),hairC:rpick(HAIRC),folder:1,lips:'#a03040',boots:'#2a1a12'}),
   ph:[loc('Свет здесь серый, но в нём сто оттенков. Я насчитала девяносто восемь.'),loc('Я пишу этот дождь третий год. Он всё время меняется.'),loc('На Мойке вода зелёная, на Фонтанке — серая, на Неве — стальная.'),loc('Видишь, как Исаакий светится в тумане? Как будто его нарисовали поверх.')]},
  {n:loc('Моряк'),w:2,night:.4,o:()=>({h:rnd(1.02,1.08),girth:rnd(1.08,1.15),style:'tee',stripes:1,collar:1,sleeve:'#f4f4f4',top:'#f4f4f4',pants:'#141a2a',hat:'beskozyrka',hair:'short',hairC:rpick(HAIRC),umbOK:false,beard:rpick([null,null,'must'])}),
@@ -2186,7 +2251,7 @@ const PTYPES=[
   ph:[loc('Где здесь Эрмитаж? А, вот этот зелёный? Ого.'),loc('Я хотел уехать вчера. И позавчера. Вы тоже?'),loc('На карте тут выход из города, а на деле — опять Сенатская.'),loc('Мне сказали, что в Петербурге 342 моста. Я прошёл 343. Один был лишний.')]},
  {n:loc('Школьник'),w:2,night:0,o:()=>({h:rnd(.68,.76),girth:.9,style:'parka',top:rpick(['#3a7ad0','#e04a4a','#40b060','#f0a020']),pants:'#2a3a6a',sneak:1,shoes:'#f0f0f0',hat:'beanie',hatC:rpick(['#e04a4a','#2a2a2a','#f0d040']),pom:'#f4f4f4',back:'ranets',backC:rpick(['#e0b020','#3a6ad0','#d04a8a']),hair:'short',hairC:rpick(HAIRC),blush:1,umbOK:false}),
   ph:[loc('А правда, что Нос в мундире ходит по Невскому? Я сам видел!'),loc('Мне задали стих про Медного всадника. Я его теперь боюсь.'),loc('Если бросить монетку в Чижика и попасть — пятёрка по физике.')]},
-];
+]);
 
 // Модель создаётся один раз на героя. В сцене остаётся только выбранная.
 const heroModels=new Map();
@@ -2425,7 +2490,7 @@ function render(tms,front=false){const t=tms/1000,dt=Math.min(.05,t-(render.lt||
  // камера
  {const k=Math.min(1,dt*12),a=(CAM.py_||0)*k,b=(CAM.pp_||0)*k;CAM.yaw+=a;CAM.py_-=a;CAM.pp_-=b;if(SET.view==='fp')CAM.fpp=clamp(CAM.fpp+b,-1.35,1.35);else CAM.pitch=clamp(CAM.pitch+b,.12,1.35);
   if(CAM.distT==null)CAM.distT=CAM.dist;CAM.dist+=(CAM.distT-CAM.dist)*Math.min(1,dt*8)}
- const turnK=(keys.KeyQ||keys.ArrowLeft?1:0)-(keys.KeyR||keys.ArrowRight?1:0);CAM.tv=(CAM.tv||0)+(turnK*1.7-(CAM.tv||0))*Math.min(1,dt*(turnK?5:7));CAM.yaw+=CAM.tv*dt;if(turnK)lookT=performance.now();
+ const turnK=(keys.KeyQ||keys.ArrowLeft?1:0)-(keys.KeyR||keys.ArrowRight?1:0);CAM.tv=(CAM.tv||0)+(turnK*1.7-(CAM.tv||0))*Math.min(1,dt*(turnK?5:7));CAM.yaw+=CAM.tv*dt;if(turnK)lookT=gameClock();
  if(AUTO.on&&P.moving&&!camDrag&&!turnK){const ty2=Math.atan2(Math.cos(P.face),Math.sin(P.face));let d=ty2-CAM.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));CAM.yaw+=d*Math.min(1,dt*(AUTO.on?2.5:1.6))}
  if(camSnap){camT.set(px,.9,pz);camSnap=false;camSnapD=true}else camT.lerp(tmpV.set(px,.9,pz),Math.min(1,dt*6));
  const margin=Math.min(.31,.09+.05*Math.hypot(1,cam.aspect));
@@ -2503,7 +2568,7 @@ let silMat=null;function renderSil(){if(!playerM||!playerM.visible)return;
  const ac=R3.autoClear,su=R3.shadowMap.autoUpdate,bg=scene.background;R3.autoClear=false;R3.shadowMap.autoUpdate=false;scene.background=null;scene.overrideMaterial=silMat;cam.layers.set(1);
  R3.render(scene,cam);
  cam.layers.set(0);scene.overrideMaterial=null;scene.background=bg;R3.autoClear=ac;R3.shadowMap.autoUpdate=su}
-function look(dx,dy,k){lookT=performance.now();if(SET.inv)dy=-dy;const s=.0026*SET.sens*k;CAM.py_=(CAM.py_||0)-dx*s;CAM.pp_=(CAM.pp_||0)+(SET.view==='fp'?-dy*s:dy*s*.8)}
+function look(dx,dy,k){lookT=gameClock();if(SET.inv)dy=-dy;const s=.0026*SET.sens*k;CAM.py_=(CAM.py_||0)-dx*s;CAM.pp_=(CAM.pp_||0)+(SET.view==='fp'?-dy*s:dy*s*.8)}
 {let drag=null;cv.addEventListener('pointerdown',e=>{audio();camDrag=true;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
  cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;look(e.clientX-drag.x,e.clientY-drag.y,1.5);drag.x=e.clientX;drag.y=e.clientY});
  const end=()=>{drag=null;camDrag=false};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
@@ -2514,11 +2579,11 @@ function target(){const map={coat:'akakiy',card:'germann',feather:'griffin',eye:
  for(const k of AK){if(S.arts[k])continue;let p=k==='nose'?(NOSE.on?[NOSE.x,NOSE.y]:null):[npc(map[k]).x,npc(map[k]).y];if(!p)continue;const d=Math.hypot(p[0]-S.px,p[1]-S.py);if(d<bd){bd=d;best=p}}
  if(!best){const n=npc('gun');best=[n.x,n.y]}return best}
 
-let last=performance.now();
+let last=gameClock();
 let sdt=1/60;
 // Leave the title open under the viewer. Its save, pause and gameplay
 // shortcuts stay inactive. No visits or quest triggers run here.
-const scenes=[
+const scenes=live([
  [loc('Эрмитаж'),95.5,94.2,96.5,87.9,.213],
  [loc('Исаакиевский собор'),85.7,97.3,85,102,.374],
  [loc('Невский проспект'),157.6,108.12,157.4,111.6,.244],
@@ -2526,9 +2591,9 @@ const scenes=[
  [loc('Подписные издания'),'editions'],[loc('Детская библиотека'),'library'],
  [loc('Булочная'),'bulka'],[loc('Пышечная'),'pysh'],[loc('Букинист'),'books'],[loc('Цветочная лавка'),'flowers'],
  [loc('Кофейня'),'cafe'],[loc('Чайная'),'chai'],[loc('Коммуналка'),'flat'],[loc('Внутри Исаакия'),'isaak']
-];
+]);
 const vPlace=$('#vPlace'),vHour=$('#vHour');
-vPlace.innerHTML=scenes.map(([title])=>'<option>'+title+'</option>').join('');
+const listViews=()=>{vPlace.innerHTML=scenes.map(([title])=>'<option>'+title+'</option>').join('')};
 function openViews(){
  if(viewing||!R3||$('#title').hidden)return;
  viewing={state:S,cam:{...CAM},mode:SET.view,room:null};
@@ -2576,6 +2641,7 @@ function drawView(t){
 $('#vBack').onclick=closeViews;
 $('#vPrev').onclick=()=>stepView(-1);$('#vNext').onclick=()=>stepView(1);
 vPlace.onchange=chooseView;vHour.onchange=exposeView;
+const titleFrame={from:0,cost:0};
 function loop(t){
  const elapsed=t-last;
  sdt+=(Math.min(.05,Math.max(0,elapsed/1000))-sdt)*.25;
@@ -2585,9 +2651,14 @@ function loop(t){
  else if(viewing)drawView(t);
  else if(picker.open)renderPreviews(t);
  else if(!$('#title').hidden){
-  if(t-(render.lastFront||-100)>65){render.lastFront=t;render(t,true)}
+  // On a slow computer the title rests between frames, so its buttons answer.
+  if(titleFrame.from){titleFrame.cost=gameClock()-titleFrame.from;titleFrame.from=0}
+  if(t-(render.lastFront||-100)>Math.max(65,titleFrame.cost*4)){
+   render.lastFront=t;titleFrame.from=gameClock();render(t,true);
+  }
  }else if(subway){subwayFrame(sdt)
  }else if(S){sampleQuality(elapsed);update(sdt);render(t)}
+ syncPlaying();
  requestAnimationFrame(loop);
 }
 
@@ -2624,7 +2695,7 @@ function startNew(id){
  $('#pauseov').hidden=$('#endov').hidden=true;
  let previous=S,previousReel=S?.reel;
  try{
-   const saved=JSON.parse(localStorage.getItem(SAVE));
+   const saved=storedSave();
    if(Array.isArray(saved?.relics)&&saved.relics.length===7){
      previous=saved;previousReel=reelNumber(saved);
    }
@@ -2642,16 +2713,16 @@ function startNew(id){
  BR.forEach(b=>b.forced=false);
  enterCity();
  if(playerM)playerM.rotation.y=CAM.yaw;
- save();
+ save(true);
  const controls=matchMedia('(pointer: coarse)').matches
   ?loc('Веди героя джойстиком. Заговорить можно кнопкой E.')
   :loc('WASD — идти. Зажми мышь и тяни, чтобы повернуться. E — говорить.');
  enterShop(sites.marel);
  say(loc('Marel Hotel · Невский, 102'),
-  '<em>'+heroById(S.hero).story+loc('</em> У стойки отеля лежит гостевая книга. Из неё выпали четыре страницы. Подойди к стойке и нажми E или выйди в город через дверь за спиной. На Невском ищи остановку «Литейный пр.» троллейбуса № 10. На улице M открывает карту, J — журнал.<br>Теперь все поезда идут только в Петербург. На обороте билета проступили слова «Семь тайн, и город тебя услышит. Начни с грифонов на Банковском мосту. Возьми копейку».<br><span class="keys">')+controls+'</span><br><small>'+(english?'Artifacts in this run':'Артефакты этой игры')+' · '+AK.map(k=>relic(k)[0]).join(' · ')+'</small>',
+  '<em>'+heroById(S.hero).story+loc('</em> У стойки отеля лежит гостевая книга. Из неё выпали четыре страницы. Подойди к стойке и нажми E или выйди в город через дверь за спиной. На Невском ищи остановку «Литейный пр.» троллейбуса № 10. На улице M открывает карту, J — журнал.<br>Теперь все поезда идут только в Петербург. На обороте билета проступили слова «Семь тайн, и город тебя услышит. Начни с грифонов на Банковском мосту. Возьми копейку».<br><span class="keys">')+controls+'</span><br><small>'+loc('Артефакты этой игры')+' · '+AK.map(k=>relic(k)[0]).join(' · ')+'</small>',
   [{t:loc('Осмотреть отель'),f:finishOpening},{t:loc('Выйти к грифонам'),f:leaveMetro}]);
 }
-const picker=$('#heroPicker'),heroForm=$('#heroForm');
+const picker=$('#heroPicker'),pickedHero=()=>picker.querySelector('input:checked')?.value;
 let previewDirty=true,studio;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function previewStudio(){
@@ -2666,7 +2737,7 @@ function previewStudio(){
 function renderPreviews(ms){
  if(!studio)studio=previewStudio();
  if(!previewDirty&&(reduceMotion.matches||ms-studio.last<50))return;
- const {world,camera,renderer}=studio, selected=heroForm.elements.hero.value;
+ const {world,camera,renderer}=studio, selected=pickedHero();
  studio.last=ms;
  const t=reduceMotion.matches?0:ms*.001;
  for(const canvas of picker.querySelectorAll('.heroModel')){
@@ -2699,35 +2770,39 @@ function renderPreviews(ms){
 function heroBadge(h){
  return '<canvas class="heroModel" data-model="'+h.id+'" width="384" height="384" aria-hidden="true"></canvas>';
 }
-$('#heroList').innerHTML=HEROES.map(h=>`
+const listHeroes=()=>{$('#heroList').innerHTML=HEROES.map(h=>`
  <label class="heroChoice">
   <input type="radio" name="hero" value="${h.id}">
   <span class="heroCard">${heroBadge(h)}<strong>${h.name}</strong><small>${h.role}</small></span>
- </label>`).join('');
+ </label>`).join('')};
 function previewHero(){
- const h=heroById(heroForm.elements.hero.value);
+ const h=heroById(pickedHero());
  $('#heroStory').textContent=h.story;
  $('#heroGo').disabled=picker.dataset.mode==='switch'&&S.hero===h.id;
  previewDirty=true;
 }
 function chooseHero(mode){
  picker.dataset.mode=mode;
- const switching=mode==='switch';
+ describePicker();
+ picker.querySelector('input[value="'+heroById(S.hero).id+'"]').checked=true;
+ previewHero();
+ picker.showModal();
+ picker.querySelector('input:checked').focus({preventScroll:true});
+}
+function describePicker(){
+ const switching=picker.dataset.mode==='switch';
  const restarting=$('#title').hidden||!$('#bCont').hidden;
  $('#heroHeading').textContent=switching?loc('Сменить героя'):loc('Выбери героя');
  $('#heroNote').textContent=switching?loc('Все находки, задания и монеты останутся с тобой.'):
   restarting?loc('Новая игра заменит текущее сохранение.'):loc('Героя можно сменить в меню паузы.');
  $('#heroGo').textContent=switching?loc('Сменить героя'):restarting?loc('Начать заново'):loc('Начать игру');
- heroForm.elements.hero.value=heroById(S.hero).id;
- previewHero();
- picker.showModal();
- picker.querySelector('input:checked').focus({preventScroll:true});
 }
 $('#heroList').onchange=previewHero;
 $('#heroCancel').onclick=()=>picker.close();
-heroForm.onsubmit=e=>{
- e.preventDefault();
- const id=heroForm.elements.hero.value;
+// Enter in the list confirms the choice. No form: sandboxed pages block submission.
+picker.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.name==='hero'){e.preventDefault();$('#heroGo').click()}});
+$('#heroGo').onclick=()=>{
+ const id=pickedHero();
  picker.close();
  if(picker.dataset.mode==='new')return startNew(id);
  equipHero(id);
@@ -2737,23 +2812,161 @@ heroForm.onsubmit=e=>{
 };
 function cont(){if(!load())return chooseHero('new');enterCity();toast(loc('С возвращением, ')+heroById(S.hero).name+loc('! День ')+S.day+'.')}
 $('#bNew').onclick=()=>{audio();chooseHero('new')};$('#bCont').onclick=()=>{audio();cont()};
-try{if(localStorage.getItem(SAVE))$('#bCont').hidden=false}catch(e){}
+if(storedSave())$('#bCont').hidden=false;
 addEventListener('pagehide',()=>{if(S&&$('#title').hidden)save()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&$('#title').hidden&&$('#pauseov').hidden&&$('#endov').hidden&&!dlgOpen)togglePause(true)});
+document.addEventListener('visibilitychange',()=>{syncPlaying();if(document.hidden&&S&&$('#title').hidden&&$('#pauseov').hidden&&$('#endov').hidden&&!dlgOpen)togglePause(true)});
 
+textsReady();listViews();listHeroes();
 initFolk();placeNose();resize();
 S=fresh();spawnCoins();drawArts();
 // Canvas labels are drawn once. Wait for both alphabets and the numerals.
-const fontsReady=document.fonts?Promise.allSettled([
- '600 72px Cormorant','italic 500 64px Cormorant','450 19px Literata','550 24px Golos'
-].map(font=>document.fonts.load(font,loc('Нева течёт по кругу Ёж № 102 · Marel Hotel')))):Promise.resolve();
-Promise.all([fontsReady,streetSurvey().catch(()=>null)]).then(([,survey])=>{
- if(typeof THREE==='undefined'){$('#title .card').insertAdjacentHTML('beforeend',loc('<p style="color:#e88">Не удалось загрузить 3D-движок (vendor/three.min.js).</p>'));return}
+// The journal, the goals and everything drawn by hand follow the language.
+onLanguage(from=>{
+ if(S){retellSave(from);goalNow=curGoal();goalT=0}
+ if(viewing)viewing.state.language=gameLanguage;
+ gazetteer=null;
+ const place=vPlace.selectedIndex,hero=pickedHero();
+ listViews();vPlace.selectedIndex=place;
+ listHeroes();
+ const input=hero&&picker.querySelector('input[value="'+hero+'"]');
+ if(input)input.checked=true;
+ previewDirty=true;
+ if(picker.open){describePicker();previewHero()}
+ if(subway?.spots)for(const spot of subway.spots)spot.label=retell(spot.label,from);
+ for(const c of dlgC)if(typeof c.t==='string'&&!Object.getOwnPropertyDescriptor(c,'t').get)c.t=retell(c.t,from);
+ drawArts();updHelp();updUI();updViewBtn();updAutoBtn();updTracker();
+ if(!$('#pauseov').hidden)drawPause();
+ if(!$('#mapov').hidden)showPlaces();
+});
+const fontsReady=signFonts();
+// The page finishes loading first and shows the title. The city is built after
+// that, so a slow computer never holds the page itself back.
+const pageLoaded=document.readyState==='loading'||document.readyState==='interactive'?
+ new Promise(done=>addEventListener('load',()=>setTimeout(done))):Promise.resolve();
+let cityDrawn;
+const cityReady=new Promise(done=>{cityDrawn=done});
+Promise.all([pageLoaded.then(()=>fontsReady),streetSurvey().catch(()=>null)]).then(([,survey])=>{
+ if(typeof THREE==='undefined'){$('#title .card').insertAdjacentHTML('beforeend',loc('<p style="color:#e88">Не удалось загрузить 3D-движок (vendor/three.min.js).</p>'));cityDrawn();return}
  drawStatic.ground=true;drawStatic();const gc=document.createElement('canvas');gc.width=stat.width;gc.height=stat.height;gc.getContext('2d').drawImage(stat,0,0);
  drawStatic.ground=false;sc.clearRect(0,0,stat.width,stat.height);drawStatic();
  try{buildWorld(gc,survey);applySet();updViewBtn();updHelp();updUI()}catch(e){$('#title .card').insertAdjacentHTML('beforeend',loc('<p style="color:#e88">WebGL недоступен: ')+String(e.message).replace(/[<>&]/g,'')+'</p>');return}
+ if(demoDirector)return demoDirector.open(demoStage());
  if(location.hash==='#views')openViews();
- requestAnimationFrame(loop)});
+ requestAnimationFrame(loop);
+ // The first frame prepares the materials, the second one waits for the video card.
+ let frames=0;
+ (function settle(){if(++frames>3)cityDrawn();else requestAnimationFrame(settle)})()});
+/* ---------- IU Arena ---------- */
+// True only while the player is in the city, a building or a conversation.
+function syncPlaying(){
+ const playing=$('#title').hidden&&$('#endov').hidden&&!film&&!picker.open&&!document.hidden&&(!paused||dlgOpen);
+ const value=String(playing);
+ if(document.documentElement.dataset.iuPlaying!==value)document.documentElement.dataset.iuPlaying=value;
+}
+// Progress before the first press comes from the stored game, later from play.
+const waitingSave=storedSave();
+const progressMark=s=>[s.hero,'d'+s.day,'a'+Object.keys(s.arts||{}).length,'k'+(s.coins??0),
+ 'n'+(s.lore?.length??0),'f'+Object.keys(s.f||{}).length,'s'+Object.keys(s.seen||{}).length,'r'+(s.relics||[]).join('.')].join('-');
+if(!recordingDemo)globalThis.IUArenaTest={
+ // Waits until the city is drawn, later answers at once.
+ async state(){
+  await cityReady;
+  if(film)return 'finale';
+  if(viewing)return 'views-'+vPlace.selectedIndex+'-'+vHour.selectedIndex;
+  if(picker.open)return 'heroes-'+pickedHero();
+  if(!$('#title').hidden)return 'title';
+  if(!$('#endov').hidden)return 'ending';
+  for(const [id,name] of [['pauseov','pause'],['mapov','map'],['jourov','journal']])if(!$('#'+id).hidden)return name;
+  const at=subway?(subway.shop?.id||subway.station?.id||'ride')+'-'+[subway.x,subway.z,subway.yaw].map(v=>Math.round((v||0)*4)).join('.')
+   :'city-'+[S.px*K,S.py*K,CAM.yaw*4].map(Math.round).join('.');
+  return at+(dlgOpen?'-talk':'');
+ },
+ // On the title a saved game is still closed, so there is nothing new to write.
+ save:()=>$('#title').hidden||!waitingSave?save():false,
+ // Opens the real menu of this moment: the title, the hero list or the pause.
+ async setLanguage(code){
+  if($('#title').hidden&&$('#endov').hidden&&!picker.open&&$('#pauseov').hidden)togglePause(true);
+  await setLanguage(code);
+  await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+ },
+ progress:()=>progressMark($('#title').hidden?S:waitingSave||S)
+};
+// Controls for the trailer. Every shot starts from the same restored city.
+function demoStage(){
+ $('#title').hidden=true;$('#app').classList.remove('front');
+ Object.assign(SET,{q:'high',sound:false,tips:false,route:false,help:false,ts:1});applySet();
+ for(const h of HEROES)equipHero(h.id);
+ resize();
+ const objects=new Set(),keep=[];
+ scene.traverse(o=>objects.add(o));
+ for(const {model} of heroModels.values())model.traverse(o=>objects.add(o));
+ for(const o of objects)keep.push([o,o.position.clone(),o.rotation.clone(),o.scale.clone(),o.visible,o.morphTargetInfluences?.slice(),o.userData.ph,o.userData.stride]);
+ const people=FOLK.map(p=>({...p,dir:[...p.dir]})),drops=[rain,snow].map(m=>m.geometry.attributes.position),still=drops.map(a=>a.array.slice());
+ const pixels=R3.render;
+ const stage={
+  T,K,PTI,sites,SET,P,CAM,keys,stick,layers:[cv,ovc],home:RIDER.home,
+  get S(){return S},get player(){return playerM},get room(){return subway},
+  reset({hero,hour}){
+   if(film){film.dispose();film=null}
+   if(subway){subway.dispose();subway=null}
+   closeDlg();
+   for(const [o,position,rotation,scale,visible,shapes,ph,stride] of keep){
+    o.position.copy(position);o.rotation.copy(rotation);o.scale.copy(scale);o.visible=visible;
+    shapes?.forEach((v,i)=>{o.morphTargetInfluences[i]=v});
+    if(ph!==undefined)o.userData.ph=ph;
+    if('stride' in o.userData)o.userData.stride=stride||0;
+   }
+   FOLK.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,people[i],{dir:[...people[i].dir]})});
+   drops.forEach((a,i)=>{a.array.set(still[i]);a.needsUpdate=true});
+   for(const k in keys)keys[k]=false;
+   stick.x=stick.y=0;
+   Object.assign(SET,{run:false,view:'tp'});
+   Object.assign(P,{face:0,anim:0,moving:false,run:false,vx:0,vy:0,jy:0,jv:0});
+   Object.assign(CAM,{pitch:.235,dist:5.45,distT:5.45,fpp:0,tv:0,py_:0,pp_:0});
+   Object.assign(RIDER,{on:false,ff:null,cool:0,tx:RIDER.home[0],ty:RIDER.home[1]});
+   Object.assign(NOSE,{on:false,flee:0,tired:0});
+   BR.forEach(b=>b.forced=false);
+   S=fresh(hero);S.t=hour*60;S.wx='clear';S.wxT=1e8;
+   BRM.forEach(o=>{o.ang=raised()?1.15:0;poseBridge(o)});
+   disc=new Uint8Array((W/4)*(H/4));COINS=[];prevPos.clear();
+   equipHero(hero);moveTraffic(7);
+   lastH=Math.floor(hour);curBest=null;goalNow=null;paused=false;camSnap=true;
+   fade=shake=lpT=goalT=miniT=saveT=hoofT=ffTick=0;actQ=jumpQ=false;
+   AUTO.on=false;ROUTE.path=null;ROUTE.t=0;render.lt=(demoClock.ms-1000/30)/1000;
+   oc.setTransform(1,0,0,1,0,0);oc.clearRect(0,0,VW,VH);
+  },
+  jump(){jumpQ=true},
+  // Late at night the square is empty: nobody stands in the way of the horse.
+  // It keeps its chase speed and stops short of catching the hero.
+  release(x,y){FOLK.forEach(p=>{p.night=false});Object.assign(RIDER,{on:true,cool:60,x:x*T,y:y*T,tx:Math.floor(x),ty:Math.floor(y)})},
+  gallop(dt,dx,dy){RIDER.x+=dx*4.75/K*dt;RIDER.y+=dy*4.75/K*dt;RIDER.tx=Math.floor(RIDER.x/T);RIDER.ty=Math.floor(RIDER.y/T)},
+  visit(id){enterShop(sites[id])},
+  scatterCoins(list){
+   const step=1/K,dx=Math.sin(CAM.yaw)*step,dy=Math.cos(CAM.yaw)*step;
+   COINS=list.map(m=>({x:S.px+dx*m-dy*1.1,y:S.py+dy*m+dx*1.1}));
+  },
+  board(i){
+   const stop=surface.routes[0].stops[i];
+   S.px=stop.x;S.py=stop.y;serviceMenu(stop);pick(0);
+  },
+  descend(id){metroMenu(METRO.find(m=>m.id===id))},
+  watchBridge(i){
+   const b=BR[i],at=nearWalk(Math.round(b.cx+5),Math.round(b.cy));
+   S.px=(at[0]+.5)*T;S.py=(at[1]+.5)*T;
+   CAM.yaw=Math.atan2(b.cx-S.px/T,b.cy-S.py/T);CAM.fpp=.15;SET.view='fp';
+  },
+  openFinale(k){film=cityFinale(THREE,scene,k,RIDER.home.map(v=>(v+.5)*U),glowTex(),heroById(S.hero).name,S.f);film.bridges=BRM.map(o=>o.ang)},
+  finaleAt(age){film.cut=age>=7;film.shot=film.frame(age)},
+  frame(dt,ms,visible){
+   R3.render=visible?pixels:()=>{};
+   if(film)render(ms);
+   else if(subway)subwayFrame(dt);
+   else{update(dt);render(ms)}
+   R3.render=pixels;
+  }
+ };
+ return stage;
+}
 window.__dbg={get S(){return S},PT,get CAM(){return CAM},get cam(){return cam},g,W,H,T,stat,NPC,BR,RIDER,NOSE,startNew,set paused(v){paused=v}};
 }
 </script>

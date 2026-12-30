@@ -18,7 +18,7 @@ const noop = new Proxy(()=>noop,{get:(_,key)=>{
 const elements = new Map();
 function element(){
   const el={hidden:true,clientWidth:1280,clientHeight:720,style:{},classList:noop,
-    getContext:()=>noop,dataset:{},children:[],elements:{hero:{}},querySelectorAll:()=>[]};
+    getContext:()=>noop,dataset:{},children:[],querySelectorAll:()=>[]};
   return new Proxy(el,{get:(o,k)=>k in o?o[k]:noop});
 }
 global.document=global.window={createElement:element,querySelector(key){
@@ -28,8 +28,9 @@ global.document=global.window={createElement:element,querySelector(key){
 global.addEventListener=global.requestAnimationFrame=noop;
 global.matchMedia=()=>({matches:false});
 global.devicePixelRatio=1;
-const memory=new Map();
-if(process.argv.includes('--en'))memory.set('neva-language','en');
+const memory=new Map(),SAVE='petlya3d-save-v3';
+const language=/--(en|es|ar)\b/.exec(process.argv.join(' '))?.[1]||'ru';
+memory.set('neva-language',language);
 Object.defineProperty(global,'localStorage',{value:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}});
 THREE.WebGLRenderer=function(){
   return new Proxy({shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},
@@ -37,6 +38,7 @@ THREE.WebGLRenderer=function(){
 };
 // Inject assertions at startup so they use the same lexical scope as the game.
 function test(){
+  const english=gameLanguage==='en',translated=gameLanguage!=='ru';
   function checkRooms(){
     const rng=new Set();
     for(let t=0;t<150;t++){
@@ -161,12 +163,12 @@ function test(){
     changed.lore=[english?{n:'Старая АТС',f:'Варя · день 3'}:{n:'Old Exchange',f:'Varya · day 3'}];
     localStorage.setItem(SAVE,JSON.stringify(changed));
     assert.ok(load());assert.equal(S.hero,'varya');assert.equal(S.relics.join(),plan);
-    assert.equal(S.lore[0].n,english?'Old Exchange':'Старая АТС');
-    assert.equal(S.lore[0].f,english?'Varya · day 3':'Варя · день 3');
+    assert.equal(S.lore[0].n,loc('Старая АТС'));
+    assert.equal(S.lore[0].f,loc('Варя')+' · '+loc('День').toLowerCase()+' 3');
     localStorage.setItem(SAVE,saved);assert.ok(load());
     if(english){
       assert.equal(WITNESSES.editions.answers[WITNESSES.editions.correct],'LETOH');
-      assert.equal(savedText('Варя · день 3'),'Varya · day 3');
+      assert.equal(retell('Варя · день 3','ru'),'Varya · day 3');
       for(const l of S.lore)assert.doesNotMatch(l.n+' '+l.f,/[а-яё]/i);
     }
     for(const key of ['leave','stay','rider']){
@@ -284,11 +286,11 @@ function test(){
   console.log('Map destinations from Marel Hotel:',entries.length);
   assert.equal(U,36.75);
   for(const line of surface.routes){
-    if(english)assert.ok(line.stops.every(s=>!/[а-яё]/i.test(s.n)),line.stops.filter(s=>/[а-яё]/i.test(s.n)).map(s=>s.n).join(' '));
+    if(translated)assert.ok(line.stops.every(s=>!/[а-яё]/i.test(s.label())),line.stops.map(s=>s.label()).join(' '));
     assert.ok(line.length>8600&&line.length<9500,line.length+' m');
     assert.ok(line.stops.length>=19);
     for(const stop of line.stops){
-      assert.ok(bodyFits(stop.x,stop.y),stop.n);
+      assert.ok(bodyFits(stop.x,stop.y),stop.label());
       assert.ok(line.at(stop.time).pos.distanceTo(line.point(stop.d))<.01);
     }
   }
@@ -299,7 +301,7 @@ function test(){
     // Check the route from the hotel, then exercise its final approach at 20 Hz.
     S.px=sites.marel.x;S.py=sites.marel.y;
     const path=findPath(Math.floor(x/T),Math.floor(y/T));
-    assert.ok(path,stop.n);
+    assert.ok(path,stop.n||stop.label());
     if(path.length>5&&stop!==sites.singer&&stop!==sites.editions&&stop!==sites.isaak&&stop!==sites.hermitage){
       const cell=path.at(-5);
       S.px=(cell%W+.5)*T;S.py=((cell/W|0)+.5)*T;
@@ -315,9 +317,9 @@ function test(){
       }
       assert.ok(bodyFits(S.px,S.py),'hero penetrated obstacle');
     }
-    assert.ok(Math.hypot(S.px-x,S.py-y)<5.7/K,[stop.n||stop.id,S.px/T,S.py/T,x/T,y/T,AUTO.on,ROUTE.i,ROUTE.path?.length,curBest?.label].join(' '));
+    assert.ok(Math.hypot(S.px-x,S.py-y)<5.7/K,[stop.n||stop.label?.()||stop.id,S.px/T,S.py/T,x/T,y/T,AUTO.on,ROUTE.i,ROUTE.path?.length,curBest?.label].join(' '));
     if(doors.includes(stop))assert.ok(curBest?.label.includes(stop.n),'Wrong entrance '+stop.n);
-    if(surface.stops.includes(stop))assert.equal(curBest?.label,stop.n);
+    if(surface.stops.includes(stop))assert.equal(curBest?.label,stop.label());
   }
   // Include corners and both ends of the car, which sweep a wider area in a turn.
   for(let tick=0;tick<surface.period*20/4;tick++){
@@ -371,4 +373,4 @@ function test(){
 }
 const body=test.toString();
 const source=scripts.join('\n')+'\n'+app.slice(0,startup)+body.slice(body.indexOf('{'))+'\n}';
-new Function('THREE','ctx','assert','memory','planData',source)(THREE,noop,assert,memory,require('../2d/bld.json'));
+new Function('THREE','ctx','assert','memory','SAVE','planData',source)(THREE,noop,assert,memory,SAVE,require('../2d/bld.json'));

@@ -44,7 +44,7 @@ function storyDoor(T,scene,n,K,solids,daylight,wallOffset){
    }
  }
  B(brass,0,2.927,.204,w,.617,.092);
- sign(style.sign,0,id==='marel'?2.983:2.925,.259,w-.064,id==='marel'?.446:.556,0,dark,trim,id==='marel'?'':style.address||loc('Петербург'));
+ sign(()=>style.sign,0,id==='marel'?2.983:2.925,.259,w-.064,id==='marel'?.446:.556,0,dark,trim,id==='marel'?'':()=>style.address||loc('Петербург'));
  for(let i=-1;i<=1;i++)B(i===0?brass:dark,0,3.317+i*.062,.184,w+.096,.06,.426);
  // Shallow curved bays continue above the shopfronts. Keep projections over
  // the pavement above head height and account for them in the camera sweep.
@@ -170,7 +170,7 @@ function dressNevsky(T,scene,{W,H,g,BUILD,INS,shopCells,NEV,U,SETBACK},daylight)
            trim(a%2?tone:cream,w*a/7,2.2,.667,w/7,.162,.046);
          }
        }
-       if(bay===3&&i%11===3&&w>1.4&&plaques++<10)sign(loc('НЕВСКИЙ ПРОСПЕКТ'),x,2.701,b-side*.238,w*.966,.229,side>0?Math.PI:0,'#243859',cream);
+       if(bay===3&&i%11===3&&w>1.4&&plaques++<10)sign(()=>loc('НЕВСКИЙ ПРОСПЕКТ'),x,2.701,b-side*.238,w*.966,.229,side>0?Math.PI:0,'#243859',cream);
        }
        break;
      }

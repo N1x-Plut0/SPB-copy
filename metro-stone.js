@@ -104,30 +104,30 @@ function rockCladding(T,kind){
 // Layouts based on published details in the Petersburg MetroWalks archive.
 // Dimensions and repetitions are adapted to a 52 m long game platform.
 const METRO_PAVING={
-  [loc('Адмиралтейская')]:['naval',0x979997,0x344653,0xbf8c4b,3],
-  [loc('Звенигородская')]:['diamonds',0x777e6c,0x874237,0xd3c6a3,5],
-  [loc('Садовая')]:['lines',0x985649,0x878887,0xbfb4a5,4],
-  [loc('Площадь Восстания')]:['wave',0x924637,0x292929,0xe0dbce,4],
-  [loc('Пушкинская')]:['lattice',0x994f3f,0x382e30,0xd6c6ad,6],
-  [loc('Владимирская')]:['chess',0x98938b,0x373539,0xb38869,6],
-  [loc('Площадь Ленина')]:['edges',0x9e4d42,0xe3dbca,0x7a7771,4],
-  [loc('Чернышевская')]:['plain',0x828487,0x565555,0xaea89c,4],
-  [loc('Невский проспект')]:['plain',0x35373b,0x494a4a,0x787473,4],
-  [loc('Спасская')]:['frames',0x99978f,0x745042,0xc7b69b,4],
-  [loc('Спортивная')]:['rings',0xaaa8a1,0x845a45,0xbba689,4],
-  [loc('Горный институт')]:['lines',0xb0afac,0x834639,0x88675e,5],
-  [loc('Горьковская')]:['plain',0x949392,0x5b5956,0xc8b398,5],
-  [loc('Гостиный двор')]:['plain',0x616367,0x585658,0x797575,4],
-  [loc('Сенная площадь')]:['compass',0x979799,0x963e36,0xdcded6,1],
-  [loc('Технологический институт')]:['compass',0x93918e,0x4e4b49,0xd7c9b5,1],
-  [loc('Чкаловская')]:['runway',0x77787b,0xd4d0c8,0x625a50,6],
-  [loc('Василеостровская')]:['edges',0x818182,0xb9b9b3,0xa5a3a1,6],
-  [loc('Петроградская')]:['edges',0x888687,0xe3dfd3,0xd0c5ba,4],
-  [loc('Маяковская')]:['plain',0x90908e,0x4c4446,0x8e8e8c,4],
-  [loc('Достоевская')]:['frames',0x92877e,0x58473f,0xbda78e,6],
-  [loc('Лиговский проспект')]:['lines',0x8e8076,0x795545,0xaca19c,4],
-  [loc('Обводный канал')]:['edges',0x777372,0xa66f5a,0xad9989,5],
-  [loc('Площадь Александра Невского')]:['plain',0x898886,0x625c58,0x97928f,5]
+  'Адмиралтейская':['naval',0x979997,0x344653,0xbf8c4b,3],
+  'Звенигородская':['diamonds',0x777e6c,0x874237,0xd3c6a3,5],
+  'Садовая':['lines',0x985649,0x878887,0xbfb4a5,4],
+  'Площадь Восстания':['wave',0x924637,0x292929,0xe0dbce,4],
+  'Пушкинская':['lattice',0x994f3f,0x382e30,0xd6c6ad,6],
+  'Владимирская':['chess',0x98938b,0x373539,0xb38869,6],
+  'Площадь Ленина':['edges',0x9e4d42,0xe3dbca,0x7a7771,4],
+  'Чернышевская':['plain',0x828487,0x565555,0xaea89c,4],
+  'Невский проспект':['plain',0x35373b,0x494a4a,0x787473,4],
+  'Спасская':['frames',0x99978f,0x745042,0xc7b69b,4],
+  'Спортивная':['rings',0xaaa8a1,0x845a45,0xbba689,4],
+  'Горный институт':['lines',0xb0afac,0x834639,0x88675e,5],
+  'Горьковская':['plain',0x949392,0x5b5956,0xc8b398,5],
+  'Гостиный двор':['plain',0x616367,0x585658,0x797575,4],
+  'Сенная площадь':['compass',0x979799,0x963e36,0xdcded6,1],
+  'Технологический институт':['compass',0x93918e,0x4e4b49,0xd7c9b5,1],
+  'Чкаловская':['runway',0x77787b,0xd4d0c8,0x625a50,6],
+  'Василеостровская':['edges',0x818182,0xb9b9b3,0xa5a3a1,6],
+  'Петроградская':['edges',0x888687,0xe3dfd3,0xd0c5ba,4],
+  'Маяковская':['plain',0x90908e,0x4c4446,0x8e8e8c,4],
+  'Достоевская':['frames',0x92877e,0x58473f,0xbda78e,6],
+  'Лиговский проспект':['lines',0x8e8076,0x795545,0xaca19c,4],
+  'Обводный канал':['edges',0x777372,0xa66f5a,0xad9989,5],
+  'Площадь Александра Невского':['plain',0x898886,0x625c58,0x97928f,5]
 };
 function metroPaving(T,name,edge){
   const [pattern,main,band,light,repeat]=METRO_PAVING[name];
@@ -204,7 +204,7 @@ function metroPaving(T,name,edge){
 // A single, uninterrupted platform. Slab boundaries use world space so the
 // perspective and scale of the joints stay consistent across different inlays.
 function layPlatform(T,world,cam,station,edge,screen,open){
-  const floorTex=metroPaving(T,station.n,edge);
+  const floorTex=metroPaving(T,station.name,edge);
   const target=new T.WebGLRenderTarget(448,256,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});
   const mirror=new T.PerspectiveCamera(),direction=new T.Vector3(),matrix=new T.Matrix4();
   const uniforms={

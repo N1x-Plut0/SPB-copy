@@ -251,7 +251,7 @@ button,select,input {font-family:Golos,system-ui,sans-serif}
   #prompt {bottom:28%;z-index:3}
   #stick {left:10px;width:110px;height:110px}
   #tbtn {right:8px;gap:5px;grid-template-columns:repeat(3,52px)}
-  #tbtn button {width:52px;height:52px}
+  #tbtn button {width:52px;height:52px;padding:0;font-size:12px}
 }
 @media(max-height:500px){
   #title h2 {font-size:min(7vw,36px)}
@@ -378,3 +378,19 @@ html[lang=en] #title h2{font-size:clamp(36px,min(5.35vw,10vh),78px)}
 #places strong{margin:0 0 2px}
 #places span:empty{display:none}
 @media(max-width:720px) and (orientation:portrait){#mapov .atlas{grid-template-rows:minmax(0,1fr) 26dvh}#placeSearch{font-size:16px}}
+/* Language choice: a list under the title button and a row in the pause menu. */
+.languages .btn {white-space:nowrap}
+#languageMenu {position:absolute;right:clamp(14px,3vw,48px);top:62px;z-index:3;display:grid;gap:5px;padding:7px;
+ min-width:168px;background:#0e1624f2;border:1px solid #efcf9077;border-radius:3px}
+#languageMenu[hidden] {display:none}
+#title #languageMenu .btn {order:0;min-height:40px;font:500 16px/1.3 Golos,sans-serif;padding:7px 14px}
+/* Arabic: joined letters must not be spaced, text blocks start at the right. */
+[lang=ar] #app,[lang=ar] #app * {letter-spacing:0!important}
+[lang=ar] #title h2,[lang=ar] .card h2,[lang=ar] .card h3,[lang=ar] #dwho,[lang=ar] #heroHeading {line-height:1.5}
+/* The menu keeps its side of the picture: the hero stands on the other one. */
+[dir=rtl] #title {direction:ltr}
+[dir=rtl] #title .card,[dir=rtl] #title .credit,[dir=rtl] #languageMenu {direction:rtl}
+[dir=rtl] #dch button,[dir=rtl] #places button {text-align:right}
+[dir=rtl] .heroSummary button {margin-left:0;margin-right:auto}
+[dir=rtl] .lore {border-left:0;padding-left:0;border-right:2px solid var(--line);padding-right:10px}
+[dir=rtl] .serviceStops:not([hidden]) {padding-left:0;padding-right:9px}

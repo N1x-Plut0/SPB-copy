@@ -4,39 +4,42 @@
 const PETRO_LINES=['','#cf3741','#1674b7','#219862','#e47a28','#8150a2'];
 const STATION_STYLE={
  // line, structure, stone, base, ornamental metal, lamp series, entrance, motif
- [loc('Петроградская')]:[2,'screen','d3c1a2','7a523b','ad8241','strip','wall','relief'],
- [loc('Горьковская')]:[2,'pylon','c7bfb1','635952','b19c77','strip','disc','pen'],
- [loc('Спортивная')]:[5,'double','f1ddbe','893933','c88f46','torch','sub','rings'],
- [loc('Чкаловская')]:[5,'vault','87a2a7','465366','adb6bd','wing','glass','wing'],
- [loc('Садовая')]:[5,'vault','bc786c','6a3834','ad8f53','ring','sub','ring'],
- [loc('Сенная площадь')]:[2,'pylon','bdb7aa','5b514d','cab086','strip','glass','arch'],
- [loc('Достоевская')]:[4,'column','be9c79','583831','a97938','lantern','wall','pen'],
- [loc('Лиговский проспект')]:[4,'vault','b58468','623c34','bb9158','strip','wall','arch'],
- [loc('Площадь Александра Невского')]:[3,'screen','e6d3af','8b5647','bd9451','strip','glass','shield'],
- [loc('Площадь Восстания')]:[1,'pylon','f0dfc8','873c33','d49b4b','chandelier','rotunda','star'],
- [loc('Гостиный двор')]:[3,'screen','d3cebb','5c6157','b7a275','strip','wall','arch'],
- [loc('Невский проспект')]:[2,'pylon','dedbd1','624439','b4955a','strip','sub','arch'],
- [loc('Обводный канал')]:[5,'pylon','a28577','494345','b0805d','wing','wall','truss'],
- [loc('Спасская')]:[4,'pylon','c69d71','6f3d34','ca9848','ring','glass','arch'],
- [loc('Адмиралтейская')]:[5,'pier','98b2b7','25333b','d4a452','chandelier','wall','anchor'],
- [loc('Технологический институт')]:[1,'column','e7e4db','46403c','b69052','chandelier','wall','relief'],
- [loc('Площадь Ленина')]:[1,'pylon','bd4940','622f2d','d0a057','strip','wall','star'],
- [loc('Звенигородская')]:[5,'pier','8f9f86','345846','d0ac62','chandelier','wall','shield'],
- [loc('Пушкинская')]:[1,'pylon','efe7d4','8e4235','c9a153','lantern','wall','pen'],
- [loc('Василеостровская')]:[3,'screen','c2bdb0','544b40','af8963','strip','glass','wave'],
- [loc('Чернышевская')]:[1,'pylon','c3c8c5','646260','ada597','strip','glass','relief'],
- [loc('Маяковская')]:[3,'screen','af3733','512c31','ece1d1','strip','wall','pen'],
- [loc('Владимирская')]:[1,'pylon','efd9af','815844','c6974a','chandelier','wall','wheat'],
- [loc('Горный институт')]:[4,'pylon','e2ded7','763a32','b48647','wing','glass','crystal']
+ 'Петроградская':[2,'screen','d3c1a2','7a523b','ad8241','strip','wall','relief'],
+ 'Горьковская':[2,'pylon','c7bfb1','635952','b19c77','strip','disc','pen'],
+ 'Спортивная':[5,'double','f1ddbe','893933','c88f46','torch','sub','rings'],
+ 'Чкаловская':[5,'vault','87a2a7','465366','adb6bd','wing','glass','wing'],
+ 'Садовая':[5,'vault','bc786c','6a3834','ad8f53','ring','sub','ring'],
+ 'Сенная площадь':[2,'pylon','bdb7aa','5b514d','cab086','strip','glass','arch'],
+ 'Достоевская':[4,'column','be9c79','583831','a97938','lantern','wall','pen'],
+ 'Лиговский проспект':[4,'vault','b58468','623c34','bb9158','strip','wall','arch'],
+ 'Площадь Александра Невского':[3,'screen','e6d3af','8b5647','bd9451','strip','glass','shield'],
+ 'Площадь Восстания':[1,'pylon','f0dfc8','873c33','d49b4b','chandelier','rotunda','star'],
+ 'Гостиный двор':[3,'screen','d3cebb','5c6157','b7a275','strip','wall','arch'],
+ 'Невский проспект':[2,'pylon','dedbd1','624439','b4955a','strip','sub','arch'],
+ 'Обводный канал':[5,'pylon','a28577','494345','b0805d','wing','wall','truss'],
+ 'Спасская':[4,'pylon','c69d71','6f3d34','ca9848','ring','glass','arch'],
+ 'Адмиралтейская':[5,'pier','98b2b7','25333b','d4a452','chandelier','wall','anchor'],
+ 'Технологический институт':[1,'column','e7e4db','46403c','b69052','chandelier','wall','relief'],
+ 'Площадь Ленина':[1,'pylon','bd4940','622f2d','d0a057','strip','wall','star'],
+ 'Звенигородская':[5,'pier','8f9f86','345846','d0ac62','chandelier','wall','shield'],
+ 'Пушкинская':[1,'pylon','efe7d4','8e4235','c9a153','lantern','wall','pen'],
+ 'Василеостровская':[3,'screen','c2bdb0','544b40','af8963','strip','glass','wave'],
+ 'Чернышевская':[1,'pylon','c3c8c5','646260','ada597','strip','glass','relief'],
+ 'Маяковская':[3,'screen','af3733','512c31','ece1d1','strip','wall','pen'],
+ 'Владимирская':[1,'pylon','efd9af','815844','c6974a','chandelier','wall','wheat'],
+ 'Горный институт':[4,'pylon','e2ded7','763a32','b48647','wing','glass','crystal']
 };
 // Fit real glyph widths without stretching letters on narrow plaques.
 function signLine(ctx,text,mid,size,width,face,weight,colour,centre=512){
   ctx.save();
   ctx.fillStyle=colour||'#fff1cb';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  // Spaced letters would break joined Arabic writing.
+  const arabic=gameLanguage==='ar';
+  if('direction' in ctx)ctx.direction=arabic?'rtl':'ltr';
   if('fontKerning' in ctx)ctx.fontKerning='normal';
   const useSize=px=>{
     ctx.font=weight+' '+px+'px '+face+(face==='Golos'?',Arial,sans-serif':',Georgia,serif');
-    if('letterSpacing' in ctx)ctx.letterSpacing=(px*(face==='Golos'?.013:.02))+'px';
+    if('letterSpacing' in ctx)ctx.letterSpacing=arabic?'0px':(px*(face==='Golos'?.013:.02))+'px';
   };
   useSize(size);
   const px=size*Math.min(1,width/Math.max(1,ctx.measureText(text).width));useSize(px);
@@ -89,16 +92,21 @@ function metroKit(T,root,daylight=null,indoor=false){
     const c=document.createElement('canvas');
     c.width=1024;c.height=Math.max(1,Math.round(1024*h/w));
     const ctx=c.getContext('2d'),H=c.height,classic=!!daylight||indoor;
+    const paint=()=>{
+    const line=signText(text),note=signText(sub);
     ctx.fillStyle=bg;ctx.fillRect(0,0,1024,H);
     if(bar){ctx.fillStyle=bar;ctx.fillRect(0,0,36,H)}
     if(classic){
       ctx.strokeStyle=fg;ctx.lineWidth=2;ctx.globalAlpha=.72;
       ctx.strokeRect(bar?44:8,6,bar?972:1008,H-12);ctx.globalAlpha=1;
     }
-    const face=classic&&text!==loc('ВЫХОД')&&!text.includes('↑')?'Cormorant':'Golos';
-    signLine(ctx,text,H*(sub?.338:.5),H*(sub?.45:face==='Cormorant'?.78:.615),bar?906:947,face,face==='Cormorant'?700:600,fg,bar?530:512);
-    if(sub)signLine(ctx,sub,H*.759,H*.245,902,'Golos',540,fg,bar?530:512);
+    const face=classic&&line!==loc('ВЫХОД')&&!line.includes('↑')?'Cormorant':'Golos';
+    signLine(ctx,line,H*(sub?.338:.5),H*(sub?.45:face==='Cormorant'?.78:.615),bar?906:947,face,face==='Cormorant'?700:600,fg,bar?530:512);
+    if(sub)signLine(ctx,note,H*.759,H*.245,902,'Golos',540,fg,bar?530:512);
+    };
+    paint();
     const tex=new T.CanvasTexture(c);tex.anisotropy=8;
+    if(typeof text==='function'||typeof sub==='function')paintSign(tex,paint);
     const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));
     m.position.set(x,y,z);m.rotation.y=angle;root.add(m);return m;
   }
@@ -107,7 +115,7 @@ function metroKit(T,root,daylight=null,indoor=false){
 // Select existing street frontage, leaving the interaction point in open space.
 function metroEntrance(T,scene,station,map){
   const {g,W,H,U,K,BUILD,REACH,shopCells,TILE}=map;
-  const [number,,,,,,type]=STATION_STYLE[station.n],color=PETRO_LINES[number];
+  const [number,,,,,,type]=STATION_STYLE[station.name],color=PETRO_LINES[number];
   const origin=[Math.floor(station.x/TILE),Math.floor(station.y/TILE)];
   let best=null;
   for(let x=origin[0]-3;x<=origin[0]+3;x++)for(let z=origin[1]-3;z<=origin[1]+3;z++){
@@ -180,16 +188,16 @@ function metroEntrance(T,scene,station,map){
     else box('#9cabb3',u,1.51,.25,.136,3,.228);
     box(bronze,u,.204,.25,.326,.408,.302);
   }
-  board(station.n.toUpperCase(),0,2.861,.301,w-.18,.519,0,'#152534','#fff2d7','',color);
+  board(()=>station.n.toUpperCase(),0,2.861,.301,w-.18,.519,0,'#152534','#fff2d7','',color);
   const sign=new T.Group();sign.position.set(w*.32,3.963,.592);
   box(black,w*.32,3.632,.514,.073,1.081,.076);
   root.add(sign);
-  const logo=board(loc('М'),0,0,0,.839,.82,0,'#19539c','#ffffff');
+  const logo=board(()=>loc('М'),0,0,0,.839,.82,0,'#19539c','#ffffff');
   sign.add(logo);
   finish();root.userData.sign=sign;return root;
 }
 function buildPlatform(T,station){
-  const [num,type,stoneHex,baseHex,goldHex,lamps,entry,motif]=STATION_STYLE[station.n];
+  const [num,type,stoneHex,baseHex,goldHex,lamps,entry,motif]=STATION_STYLE[station.name];
   const color=PETRO_LINES[num],stone='#'+stoneHex,base='#'+baseHex,gold='#'+goldHex;
   const screen=type==='screen',open=['vault','double'].includes(type),pier=type==='pier';
   const world=new T.Scene(),cam=new T.PerspectiveCamera(68,1,.033,97);
@@ -202,9 +210,9 @@ function buildPlatform(T,station){
   const light=new T.PointLight(0xffecc3,.87,11);world.add(light);
   const edge=screen?4.66:7.38;
   const columns=[];
-  const admiral=station.n===loc('Адмиралтейская'),guards=station.n===loc('Звенигородская');
-  const wall=station.n===loc('Маяковская')?'smalt':
-    [loc('Садовая'),loc('Спасская'),loc('Спортивная')].includes(station.n)?'granite':'marble';
+  const admiral=station.name==='Адмиралтейская',guards=station.name==='Звенигородская';
+  const wall=station.name==='Маяковская'?'smalt':
+    ['Садовая','Спасская','Спортивная'].includes(station.name)?'granite':'marble';
   const stoneTrim=admiral?'#e5cfaa':guards?'#e4e4d9':stone;
   function finishFor(c){
     if(c===gold||c===rim)return 'metal';
@@ -249,7 +257,7 @@ function buildPlatform(T,station){
     B(stone,s*(edge+3.37),1.72,0,.097,3.22,52);
     B(iron,s*(edge+3.312),.267,0,.075,.51,52);
     B(color,s*(edge+3.303),2.998,0,.066,.153,52);
-    for(const z of [-20,-5,10,20])sign(station.n.toUpperCase(),s*(edge+3.26),1.944,z,4,.62,-s*pi/2,base,glow,'',color);
+    for(const z of [-20,-5,10,20])sign(()=>station.n.toUpperCase(),s*(edge+3.26),1.944,z,4,.62,-s*pi/2,base,glow,'',color);
     for(const z of [-26.1,26.1])B(black,tx,1.306,z,3.532,4.66,.12);
     if(screen){
       for(let i=-5;i<=5;i++){
@@ -260,7 +268,7 @@ function buildPlatform(T,station){
         B(base,s*edge,3,z,.39,1.24,1.71);
         for(const j of [-1,1])B(iron,s*edge,1.22,z+j*.823,.41,2.45,.084);
         L('#ffc76d',s*(edge-.205),2.504,z,.029,.059,.51);
-        if(i%2===0)sign(station.n.toUpperCase(),s*(edge-.18),1.747,z+2.5,3.14,.423,-s*pi/2,base,glow);
+        if(i%2===0)sign(()=>station.n.toUpperCase(),s*(edge-.18),1.747,z+2.5,3.14,.423,-s*pi/2,base,glow);
       }
     }
     L(glow,s*(screen?4.53:open?8.8:3.389),open?5.045:3.486,0,.222,.093,52);
@@ -337,13 +345,13 @@ function buildPlatform(T,station){
       const y=open?3.59:3.018;
       for(const s of [-1,1])C(iron,s*1.74,y+1.286,z,.014,2.67,.014);
       B(iron,0,y,z,4.403,.666,.14);
-      sign(num+'   '+station.n,0,y,z+.076,4.35,.615,0,'#142235','#ffffff',loc('ПЛАТФОРМА     •     К ПОЕЗДАМ    →'),color);
-      sign(loc('↑   Выход в город'),0,y,z-.076,4.35,.615,pi,'#172839','#ffe794',station.n,color);
+      sign(()=>num+'   '+station.n,0,y,z+.076,4.35,.615,0,'#142235','#ffffff',()=>loc('ПЛАТФОРМА     •     К ПОЕЗДАМ    →'),color);
+      sign(()=>loc('↑   Выход в город'),0,y,z-.076,4.35,.615,pi,'#172839','#ffe794',()=>station.n,color);
     }
   }
   B(stoneTrim,0,3.296,-26.03,edge*2,8.54,.33);
   B(base,0,2.97,-25.81,6.823,5.747,.17);
-  sign(station.n.toUpperCase(),0,1.259,-25.698,5.98,.633,0,'#192735',glow,'',color);
+  sign(()=>station.n.toUpperCase(),0,1.259,-25.698,5.98,.633,0,'#192735',glow,'',color);
   const Z=-25.628;
   R(gold,0,3.54,Z,1.503,1.503,1.1);
   R(rim,0,3.54,Z,1.663,1.663,.85);
@@ -385,7 +393,7 @@ function buildPlatform(T,station){
   for(const s of [-1,1])B(stone,s*(edge+3.2)/2,3.28,26,edge-3.2,7.7,.37);
   B(stone,0,6.21,26,6.4,3.09,.32);
   B(iron,0,3.97,25.85,5.2,.58,.19);
-  sign(loc('↑   Выход в город'),0,3.97,25.73,5.19,.56,pi,'#132333','#ffde87');
+  sign(()=>loc('↑   Выход в город'),0,3.97,25.73,5.19,.56,pi,'#132333','#ffde87');
   for(let j=0;j<43;j++){
     const y=j*.152,z=26+j*.325;
     for(const x of [-1.76,0,1.76]){

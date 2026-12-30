@@ -232,7 +232,7 @@ function historicArchitecture(T,scene,solids,daylight,scale=1,unit=scale*2){
        if(!gate){
          for(let m=0;m<6;m++)trim(dark,x,.604+m*.323,.019,1.32,.018,.044);
          windowBay(x,.704,.029,.698,1.494,true,(k+j)%4===0);
-       }else if(k===0&&j===0)entrance(0,.041,1.091,1.988,loc('ЭРМИТАЖ'));
+       }else if(k===0&&j===0)entrance(0,.041,1.091,1.988,()=>loc('ЭРМИТАЖ'));
        else{
          box(ink,x,.94,.047,1.106,1.88,.063);
          fan(x,1.835,.085,.556,ink,gold);
@@ -306,7 +306,7 @@ function historicArchitecture(T,scene,solids,daylight,scale=1,unit=scale*2){
        windowBay(a*w*.276,1.223,.053,.914,3.297,true,false);
        hoop(gold,a*w*.276,4.799,.127,.245);
      }
-     if(main&&!kazan)entrance(0,.047,1.46,3.248,loc('ИСААКИЕВСКИЙ СОБОР'));
+     if(main&&!kazan)entrance(0,.047,1.46,3.248,()=>loc('ИСААКИЕВСКИЙ СОБОР'));
      else{
        box(bronze,0,2.057,.075,1.682,3.01,.139);
        fan(0,3.543,.172,.841,bronze,gold);

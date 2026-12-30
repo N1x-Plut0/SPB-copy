@@ -1,12 +1,12 @@
 // У входа на улице и за прилавком используется одна палитра и один ассортимент.
-const SHOPS={
+const SHOPS=live({
  pysh:{sign:loc('Пышечная'),hours:'8–22',color:'#226458',item:loc('Пышки с кофе'),eat:loc('Сахарная пудра тает на горячих пышках. В кружке — кофе со сгущёнкой.')},
  bulka:{sign:loc('Булочная'),hours:'7–23',color:'#8f3732',item:loc('Ватрушка и чай'),eat:loc('У ватрушки хрустящий край. В гранёном стакане звенит ложечка.')},
  cafe:{sign:loc('Кофейня'),hours:'9–02',color:'#354562',item:loc('Капучино и круассан'),eat:loc('Пахнет обжаренным зерном и сливочным маслом. За окном спешат люди.')},
  chai:{sign:loc('Чайная'),hours:'8–23',color:'#42614d',item:loc('Чай из самовара с баранками'),eat:loc('Крепкая заварка, лимон, баранки на бечёвке. От самовара идёт мягкий жар.')},
  books:{sign:loc('Букинист'),hours:'9–21',color:'#34445c'},
  flowers:{sign:loc('Цветы'),hours:'8–22',color:'#63334a'}
-};
+});
 
 // Выбираем полосу из соседних фасадов вдоль доступного тротуара.
 // Путь всегда заканчивается в свободной клетке перед дверью.
@@ -50,10 +50,14 @@ function createShops({THREE,scene,batch}) {
     const cv=document.createElement('canvas');
     cv.width=1024;cv.height=Math.max(96,Math.round(1024*h/w));
     const c=cv.getContext('2d');
-    c.fillStyle=color;c.fillRect(0,0,cv.width,cv.height);
-    c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(8,8,1008,cv.height-16);
-    signLine(c,label,cv.height*.5,cv.height*.72,930,'Cormorant',700);
+    const paint=()=>{
+      c.fillStyle=color;c.fillRect(0,0,cv.width,cv.height);
+      c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(8,8,1008,cv.height-16);
+      signLine(c,signText(label),cv.height*.5,cv.height*.72,930,'Cormorant',700);
+    };
+    paint();
     const map=new THREE.CanvasTexture(cv);
+    if(typeof label==='function')paintSign(map,paint);
     map.anisotropy=4;
     const board=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map}));
     board.position.set(x,y,z);root.add(board);
@@ -120,8 +124,8 @@ function createShops({THREE,scene,batch}) {
     }
     bar(p,s.color,0,2.809,.085,w,.62,.203);
     bar(p,gold,0,3.138,.108,w+.055,.057,.264);
-    sign(root,s.sign.toUpperCase(),s.color,w-.09,.586,0,2.811,.193);
-    sign(root,s.hours,s.color,.83,.34,0,1.515,.244);
+    sign(root,()=>s.sign.toUpperCase(),s.color,w-.09,.586,0,2.811,.193);
+    sign(root,()=>s.hours,s.color,.83,.34,0,1.515,.244);
     bake(root,p);const windows=bake(root,light,true);
     root.userData.shopLight=windows.material;
     scene.add(root);return root;

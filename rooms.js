@@ -41,7 +41,7 @@ function furnishAddress(T,id,kit){
    }
  }
  const met=ADDRESSES[id];
- sign(met.sign,0,3.005,-d+.16,hotel?3.63:4.61,.595,0,accent,cream,met.address);
+ sign(()=>met.sign,0,3.005,-d+.16,hotel?3.63:4.61,.595,0,accent,cream,()=>met.address);
  if(hotel){
    block(0,-4.19,3.14,.39);
    for(let i=-3;i<=3;i++)for(let j=0;j<3;j++){

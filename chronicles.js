@@ -1,6 +1,6 @@
 // Seven story powers are stable. The physical keepsake and its extra effect
 // are drawn once per slot, then stored with the rest of this playthrough.
-const KEEPSAKES=[
+const KEEPSAKES=live([
  [loc('Серебряный напёрсток'),loc('На донышке иглой выколот план комнаты, которой нет на этаже.'),0],
  [loc('Билет на нулевой трамвай'),loc('За стеклом компостера кто-то машет тебе из детства.'),1],
  [loc('Стекло с маяка'),loc('Если посмотреть сквозь него на воду, на дне загораются окна.'),2],
@@ -61,8 +61,8 @@ const KEEPSAKES=[
  [loc('Серый сахар'),loc('На дне стакана оседает крошечная копия затопленного двора.'),0],
  [loc('Ночная линейка'),loc('На ней есть деление для расстояния между человеком и его отражением.'),4],
  [loc('Пустой кадр'),loc('Если держать плёнку против света, в глубине кадра кто-то встаёт с места.'),1]
-];
-const GIFTS=[loc('Одежда высыхает'),loc('Две копейки'),loc('Рассудок восстанавливается'),loc('Ключ для моста'),loc('Горячее с собой')];
+]);
+const GIFTS=live([loc('Одежда высыхает'),loc('Две копейки'),loc('Рассудок восстанавливается'),loc('Ключ для моста'),loc('Горячее с собой')]);
 function rollKeepsakes(previous=[]){
  const used=new Set(previous);
  const pool=KEEPSAKES.map((_,i)=>i).filter(i=>!used.has(i));
@@ -77,14 +77,14 @@ function grantKeepsake(s,index){
  if(k===4)s.items.pyshka++;
  return [name,story,GIFTS[k]];
 }
-const STORY_PLACES={
+const STORY_PLACES=live({
  isaak:{sign:loc('Исаакиевский собор'),color:'#395a54',hours:loc('Всегда')},
  flat:{sign:loc('Коммуналка № 17'),color:'#465e50',hours:loc('Всегда')},
  roof:{sign:loc('Крыша дома № 17'),color:'#414c67',hours:loc('Всегда')}
-};
+});
 const whiteHour=h=>h>=22||h<5;
 function createChronicle({state,go,clock,say,remember,save}){
- const exit={t:loc('Уйти')};
+ const exit={get t(){return loc('Уйти')}};
  function note(id,title,body){
    remember('night-'+id,title,body);save();
  }

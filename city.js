@@ -128,7 +128,7 @@ function createCityArt({scene, renderer, camera, batch, rng}) {
     uniforms.cityWet.value = wet?1:0;
     uniforms.cityTime.value = t;
     uniforms.cityReflect.value = quality==='low'?0:1;
-    if(quality==='low'||t-lastMirror<(quality==='high'?1/30:1/15))return;
+    if(quality==='low'||t>=lastMirror&&t-lastMirror<(quality==='high'?1/30:1/15))return;
     lastMirror=t;
     mirror.projectionMatrix.copy(camera.projectionMatrix);
     mirror.position.copy(camera.position);

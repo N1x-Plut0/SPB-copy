@@ -1,15 +1,5 @@
 // The atlas and 3D pavement use a single survey and the same projection.
-let planRequest;
-function streetSurvey(){
- if(!planRequest)planRequest=(async()=>{
-   const data=document.querySelector('#city-plan').textContent;
-   if(typeof data==='string'&&data.length)return JSON.parse(data);
-   const response=await fetch('2d/bld.json?v=neva63');
-   if(!response.ok)throw Error(response.status);
-   return response.json();
- })().catch(err=>{planRequest=null;throw err});
- return planRequest;
-}
+const streetSurvey=()=>Promise.resolve(CITY_PLAN);
 
 // Estimate carriageway widths in metres by road class. Split strips at cell
 // boundaries to keep the ends off the water and out of closed plots.
@@ -127,6 +117,7 @@ function cityAtlas(canvas,frame,W,H,paint,pin){
      const size=subtle?12:13;
      ctx.font=(subtle?'450 ':'600 ')+size+'px Golos, sans-serif';
      ctx.textBaseline='middle';ctx.textAlign='center';
+     ctx.direction=gameLanguage==='ar'?'rtl':'ltr';
      const half=ctx.measureText(name).width/2+5;
      if(x<0||y<0||x>w||y>h)return;
      for(const [a,b] of subtle?[[x,y]]:[[x,y-17],[x,y+17],[x+half+8,y],[x-half-8,y]]){
@@ -153,8 +144,8 @@ function cityAtlas(canvas,frame,W,H,paint,pin){
    // Reserve all marker footprints before placing any names, including water and street labels.
    for(const p of points)if(p.name)label(p.name,p.a,p.b,p.color,p.point,false);
    if(plan){
-     for(const [n,x,y] of plan.rivers)label(loc(n),...to(x/16,y/16),'#285568',null,true);
-     if(k>=9)for(const [n,x,y] of plan.streets)label(loc(n),...to(x/16,y/16),'#675544',null,true);
+     for(const [n,x,y] of plan.rivers)label(placeName(n),...to(x/16,y/16),'#285568',null,true);
+     if(k>=9)for(const [n,x,y] of plan.streets)label(placeName(n),...to(x/16,y/16),'#675544',null,true);
    }
    for(const {a,b,color,r} of points.reverse()){
      ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.fillStyle=color;ctx.fill();

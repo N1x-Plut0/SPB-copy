@@ -6,3 +6,7 @@
 @font-face{font-family:Literata;src:url('vendor/literata-cyrillic.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
 @font-face{font-family:Golos;src:url('vendor/golos-text-latin.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap;}
 @font-face{font-family:Golos;src:url('vendor/golos-text-cyrillic.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Cormorant;src:url('vendor/noto-naskh-arabic.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Cormorant;src:url('vendor/noto-naskh-arabic.woff2') format('woff2');font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Literata;src:url('vendor/noto-naskh-arabic.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Golos;src:url('vendor/noto-kufi-arabic.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE80-FEFC}

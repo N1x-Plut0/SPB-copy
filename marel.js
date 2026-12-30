@@ -1,13 +1,13 @@
 // Четыре свидетельства можно собрать в любом порядке.
-const ADDRESSES={
+const ADDRESSES=live({
  marel:{sign:'Marel Hotel',address:loc('Невский проспект, 102'),color:'#55313b',at:[157,108]},
  library:{sign:loc('Детская библиотека им. Пушкина'),address:loc('Большая Морская, 33'),color:'#28665f',at:[95,102]},
  hermitage:{sign:loc('Эрмитаж'),address:loc('Дворцовая площадь, 2'),color:'#25655d'},
  singer:{sign:loc('Дом Зингера'),address:loc('Невский проспект, 28'),color:'#21555d',at:[114,97]},
  editions:{sign:loc('Подписные издания'),address:loc('Литейный проспект, 57'),color:'#973d33',at:[148,105]}
-};
-Object.assign(STORY_PLACES,ADDRESSES);
-const WITNESSES={
+});
+Object.assign(STORY_PLACES,ADDRESSES);live(STORY_PLACES);
+const WITNESSES=live({
  library:{
   title:loc('Срок возврата — вчера'),hint:loc('Посмотри рисунок на столике, затем открой картотеку.'),
   clue:loc('Соня нарисовала двор. В каждом из пяти окон по лампе, одно окно светится синим. На полях указано «Наш этаж — число тёплых огней». На обороте библиотечный штамп. Книга выдана тебе в год, когда тебя ещё не было.'),
@@ -40,7 +40,7 @@ const WITNESSES={
   found:loc('На бумаге остался след маленькой варежки. Ниже проступила строка, которую ты не набираешь. «Если письмо дойдёт, закрой, пожалуйста, нашу книгу. Здесь очень долго длится один вечер».'),
   word:loc('письмо'),reward:'food'
  }
-};
+});
 function witnessGoals(s,sites){
  const list=[];
  function add(id,t,hint){

@@ -64,7 +64,7 @@ function bootProfile(geometry){
   return profile;
 }
 function makeActor(THREE,tailor,id,look){
-  const parts=id==='varya'?VARYA_PARTS:CITY_CAST[id];
+  const parts=actorParts(id==='varya'?VARYA_PARTS:CITY_CAST[id]);
   const crowd=id.startsWith('street');
   const hero=!!look.hero;
   const joints={};
@@ -76,11 +76,6 @@ function makeActor(THREE,tailor,id,look){
   const detail=[];
   const expressionMaterial=crowd?material.clone():null;
   if(crowd)expressionMaterial.morphTargets=true;
-  function bytes(encoded){
-    const raw=atob(encoded),data=new Uint8Array(raw.length);
-    for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
-    return data;
-  }
   for(const [name,[parent,position,data,faces,regions]] of Object.entries(parts)){
     const far=name.startsWith('Far');
     const pivot=far?joints[name.slice(3)]:joints[name]=new THREE.Group();
@@ -93,7 +88,7 @@ function makeActor(THREE,tailor,id,look){
     const cacheKey=id+'/'+name;
     let geo=castGeometry.get(cacheKey);
     if(!geo){
-    const view=new DataView(bytes(data).buffer),n=view.byteLength/12;
+    const view=new DataView(data.buffer),n=view.byteLength/12;
     const pos=new Float32Array(3*n),normal=new Int8Array(3*n),color=new Uint8Array(3*n);
     for(let i=0;i<n;i++){
       for(let k=0;k<3;k++){
@@ -106,8 +101,8 @@ function makeActor(THREE,tailor,id,look){
     geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
     geo.setAttribute('normal',new THREE.BufferAttribute(normal,3,true));
     geo.setAttribute('color',new THREE.BufferAttribute(color,3,true));
-    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(faces).buffer),1));
-    if(regions)facialShapes(THREE,geo,bytes(regions),name==='Eyes',parts.Eyes[1]);
+    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(faces.buffer),1));
+    if(regions)facialShapes(THREE,geo,regions,name==='Eyes',parts.Eyes[1]);
     if(crowd)castGeometry.set(cacheKey,geo);
     }
     if(far){

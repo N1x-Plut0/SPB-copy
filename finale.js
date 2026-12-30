@@ -5,22 +5,22 @@ function cityFinale(T,scene,choice,home,texture,hero,flags){
  const color=rider?0x86ffe4:leave?0xffae65:0xffda8a;
  const gold=new T.Color(color),white=new T.Color(0xfff8dc);
  const caption=[
-   english?'Seven mysteries. One last wish.':'Семь тайн. Одно последнее желание.',
+   loc('Семь тайн. Одно последнее желание.'),
    {
-     rider:english?'For the first time in centuries, the stone is empty.':'Впервые за сотни лет камень пуст.',
-     stay:english?'The City has been keeping a place for you.':'Город всё это время берёг для тебя место.',
-     leave:english?'For once, the train is going the other way.':'Впервые поезд идёт в другую сторону.'
+     rider:loc('Впервые за сотни лет камень пуст.'),
+     stay:loc('Город всё это время берёг для тебя место.'),
+     leave:loc('Впервые поезд идёт в другую сторону.')
    }[choice],
    {
-     rider:english?'Tonight, '+hero+', the hoofbeats are yours.':'Сегодня ночью, '+hero+', это твой конь бьёт копытом.',
-     stay:english?'Good morning, '+hero+'. Someone has just arrived.':'Доброе утро, '+hero+'. У нас новый гость.',
-     leave:english?'Your ticket, '+hero+'. Yesterday’s. Still valid.':'Ваш билет, '+hero+'. Вчерашний. Действителен.'
+     rider:loc('Сегодня ночью, ')+hero+loc(', это твой конь бьёт копытом.'),
+     stay:loc('Доброе утро, ')+hero+loc('. У нас новый гость.'),
+     leave:loc('Ваш билет, ')+hero+loc('. Вчерашний. Действителен.')
    }[choice]
  ];
- const memory=flags.screening==='answer'?(english?'In the empty cinema, your double gets up.':'В пустом кинотеатре твой двойник встаёт с места.'):
-   flags.marel==='stay'?(english?'At No. 102, Anna leaves the lamp on for you.':'В доме 102 Анна оставляет для тебя свет.'):
-   flags.lida==='free'?(english?'From beneath the dome, Lida says goodbye.':'Из-под купола доносится голос Лиды. Она прощается.'):
-   (english?'Every bridge opens at once.':'Все мосты поднимаются разом.');
+ const memory=flags.screening==='answer'?loc('В пустом кинотеатре твой двойник встаёт с места.'):
+   flags.marel==='stay'?loc('В доме 102 Анна оставляет для тебя свет.'):
+   flags.lida==='free'?loc('Из-под купола доносится голос Лиды. Она прощается.'):
+   loc('Все мосты поднимаются разом.');
  const size=64,geometry=new T.BufferGeometry();
  const path=new T.BufferAttribute(new Float32Array(7*size*3),3);
  const colors=new T.BufferAttribute(new Float32Array(7*size*3),3);

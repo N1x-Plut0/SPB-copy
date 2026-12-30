@@ -1,9 +1,9 @@
 // A call from a theatre which was demolished before the exchange opened.
-const derelict={
+const derelict=live({
  exchange:{sign:loc('Старая АТС'),address:loc('Корпус 6 · закрыт'),color:'#38464a',at:[145,76]},
  cinema:{sign:loc('Кинотеатр «Отлив»'),address:loc('Сеансов нет'),color:'#522434',at:[72,128]}
-};
-for(const [id,place] of Object.entries(derelict))STORY_PLACES[id]={...place,hours:loc('Всегда')};
+});
+for(const [id,place] of Object.entries(derelict))STORY_PLACES[id]=live({...place,hours:loc('Всегда')});
 const reels=['03','06','09'];
 const reelNumber=s=>s.reel||reels[s.relics[0]%3];
 function lostScreening(key,s,say,note){
@@ -52,7 +52,7 @@ function forgottenRoom(T,id,kit){
  }
  for(let i=0;i<60;i++)B(i%3?'#927e69':'#373d3f',rand()*6-3,.007,rand()*7.5-3.75,.06+rand()*.16,.011,.05+rand()*.21,0,0,rand()*3);
  B(walnut,0,1.27,4.332,1.64,2.54,.082);
- sign(loc('ВЫХОД'),0,2.62,4.24,1.21,.31,PI,ink,cream);
+ sign(()=>loc('ВЫХОД'),0,2.62,4.24,1.21,.31,PI,ink,cream);
  if(hall){
    B(ink,0,2.053,-4.242,5.6,2.85,.11);
    L('#b8b2a4',0,2.05,-4.163,5.338,2.611,.02);
@@ -101,7 +101,7 @@ function forgottenRoom(T,id,kit){
    }
    for(let j=0;j<6;j++)post(j%2?rust:iron,x+j*.119,3.285,-2.96,.035,.79);
  }
- sign(loc('Старая АТС'),0,2.489,-4.242,2.22,.68,0,iron,cream);
+ sign(()=>loc('Старая АТС'),0,2.489,-4.242,2.22,.68,0,iron,cream);
  block(0,-1.28,2.33,.96);B(walnut,0,.965,-1.28,2.33,.124,.96);
  for(const x of [-1.04,1.04])for(const z of [-.92,-1.64])post(iron,x,.46,z,.048,.92);
  B('#1b2221',0,1.139,-1.21,.661,.224,.476);
